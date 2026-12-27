@@ -35,8 +35,14 @@ jobs:
           distribution: "temurin"
           java-version: "21"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          for SDK_BIN in "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager; do
+            if [ -x "$SDK_BIN" ]; then
+              yes | "$SDK_BIN" --licenses > /dev/null 2>&1 || true
+            fi
+          done
 
       - name: Install dependencies & sync Capacitor web assets
         run: |
