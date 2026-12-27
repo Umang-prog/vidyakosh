@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>VidyaKosh — गूढ़ विद्या</title>
-  <meta name="description" content="VidyaKosh — Flagship bilingual (Hindi/English) 3D spatial knowledge sanctuary, infinite neural mind-palace, and illuminated Student-to-PhD codex." />
+  <meta name="description" content="VidyaKosh — Bilingual (Hindi/English) 3D spatial knowledge sanctuary, neural mind-palace, and Student-to-PhD codex." />
   
   <meta name="theme-color" content="#000000" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -17,20 +17,20 @@
   <style>
     
     :root {
-      --background: #000000;
-      --content: #060810;
-      --card: #0b0e17;
-      --border: rgba(226, 180, 90, 0.22);
-      --card-border: rgba(226, 180, 90, 0.22);
-      --foreground: #f6f1e7;
-      --muted-foreground: #9ca3b3;
-      --primary: #e2b45a;
-      --primary-foreground: #08090d;
+      --background: #030408;
+      --content: #080b13;
+      --card: #0c101b;
+      --border: rgba(214, 170, 86, 0.24);
+      --card-border: rgba(214, 170, 86, 0.24);
+      --foreground: #f4efe4;
+      --muted-foreground: #9da4b4;
+      --primary: #dfb25b;
+      --primary-foreground: #090a0e;
       --accent: #38bdf8;
       --success: #34d399;
       --warning: #fbbf24;
       --error: #fb7185;
-      --chart-1: #e2b45a;
+      --chart-1: #dfb25b;
       --chart-2: #38bdf8;
       --chart-3: #f59e0b;
       --chart-4: #34d399;
@@ -38,20 +38,20 @@
       --chart-6: #2dd4bf;
     }
     html.light {
-      --background: #f4efe3;
-      --content: #faf6ec;
+      --background: #f3ede0;
+      --content: #faf5e9;
       --card: #fffdf7;
-      --border: rgba(142, 91, 0, 0.22);
-      --card-border: rgba(142, 91, 0, 0.22);
-      --foreground: #18140e;
-      --muted-foreground: #5b5244;
-      --primary: #8e5b00;
+      --border: rgba(132, 86, 12, 0.24);
+      --card-border: rgba(132, 86, 12, 0.24);
+      --foreground: #19150f;
+      --muted-foreground: #5a5143;
+      --primary: #8a5800;
       --primary-foreground: #fffdf7;
       --accent: #0369a1;
       --success: #059669;
       --warning: #b45309;
       --error: #dc2626;
-      --chart-1: #8e5b00;
+      --chart-1: #8a5800;
       --chart-2: #0369a1;
       --chart-3: #b45309;
       --chart-4: #047857;
@@ -61,9 +61,11 @@
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body { height: 100dvh; }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
       overflow: hidden;
       overscroll-behavior: none;
       background-color: var(--background);
@@ -86,27 +88,28 @@
       font-variant-numeric: tabular-nums;
     }
     .hidden { display: none !important; }
-    .muted-sm { font-size: 0.78rem; color: var(--muted-foreground); margin: 0.25rem 0 0; }
-    .visually-hidden:where(:not(:focus-within, :active)) {
+    .muted-sm { font-size: 0.76rem; color: var(--muted-foreground); margin: 0.2rem 0 0; }
+    .visually-hidden {
       position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
       width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
     }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
     /* =====================================================================
-       FLAGSHIP AMOLED SHELL + FLOATING TOP & BOTTOM DOCKS
+       LUXURY HARDWARE SHELL & STRICT MOBILE CONTAINMENT
        ===================================================================== */
     .app-shell {
       position: relative;
       height: 100%;
       width: 100%;
+      max-width: 100%;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 90% 42% at 50% -6%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 65%),
+        radial-gradient(ellipse 95% 42% at 50% -6%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 65%),
         var(--background);
     }
 
-    /* Ultra-Clean Floating Top HUD */
+    /* Compact Floating Top HUD (Guaranteed <= 320px fit) */
     .hud-top {
       position: fixed;
       top: 0;
@@ -116,9 +119,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: calc(0.55rem + env(safe-area-inset-top)) 0.85rem 0.55rem;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 88%, transparent) 0%, transparent 100%);
+      gap: 0.4rem;
+      padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 92%, transparent) 0%, transparent 100%);
       pointer-events: none;
     }
     .hud-top > * { pointer-events: auto; }
@@ -126,39 +129,44 @@
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+      gap: 0.45rem;
+      min-width: 0;
+      padding: 0.26rem 0.65rem 0.26rem 0.28rem;
       border-radius: 9999px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 78%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, white 4%), color-mix(in srgb, var(--card) 86%, transparent));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.08), 0 8px 20px -10px rgba(0, 0, 0, 0.7);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       cursor: pointer;
     }
     .brand-orb {
-      width: 1.85rem;
-      height: 1.85rem;
+      width: 1.75rem;
+      height: 1.75rem;
       border-radius: 9999px;
-      background: color-mix(in srgb, var(--primary) 18%, var(--background));
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--primary) 28%, transparent), color-mix(in srgb, var(--background) 90%, transparent));
       border: 1px solid var(--primary);
       color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      flex-shrink: 0;
     }
 
     .hud-cluster {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
+      flex-shrink: 0;
     }
     .hud-icon-btn {
-      width: 2.15rem;
-      height: 2.15rem;
+      width: 2.1rem;
+      height: 2.1rem;
       border-radius: 9999px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 78%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, white 5%), color-mix(in srgb, var(--card) 85%, transparent));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.08), 0 6px 16px -8px rgba(0, 0, 0, 0.7);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: inline-flex;
@@ -175,92 +183,150 @@
       border: 1px solid var(--border);
       border-radius: 9999px;
       padding: 2px;
-      background: color-mix(in srgb, var(--card) 80%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, white 4%), color-mix(in srgb, var(--card) 85%, transparent));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.07);
       backdrop-filter: blur(18px);
     }
     .lang-seg button {
-      padding: 0.24rem 0.52rem;
-      font-size: 0.7rem;
+      padding: 0.24rem 0.48rem;
+      font-size: 0.68rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
       border-radius: 9999px;
       cursor: pointer;
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* Floating 3-Destination Pill Dock */
+    /* Premium Brushed-Gold Primary CTA & Architectural Chips */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: 0.78rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 100%, white 18%) 0%, color-mix(in srgb, var(--primary) 88%, black 14%) 100%);
+      color: var(--primary-foreground);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid color-mix(in srgb, var(--primary) 85%, white 20%);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.4), 0 10px 26px -10px color-mix(in srgb, var(--primary) 65%, transparent);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+    .cta-btn:active { transform: scale(0.95); }
+
+    .chip-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.36rem 0.74rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, white 4%), color-mix(in srgb, var(--card) 86%, transparent));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.07);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .chip-pill:active { transform: scale(0.94); }
+    .chip-pill[aria-selected="true"], .chip-pill[aria-pressed="true"] {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 100%, white 14%) 0%, color-mix(in srgb, var(--primary) 88%, black 12%) 100%);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.35);
+    }
+
+    /* Floating 3-Tab Hardware Dock */
     .floating-dock-wrap {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      bottom: calc(0.65rem + env(safe-area-inset-bottom));
       z-index: 32;
       display: flex;
       justify-content: center;
-      padding: 0 1rem;
+      padding: 0 0.75rem;
       pointer-events: none;
     }
     .floating-dock {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0.3rem;
-      border-radius: 9999px;
+      gap: 0.2rem;
+      max-width: 100%;
+      padding: 0.28rem;
+      border-radius: 1rem;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 88%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, white 4%), color-mix(in srgb, var(--card) 92%, transparent));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.1), 0 18px 44px -10px rgba(0, 0, 0, 0.85);
     }
     .dock-tab {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: 9999px;
-      font-size: 0.76rem;
+      gap: 0.38rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted-foreground);
       cursor: pointer;
-      transition: background-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease;
     }
     .dock-tab:active { transform: scale(0.94); }
     .dock-tab[aria-selected="true"] {
-      background: var(--primary);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 100%, white 14%) 0%, color-mix(in srgb, var(--primary) 88%, black 12%) 100%);
       color: var(--primary-foreground);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.35);
     }
 
     /* =====================================================================
-       MAIN VIEWPORT + 3 CORE WORLDS
+       WORLDS CONTAINER
        ===================================================================== */
     .world-stage {
       position: relative;
       height: 100%;
       width: 100%;
+      max-width: 100%;
       overflow: hidden;
     }
     .world-screen {
       position: absolute;
       inset: 0;
+      width: 100%;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* WORLD 1: SANCTUM (3D Stage Top + 3D Coverflow Tome Carousel Bottom) */
+    /* WORLD 1: SANCTUM */
     .sanctum-layout {
       display: flex;
       flex-direction: column;
       height: 100%;
-      padding-top: calc(3.3rem + env(safe-area-inset-top));
-      padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+      width: 100%;
+      max-width: 100%;
+      padding-top: calc(3.15rem + env(safe-area-inset-top));
+      padding-bottom: calc(4.4rem + env(safe-area-inset-bottom));
+      overflow: hidden;
     }
 
     .stage-3d-hero {
       position: relative;
-      flex: 1 1 42%;
-      min-height: 195px;
-      max-height: 48%;
+      flex: 1 1 40%;
+      min-height: 180px;
+      max-height: 46%;
+      width: 100%;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
@@ -270,194 +336,162 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.3;
+      opacity: 0.28;
       pointer-events: none;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 20%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 20%, transparent 100%);
-      transition: opacity 0.4s ease;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.88) 18%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.88) 18%, transparent 100%);
     }
     .stage-3d-caption {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 68rem;
+      max-width: 64rem;
       margin: 0 auto;
-      padding: 0.5rem 1.1rem 0.65rem;
+      padding: 0.45rem 0.9rem 0.6rem;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       pointer-events: none;
     }
     .stage-3d-caption > * { pointer-events: auto; }
+    .stage-meta { min-width: 0; flex: 1 1 auto; overflow: hidden; }
 
-    /* Realm Filter Strip between 3D Stage & Tome Coverflow */
     .carousel-bar {
       flex: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.3rem 1rem;
-      max-width: 68rem;
+      padding: 0.28rem 0.9rem;
+      max-width: 64rem;
       width: 100%;
       margin: 0 auto;
+      min-width: 0;
     }
     .chip-strip {
       display: flex;
       overflow-x: auto;
       scrollbar-width: none;
       gap: 0.35rem;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     .chip-strip::-webkit-scrollbar { display: none; }
-    .chip-pill {
-      flex: none;
-      padding: 0.32rem 0.72rem;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 82%, transparent);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--foreground);
-      cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .chip-pill:active { transform: scale(0.94); }
-    .chip-pill[aria-selected="true"], .chip-pill[aria-pressed="true"] {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
-      font-weight: 700;
-    }
 
-    /* 3D Perspective Tome Coverflow Carousel */
+    /* 3D Coverflow Tome Carousel — Tightly Clipped Inside Screen */
     .coverflow-viewport {
-      flex: 1 1 54%;
-      min-height: 215px;
+      flex: 1 1 56%;
+      min-height: 205px;
+      width: 100%;
+      max-width: 100%;
       display: flex;
       align-items: center;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      padding: 0.45rem 22vw 0.65rem;
-      gap: 0.85rem;
-      perspective: 1100px;
-    }
-    @media (min-width: 768px) {
-      .coverflow-viewport { padding: 0.5rem 32vw 0.85rem; gap: 1.25rem; }
+      padding: 0.4rem calc(50% - min(130px, 34vw)) 0.6rem;
+      gap: 0.75rem;
+      perspective: 1050px;
     }
     .coverflow-viewport::-webkit-scrollbar { display: none; }
 
     .tome-card {
       position: relative;
-      flex: 0 0 clamp(210px, 56vw, 270px);
-      height: min(100%, 305px);
+      flex: 0 0 min(260px, 68vw);
+      height: min(100%, 295px);
       scroll-snap-align: center;
-      border-radius: 1.25rem;
+      border-radius: 1.15rem;
       border: 1px solid var(--border);
       overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1rem;
+      padding: 0.95rem;
       text-align: left;
-      background: var(--card);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, white 3%), var(--card));
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--primary) 20%, transparent),
-        0 22px 44px -18px rgba(0, 0, 0, 0.85);
+        inset 0 1px 0 rgba(255, 240, 205, 0.14),
+        0 20px 40px -18px rgba(0, 0, 0, 0.88);
       transform-style: preserve-3d;
       will-change: transform, opacity;
       transition: border-color 0.25s ease;
     }
-    .tome-card-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.34;
-      pointer-events: none;
-    }
+    .tome-card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; pointer-events: none; }
     .tome-card-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, color-mix(in srgb, var(--card) 94%, transparent) 78%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, color-mix(in srgb, var(--card) 95%, transparent) 78%);
       pointer-events: none;
     }
-    .tome-card.is-center {
-      border-color: var(--primary);
-    }
+    .tome-card.is-center { border-color: var(--primary); }
 
-    /* WORLD 2: INFINITE PINCH/PAN MIND-PALACE GRAPH */
-    .cosmos-wrap {
-      position: relative;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      touch-action: none;
-    }
+    /* WORLD 2: COSMOS MIND-PALACE GRAPH */
+    .cosmos-wrap { position: relative; height: 100%; width: 100%; overflow: hidden; touch-action: none; }
     .cosmos-hud-controls {
       position: fixed;
-      right: 0.85rem;
-      top: calc(3.8rem + env(safe-area-inset-top));
-      z-index: 20;
+      right: 0.75rem;
+      bottom: calc(12.2rem + env(safe-area-inset-bottom));
+      z-index: 22;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 0.35rem;
     }
     .cosmos-inspector {
       position: fixed;
-      left: 0.85rem;
-      right: 0.85rem;
-      bottom: calc(4.85rem + env(safe-area-inset-bottom));
-      max-width: 36rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: calc(4.6rem + env(safe-area-inset-bottom));
+      max-width: 34rem;
       margin: 0 auto;
       z-index: 22;
-      border-radius: 1.15rem;
+      border-radius: 1.05rem;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 90%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, white 3%), color-mix(in srgb, var(--card) 92%, transparent));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      padding: 0.8rem 1rem;
+      padding: 0.75rem 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.8);
+      gap: 0.5rem;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.1), 0 18px 40px -12px rgba(0, 0, 0, 0.82);
     }
 
-    /* WORLD 3: VAULT & SYNTHESIS */
+    /* WORLD 3: VAULT */
     .vault-scroll {
       height: 100%;
+      width: 100%;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior-y: contain;
-      padding: calc(3.8rem + env(safe-area-inset-top)) 0.95rem calc(5.2rem + env(safe-area-inset-bottom));
+      padding: calc(3.65rem + env(safe-area-inset-top)) 0.85rem calc(5.1rem + env(safe-area-inset-bottom));
     }
     .synth-deck {
       display: flex;
-      gap: 0.85rem;
+      gap: 0.75rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.35rem;
     }
     .synth-deck::-webkit-scrollbar { display: none; }
     .synth-slide {
-      flex: 0 0 min(86vw, 25rem);
+      flex: 0 0 min(84vw, 24rem);
       scroll-snap-align: center;
-      border-radius: 1.1rem;
+      border-radius: 1.05rem;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 90%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, white 3%), var(--card));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.1);
       padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     /* =====================================================================
-       UNIFIED STORY-PLAYER CHAMBER (SINGLE FLOW + INLINE LAB + DEPTH LENS)
+       CHAMBER STORY PLAYER (STRICT 100% WIDTH CONTAINMENT)
        ===================================================================== */
     .chamber-player {
       position: fixed;
@@ -465,146 +499,123 @@
       z-index: 50;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      max-width: 100%;
       background: var(--background);
       overflow: hidden;
     }
     .chamber-scroll {
       flex: 1 1 auto;
       min-height: 0;
+      width: 100%;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior-y: contain;
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
     }
     .chamber-hero-bleed {
       position: relative;
-      min-height: 235px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 1.25rem;
+      padding: calc(0.7rem + env(safe-area-inset-top)) 0.9rem 1.15rem;
       overflow: hidden;
     }
-    .chamber-hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.5;
-      pointer-events: none;
-    }
+    .chamber-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.48; pointer-events: none; }
     .chamber-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, color-mix(in srgb, var(--background) 98%, transparent) 96%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, color-mix(in srgb, var(--background) 98%, transparent) 96%);
       pointer-events: none;
     }
 
     .story-container {
+      width: 100%;
       max-width: 46rem;
       margin: 0 auto;
-      padding: 0 1rem;
+      padding: 0 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
     @media (min-width: 768px) { .story-container { padding: 0 1.5rem; } }
 
     .dropcap-prose p:first-of-type::first-letter {
       float: left;
       font-family: 'Palatino Linotype', Georgia, serif;
-      font-size: 3rem;
+      font-size: 2.85rem;
       line-height: 0.85;
-      padding-right: 0.5rem;
-      padding-top: 0.15rem;
+      padding-right: 0.45rem;
+      padding-top: 0.12rem;
       color: var(--primary);
       font-weight: 700;
     }
 
     .manuscript-plate {
-      border-radius: 1rem;
+      width: 100%;
+      min-width: 0;
+      border-radius: 0.95rem;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      padding: 1rem;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, white 3%), color-mix(in srgb, var(--card) 90%, transparent));
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.1);
+      padding: 0.95rem;
+      word-break: break-word;
     }
 
     .step-divider {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 0.72rem;
+      gap: 0.6rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--primary);
     }
-    .step-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .step-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    /* Sticky Floating Bottom "Depth Lens" Inside Story Player */
     .depth-lens-dock {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      bottom: calc(0.65rem + env(safe-area-inset-bottom));
       z-index: 55;
       display: flex;
       justify-content: center;
-      padding: 0 1rem;
+      padding: 0 0.65rem;
       pointer-events: none;
     }
     .depth-lens-pill {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0.28rem;
-      border-radius: 9999px;
+      max-width: 100%;
+      gap: 0.18rem;
+      padding: 0.26rem;
+      border-radius: 1rem;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 92%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 95%, white 4%), color-mix(in srgb, var(--card) 92%, transparent));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 16px 40px -10px rgba(0,0,0,0.82);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.1), 0 16px 38px -10px rgba(0, 0, 0, 0.85);
     }
     .depth-lens-btn {
-      padding: 0.45rem 0.9rem;
-      border-radius: 9999px;
-      font-size: 0.74rem;
+      padding: 0.42rem 0.68rem;
+      border-radius: 0.75rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--muted-foreground);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease;
     }
     .depth-lens-btn:active { transform: scale(0.94); }
     .depth-lens-btn[aria-pressed="true"] {
-      background: var(--primary);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 100%, white 14%) 0%, color-mix(in srgb, var(--primary) 88%, black 12%) 100%);
       color: var(--primary-foreground);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.35);
     }
 
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.56rem 1.05rem;
-      border-radius: 9999px;
-      background: var(--primary);
-      color: var(--primary-foreground);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--primary) 72%, transparent);
-      transition: transform 0.14s ease, opacity 0.18s ease;
-    }
-    .cta-btn:active { transform: scale(0.94); }
-
-    @keyframes morphFade {
-      from { opacity: 0.25; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes morphFade { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .morph-animate { animation: morphFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* Directional View Transitions */
@@ -625,28 +636,30 @@
     /* Portal Gateway */
     .portal-overlay {
       position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
-      padding: 1.25rem; background: #000; color: #f6f1e7; overflow: hidden;
+      padding: 1rem; background: #000; color: #f6f1e7; overflow: hidden;
       transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .portal-overlay.is-departing { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .portal-bg-img { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; opacity: 0.56; filter: brightness(0.75); }
     .portal-scrim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.92) 76%); }
     .portal-card {
-      position: relative; z-index: 2; max-width: 33rem; width: 100%; text-align: center;
-      padding: 1.9rem 1.4rem; border-radius: 1.5rem; border: 1px solid rgba(226,180,90,0.38);
-      background: rgba(6, 8, 16, 0.72); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      position: relative; z-index: 2; max-width: 31rem; width: 100%; text-align: center;
+      padding: 1.75rem 1.25rem; border-radius: 1.35rem; border: 1px solid rgba(223,178,91,0.38);
+      background: rgba(8, 10, 18, 0.76); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 rgba(255,240,205,0.16), 0 28px 72px -18px rgba(0,0,0,0.9);
     }
     .portal-seal {
-      width: 4.1rem; height: 4.1rem; margin: 0 auto 0.85rem; border-radius: 9999px;
-      border: 1.5px solid rgba(226,180,90,0.78); background: radial-gradient(circle, rgba(226,180,90,0.22), rgba(0,0,0,0.9));
-      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #f3cf7a;
+      width: 3.9rem; height: 3.9rem; margin: 0 auto 0.8rem; border-radius: 9999px;
+      border: 1.5px solid rgba(223,178,91,0.78); background: radial-gradient(circle, rgba(223,178,91,0.22), rgba(0,0,0,0.9));
+      display: flex; align-items: center; justify-content: center; font-size: 1.55rem; color: #f3cf7a;
     }
 
-    /* Native Dialogs */
+    /* Native Dialogs & Controls Drawer */
     dialog:modal {
-      overscroll-behavior: contain; max-width: min(94vw, 44rem); width: 100%; max-height: 85dvh;
-      margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 1.25rem;
+      overscroll-behavior: contain; max-width: calc(100vw - 1.5rem); width: min(100%, 40rem); max-height: 84dvh;
+      margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 1.15rem;
       background-color: var(--card); color: var(--foreground);
+      box-shadow: inset 0 1px 0 rgba(255,240,205,0.1), 0 28px 70px -16px rgba(0,0,0,0.85);
     }
     dialog::backdrop {
       overflow: hidden; overscroll-behavior: contain; background-color: rgba(0,0,0,0);
@@ -656,9 +669,14 @@
       opacity: 0; transition-property: opacity, transform, display, overlay; transition-duration: 0.22s; transition-behavior: allow-discrete;
     }
     :is(dialog[open]):where(:not([data-closing])) { opacity: 1; @starting-style { opacity: 0; } }
-    :is(dialog[open]):where(:not([data-closing]))::backdrop { background-color: rgba(0,0,0,0.72); @starting-style { background-color: rgba(0,0,0,0); } }
-    .dlg-head { padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .dlg-body { padding: 1rem 1.15rem; overflow-y: auto; max-height: 64dvh; display: flex; flex-direction: column; gap: 0.7rem; }
+    :is(dialog[open]):where(:not([data-closing]))::backdrop { background-color: rgba(0,0,0,0.74); @starting-style { background-color: rgba(0,0,0,0); } }
+    .dlg-head { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; }
+    .dlg-body { padding: 0.9rem 1rem; overflow-y: auto; max-height: 64dvh; display: flex; flex-direction: column; gap: 0.65rem; }
+    .ctrl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.75rem 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border); background: var(--background);
+    }
+    .ctrl-title { font-size: 0.86rem; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -671,31 +689,32 @@
     <canvas id="portal-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" aria-hidden="true"></canvas>
     <div class="portal-card">
       <div class="portal-seal font-scholar" aria-hidden="true">ॐ</div>
-      <div class="font-mono-tech" style="font-size:0.72rem;color:#e2b45a;letter-spacing:0.1em;">GŪḌHA VIDYĀ · गुप्त ज्ञान-लोक</div>
-      <h2 class="font-scholar" style="font-size:1.75rem;font-weight:700;margin:0.35rem 0;color:#f8f3e8;" id="portal-title">VidyaKosh · विद्याकोश</h2>
-      <p style="font-size:0.86rem;color:#cbd5e1;margin:0 0 1.1rem;line-height:1.55;">
-        Consciousness, Quantum Reality, Pure Mathematics, Khagolshastra, Siddhanta & Deep Time — from Clarity to PhD Frontier.
+      <div class="font-mono-tech" style="font-size:0.7rem;color:#dfb25b;letter-spacing:0.12em;">GŪḌHA VIDYĀ · गुप्त ज्ञान-लोक</div>
+      <h2 class="font-scholar" style="font-size:1.65rem;font-weight:700;margin:0.35rem 0;color:#f8f3e8;" id="portal-title">VidyaKosh · विद्याकोश</h2>
+      <p style="font-size:0.84rem;color:#cbd5e1;margin:0 0 1rem;line-height:1.55;">
+        Consciousness, Quantum Reality, Pure Mathematics, Khagolshastra, Siddhanta & Deep Time — Clarity to PhD Frontier.
       </p>
-      <div style="display:flex;justify-content:center;margin-bottom:1.1rem;">
-        <div role="group" aria-label="Portal language" class="lang-seg" style="border-color:rgba(226,180,90,0.35);background:rgba(0,0,0,0.75);">
+      <div style="display:flex;justify-content:center;margin-bottom:1rem;">
+        <div role="group" aria-label="Portal language" class="lang-seg" style="border-color:rgba(223,178,91,0.35);background:rgba(0,0,0,0.75);">
           <button type="button" data-lang="en" class="lang-btn">English</button>
           <button type="button" data-lang="hi" class="lang-btn">हिन्दी</button>
           <button type="button" data-lang="dual" class="lang-btn">EN + हिं</button>
         </div>
       </div>
-      <button id="unseal-portal-btn" type="button" class="cta-btn" style="width:100%;padding:0.8rem 1rem;font-size:0.9rem;">
-        <span>Enter the Sanctum · लोक में प्रवेश करें</span> →
+      <button id="unseal-portal-btn" type="button" class="cta-btn" style="width:100%;padding:0.78rem 1rem;font-size:0.88rem;">
+        <span>Enter the Sanctum · लोक में प्रवेश करें</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </button>
     </div>
   </div>
 
   <!-- MAIN SHELL -->
   <div class="app-shell">
-    <!-- Minimal Floating Top HUD -->
+    <!-- Compact Top HUD (Never overflows 320px+) -->
     <header class="hud-top">
       <button id="brand-home-btn" type="button" class="brand-pill">
         <span class="brand-orb font-scholar" aria-hidden="true">ॐ</span>
-        <span id="brand-title" class="font-scholar" style="font-weight:700;font-size:0.92rem;">VidyaKosh</span>
+        <span id="brand-title" class="font-scholar" style="font-weight:700;font-size:0.88rem;white-space:nowrap;">VidyaKosh</span>
       </button>
 
       <div class="hud-cluster">
@@ -705,21 +724,10 @@
           <button type="button" data-lang="dual" class="lang-btn">दोनों</button>
         </div>
         <button id="open-search-btn" type="button" class="hud-icon-btn" aria-label="Search Archive">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
         </button>
-        <button id="sound-toggle-btn" type="button" class="hud-icon-btn" aria-label="Toggle sound">
-          <span id="sound-icon" style="font-size:0.82rem;" aria-hidden="true">🔇</span>
-        </button>
-        <button id="toggle-motion-btn" type="button" class="hud-icon-btn" aria-label="Pause motion">
-          <span id="motion-icon" style="font-size:0.7rem;" aria-hidden="true">⏸</span>
-        </button>
-        
-        <button id="pwa-install-btn" type="button" class="hud-icon-btn" aria-label="Install app" title="Install App">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        </button>
-        
-        <button id="theme-toggle-btn" type="button" class="hud-icon-btn" aria-label="Toggle theme" title="Toggle Theme">
-          <span id="theme-icon" aria-hidden="true">☀</span>
+        <button id="open-controls-btn" type="button" class="hud-icon-btn" aria-label="Sanctum Controls">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
       </div>
     </header>
@@ -728,24 +736,25 @@
 
     <main id="main-sanctum" class="world-stage" tabindex="-1">
 
-      <!-- WORLD 1: SANCTUM (3D Drag Stage + 3D Coverflow Tomes) -->
+      <!-- WORLD 1: SANCTUM -->
       <section id="world-sanctum" class="world-screen" aria-label="Sanctum">
         <div class="sanctum-layout">
-          <!-- Interactive 3D Projected Armillary / Quantum Sphere Stage -->
           <div class="stage-3d-hero">
             <div id="stage-3d-bg" class="stage-3d-bg"></div>
             <canvas id="stage-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;" aria-label="Draggable 3D realm geometry"></canvas>
             <div class="stage-3d-caption">
-              <div style="min-width:0;">
-                <div id="stage-realm-eyebrow" class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;"></div>
-                <h2 id="stage-tome-title" class="font-scholar" style="font-size:1.35rem;font-weight:700;margin:0.15rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></h2>
-                <p id="stage-tome-essence" class="muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34rem;"></p>
+              <div class="stage-meta">
+                <div id="stage-realm-eyebrow" class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                <h2 id="stage-tome-title" class="font-scholar" style="font-size:1.2rem;font-weight:700;margin:0.12rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></h2>
+                <p id="stage-tome-essence" class="muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></p>
               </div>
-              <button id="stage-enter-btn" type="button" class="cta-btn" style="flex-shrink:0;">Unseal Tome →</button>
+              <button id="stage-enter-btn" type="button" class="cta-btn" style="flex-shrink:0;">
+                <span id="stage-enter-lbl">Unseal</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
 
-          <!-- Realm Filter Bar -->
           <div class="carousel-bar">
             <div id="realm-tablist" class="chip-strip" role="tablist" aria-label="Filter realms">
               <button type="button" role="tab" class="chip-pill" aria-selected="true" data-realm="all">All 14</button>
@@ -753,133 +762,133 @@
               <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="law">Science & Math</button>
               <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="cosmos">Cosmos & Siddhanta</button>
             </div>
-            <span class="font-mono-tech" style="font-size:0.7rem;color:var(--muted-foreground);white-space:nowrap;" id="carousel-counter">1 / 14</span>
+            <span class="font-mono-tech" style="font-size:0.68rem;color:var(--muted-foreground);white-space:nowrap;flex-shrink:0;" id="carousel-counter">1 / 14</span>
           </div>
 
-          <!-- 3D Coverflow Carousel of Illuminated Tomes -->
           <div id="tome-coverflow" class="coverflow-viewport" role="region" aria-label="Illuminated Tomes Carousel"></div>
         </div>
       </section>
 
-      <!-- WORLD 2: INFINITE PANNABLE / ZOOMABLE NEURAL MIND-PALACE -->
+      <!-- WORLD 2: COSMOS MIND-PALACE -->
       <section id="world-cosmos" class="world-screen hidden" aria-label="Cosmos Mind Map">
         <div class="cosmos-wrap">
           <canvas id="cosmos-graph-canvas" style="width:100%;height:100%;display:block;cursor:grab;"></canvas>
           <div class="cosmos-hud-controls">
-            <button id="zoom-in-btn" type="button" class="hud-icon-btn" aria-label="Zoom in">+</button>
-            <button id="zoom-out-btn" type="button" class="hud-icon-btn" aria-label="Zoom out">−</button>
-            <button id="zoom-reset-btn" type="button" class="hud-icon-btn" aria-label="Reset view">⌖</button>
+            <button id="zoom-in-btn" type="button" class="hud-icon-btn" aria-label="Zoom in">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button id="zoom-out-btn" type="button" class="hud-icon-btn" aria-label="Zoom out">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button id="zoom-reset-btn" type="button" class="hud-icon-btn" aria-label="Reset view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            </button>
           </div>
           <div class="cosmos-inspector">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;">
-              <div style="display:flex;align-items:center;gap:0.6rem;min-width:0;">
-                <span id="graph-glyph" style="font-size:1.35rem;color:var(--primary);"></span>
-                <div style="min-width:0;">
-                  <div id="graph-title" class="font-scholar" style="font-weight:700;font-size:0.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+              <div style="display:flex;align-items:center;gap:0.6rem;min-width:0;flex:1;">
+                <span id="graph-glyph" class="font-scholar" style="font-size:1.3rem;color:var(--primary);flex-shrink:0;"></span>
+                <div style="min-width:0;flex:1;">
+                  <div id="graph-title" class="font-scholar" style="font-weight:700;font-size:0.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
                   <div id="graph-essence" class="muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;"></div>
                 </div>
               </div>
-              <button id="graph-enter-btn" type="button" class="cta-btn" style="flex-shrink:0;">Open →</button>
+              <button id="graph-enter-btn" type="button" class="cta-btn" style="flex-shrink:0;padding:0.46rem 0.85rem;">Open</button>
             </div>
             <div id="graph-bridges" class="chip-strip"></div>
           </div>
         </div>
       </section>
 
-      <!-- WORLD 3: VAULT (MASTERY RADAR + SYNTHESIS DECK) -->
+      <!-- WORLD 3: VAULT -->
       <section id="world-vault" class="world-screen hidden" aria-label="Mastery Vault">
         <div id="vault-scroll-body" class="vault-scroll"></div>
       </section>
     </main>
 
-    <!-- FLOATING 3-TAB PILL DOCK -->
+    <!-- FLOATING 3-TAB DOCK (SVG ICONS) -->
     <nav class="floating-dock-wrap" role="tablist" aria-label="Main Worlds">
       <div class="floating-dock">
         <button type="button" role="tab" class="dock-tab" aria-selected="true" data-world="sanctum">
-          <span aria-hidden="true">◈</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="12 2 19 9 12 22 5 9 12 2"/></svg>
           <span data-dock-lbl="sanctum">Sanctum</span>
         </button>
         <button type="button" role="tab" class="dock-tab" aria-selected="false" data-world="cosmos">
-          <span aria-hidden="true">✦</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16M8.5 6h7"/></svg>
           <span data-dock-lbl="cosmos">Mind Map</span>
         </button>
         <button type="button" role="tab" class="dock-tab" aria-selected="false" data-world="vault">
-          <span aria-hidden="true">☸</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
           <span data-dock-lbl="vault">Vault</span>
         </button>
       </div>
     </nav>
 
-    <!-- FULL-SCREEN UNIFIED STORY-PLAYER CHAMBER (OPTION 2 + OPTION 3) -->
+    <!-- UNIFIED STORY-PLAYER CHAMBER -->
     <section id="chamber-player" class="chamber-player hidden" aria-live="polite">
       <div id="chamber-scroll" class="chamber-scroll">
-        <!-- Bleed Editorial Hero -->
         <div class="chamber-hero-bleed">
           <img id="chamber-hero-img" class="chamber-hero-bg" alt="" aria-hidden="true" />
           <div class="chamber-hero-scrim" aria-hidden="true"></div>
-          <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;">
-            <button id="chamber-back-btn" type="button" class="chip-pill">← <span id="back-label">Back</span></button>
+          <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <button id="chamber-back-btn" type="button" class="chip-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+              <span id="back-label">Back</span>
+            </button>
             <span id="chamber-seal-badge" class="font-mono-tech chip-pill" style="cursor:default;">Unsealed</span>
           </div>
-          <div style="position:relative;z-index:2;max-width:46rem;width:100%;margin:1.25rem auto 0;">
-            <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.35rem;">
-              <span id="chamber-glyph" class="font-scholar" style="font-size:1.75rem;color:var(--primary);"></span>
-              <span id="chamber-realm-tag" class="font-mono-tech" style="font-size:0.72rem;color:var(--primary);text-transform:uppercase;"></span>
+          <div style="position:relative;z-index:2;max-width:46rem;width:100%;margin:1rem auto 0;">
+            <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.25rem;">
+              <span id="chamber-glyph" class="font-scholar" style="font-size:1.6rem;color:var(--primary);"></span>
+              <span id="chamber-realm-tag" class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;"></span>
             </div>
-            <h1 id="chamber-title" tabindex="-1" class="font-scholar" style="font-size:clamp(1.5rem, 4.8vw, 2.25rem);font-weight:700;margin:0;line-height:1.15;"></h1>
-            <p id="chamber-essence" class="muted-sm" style="font-size:0.86rem;font-style:italic;"></p>
+            <h1 id="chamber-title" tabindex="-1" class="font-scholar" style="font-size:clamp(1.38rem, 4.6vw, 2.15rem);font-weight:700;margin:0;line-height:1.18;"></h1>
+            <p id="chamber-essence" class="muted-sm" style="font-size:0.84rem;font-style:italic;"></p>
           </div>
         </div>
 
-        <!-- Continuous Story Flow -->
         <div id="story-flow" class="story-container">
-          <!-- 01: Core Thesis + Drop Cap -->
-          <div class="step-divider font-mono-tech">01 · <span id="lbl-thesis-step">Thesis & Lens</span></div>
-          <article id="chamber-thesis" class="dropcap-prose selectable" style="font-size:0.98rem;line-height:1.75;"></article>
+          <div class="step-divider font-mono-tech">01 · Thesis &amp; Lens</div>
+          <article id="chamber-thesis" class="dropcap-prose selectable" style="font-size:0.95rem;line-height:1.72;"></article>
 
-          <button id="compare-depth-btn" type="button" class="chip-pill" style="align-self:flex-start;">⇄ Compare Student ↔ PhD</button>
-          <div id="depth-compare-panel" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0.75rem;font-size:0.83rem;"></div>
+          <button id="compare-depth-btn" type="button" class="chip-pill" style="align-self:flex-start;">Compare Student ↔ PhD</button>
+          <div id="depth-compare-panel" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0.7rem;font-size:0.82rem;"></div>
 
-          <!-- 02: Inline Interactive Concept Simulator -->
-          <div class="step-divider font-mono-tech">02 · <span id="lbl-lab-step">Interactive Apparatus</span></div>
-          <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.75rem;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <h2 id="lab-title" class="font-scholar" style="font-size:1.05rem;font-weight:700;margin:0;">Apparatus</h2>
+          <div class="step-divider font-mono-tech">02 · Interactive Apparatus</div>
+          <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <div style="min-width:0;">
+                <h2 id="lab-title" class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0;">Apparatus</h2>
                 <p id="lab-subtitle" class="muted-sm"></p>
               </div>
               <span class="font-mono-tech chip-pill" style="cursor:default;">LIVE</span>
             </div>
-            <div style="border-radius:0.85rem;overflow:hidden;border:1px solid var(--border);">
-              <canvas id="lab-canvas" style="width:100%;display:block;" height="240"></canvas>
+            <div style="border-radius:0.8rem;overflow:hidden;border:1px solid var(--border);width:100%;">
+              <canvas id="lab-canvas" style="width:100%;display:block;" height="230"></canvas>
             </div>
-            <div id="lab-controls" style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.8rem;"></div>
+            <div id="lab-controls" style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.78rem;"></div>
           </div>
 
-          <!-- 03: Engraved Axiom & Deep Pillars -->
-          <div class="step-divider font-mono-tech">03 · <span id="lbl-pillars-step">Axioms & Structural Pillars</span></div>
+          <div class="step-divider font-mono-tech">03 · Axioms &amp; Pillars</div>
           <div class="manuscript-plate" style="border-left:3px solid var(--primary);">
-            <div class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;">Canonical Formulation · मूल सूत्र</div>
-            <div id="chamber-formula-expr" class="font-mono-tech selectable" style="font-size:0.9rem;font-weight:600;overflow-x:auto;padding:0.4rem 0;"></div>
-            <div id="chamber-formula-note" style="font-size:0.8rem;color:var(--muted-foreground);"></div>
+            <div class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;">Canonical Formulation · मूल सूत्र</div>
+            <div id="chamber-formula-expr" class="font-mono-tech selectable" style="font-size:0.86rem;font-weight:600;overflow-x:auto;max-width:100%;padding:0.35rem 0;"></div>
+            <div id="chamber-formula-note" style="font-size:0.78rem;color:var(--muted-foreground);"></div>
           </div>
-          <div id="chamber-pillars" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
+          <div id="chamber-pillars" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
 
-          <!-- 04: Scholar's Trial & Seal -->
-          <div class="step-divider font-mono-tech">04 · <span id="lbl-trial-step">Scholar’s Inquiry · तत्व-परीक्षा</span></div>
-          <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.75rem;">
-            <div id="trial-question" style="font-size:0.94rem;font-weight:600;"></div>
-            <div id="trial-options" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
-            <div id="trial-rationale" class="hidden" style="padding:0.75rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);font-size:0.84rem;"></div>
+          <div class="step-divider font-mono-tech">04 · Scholar’s Inquiry · तत्व-परीक्षा</div>
+          <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div id="trial-question" style="font-size:0.92rem;font-weight:600;"></div>
+            <div id="trial-options" style="display:flex;flex-direction:column;gap:0.48rem;"></div>
+            <div id="trial-rationale" class="hidden" style="padding:0.7rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);font-size:0.82rem;"></div>
           </div>
 
-          <!-- 05: Secret Bridges -->
-          <div class="step-divider font-mono-tech">05 · <span id="lbl-bridges-step">Continue Along Secret Bridges</span></div>
-          <div id="chamber-bridges" style="display:flex;flex-direction:column;gap:0.55rem;"></div>
+          <div class="step-divider font-mono-tech">05 · Secret Bridges</div>
+          <div id="chamber-bridges" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
         </div>
       </div>
 
-      <!-- Sticky Floating "Depth Lens" Pill (Live Morph Student ⇄ Master ⇄ PhD) -->
       <div class="depth-lens-dock">
         <div role="group" aria-label="Live Depth Lens" class="depth-lens-pill">
           <button type="button" data-chamber-depth="student" class="depth-lens-btn">Student · स्नातक</button>
@@ -893,30 +902,77 @@
   <!-- Search Dialog -->
   <dialog id="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
     <div class="dlg-head">
-      <h1 id="search-dialog-title" class="font-scholar" style="font-size:1.05rem;font-weight:700;margin:0;">Search Codex · ज्ञानकोश खोज</h1>
-      <button type="button" id="close-search-dialog" class="chip-pill">Esc</button>
+      <h1 id="search-dialog-title" class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0;">Search Codex · ज्ञानकोश खोज</h1>
+      <button type="button" id="close-search-dialog" class="chip-pill">Close</button>
     </div>
     <div class="dlg-body">
-      <input id="codex-search-input" type="search" autofocus placeholder="Search: Turiya, Entanglement, Aryabhata, Gödel, क्वांटम..." style="width:100%;padding:0.65rem 0.85rem;border-radius:0.85rem;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-size:0.9rem;" />
+      <input id="codex-search-input" type="search" autofocus placeholder="Search: Turiya, Entanglement, Aryabhata, Gödel, क्वांटम..." style="width:100%;padding:0.65rem 0.85rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-size:0.88rem;" />
       <div id="search-results" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+    </div>
+  </dialog>
+
+  <!-- Sanctum Controls Sheet Dialog -->
+  <dialog id="controls-dialog" closedby="any" aria-labelledby="controls-dialog-title">
+    <div class="dlg-head">
+      <h1 id="controls-dialog-title" class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0;">Sanctum Controls · नियंत्रण</h1>
+      <button type="button" id="close-controls-dialog" class="chip-pill">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Harmonic Chimes · ध्वनि</div>
+          <div class="muted-sm">Subtle synthesized resonance on interactions</div>
+        </div>
+        <button id="sound-toggle-btn" type="button" class="chip-pill"><span id="sound-label">Muted</span></button>
+      </div>
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Observatory Motion · गति</div>
+          <div class="muted-sm">Pause or resume orbital &amp; 3D animations</div>
+        </div>
+        <button id="toggle-motion-btn" type="button" class="chip-pill"><span id="motion-label">Active</span></button>
+      </div>
+      
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Sanctum Theme · दृश्य रूप</div>
+          <div class="muted-sm">Obsidian Night or Vellum Manuscript</div>
+        </div>
+        <button id="theme-toggle-btn" type="button" class="chip-pill"><span id="theme-label">Obsidian</span></button>
+      </div>
+      
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Install Mobile App · ऐप इंस्टॉल</div>
+          <div class="muted-sm">Add to Android/iOS Home Screen for offline use</div>
+        </div>
+        <button id="pwa-install-btn" type="button" class="cta-btn">Install</button>
+      </div>
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Threshold Gateway · प्रवेश द्वार</div>
+          <div class="muted-sm">Revisit the Sanctuary Vault entrance</div>
+        </div>
+        <button id="replay-portal-btn" type="button" class="chip-pill">Open</button>
+      </div>
     </div>
   </dialog>
 
   
   <dialog id="install-dialog" closedby="any" aria-labelledby="install-dialog-title">
     <div class="dlg-head">
-      <h1 id="install-dialog-title" class="font-scholar" style="font-size:1.05rem;font-weight:700;margin:0;">Install VidyaKosh · मोबाइल ऐप इंस्टॉल</h1>
+      <h1 id="install-dialog-title" class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0;">Install VidyaKosh · मोबाइल ऐप इंस्टॉल</h1>
       <button type="button" id="close-install-dialog" class="chip-pill">Close</button>
     </div>
     <div class="dlg-body">
       <div class="manuscript-plate">
         <strong>Android (Chrome / Edge / Brave)</strong>
-        <p class="muted-sm">Tap <strong>⋮</strong> → <strong>Install app</strong> or <strong>Add to Home screen</strong>. Runs full-screen offline.</p>
+        <p class="muted-sm">Tap browser menu <strong>⋮</strong> → <strong>Install app</strong> or <strong>Add to Home screen</strong>. Runs full-screen offline.</p>
         <p lang="hi" class="muted-sm">ब्राउज़र मेनू <strong>⋮</strong> → <strong>Install app</strong> चुनें।</p>
       </div>
       <div class="manuscript-plate">
         <strong>iPhone / iPad (Safari)</strong>
-        <p class="muted-sm">Tap <strong>Share</strong> (⎙) → <strong>Add to Home Screen</strong>.</p>
+        <p class="muted-sm">Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</p>
       </div>
     </div>
   </dialog>
@@ -1307,7 +1363,7 @@
       {
         id: "ancient",
         realm: "mind",
-        glyph: "𓂀",
+        glyph: "◈",
         colorVar: "--chart-4",
         orbitRing: 0,
         angle: 4.85,
@@ -1417,7 +1473,7 @@
       {
         id: "science",
         realm: "law",
-        glyph: "⚗",
+        glyph: "⚛",
         colorVar: "--chart-5",
         orbitRing: 1,
         angle: 0.4,
@@ -1963,7 +2019,7 @@
       {
         id: "biology",
         realm: "law",
-        glyph: "🧬",
+        glyph: "∞",
         colorVar: "--chart-4",
         orbitRing: 1,
         angle: 0.98,
@@ -2399,7 +2455,7 @@
       {
         id: "geology",
         realm: "cosmos",
-        glyph: "⛰",
+        glyph: "△",
         colorVar: "--chart-3",
         orbitRing: 2,
         angle: 4.0,
@@ -2567,11 +2623,13 @@
 
     
 
+    
+
     const state = {
       lang: "dual",
       depth: "phd",
       realmFilter: "all",
-      activeWorld: "sanctum", // sanctum | cosmos | vault
+      activeWorld: "sanctum",
       inChamber: false,
       selectedId: "quantum",
       compareOpen: false,
@@ -2580,7 +2638,7 @@
       explored: new Set(),
       sealed: new Set(),
       rot3D: { yaw: 0.4, pitch: 0.35, dragging: false, lx: 0, ly: 0 },
-      graphCam: { x: 0, y: 0, zoom: 1, dragging: false, lx: 0, ly: 0, moved: false },
+      graphCam: { x: 0, y: 0, zoom: null, dragging: false, lx: 0, ly: 0, moved: false },
       labParams: {
         coherence: 0.85,
         slitSep: 0.5,
@@ -2659,15 +2717,15 @@
       const getVar = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
       return {
         isLight,
-        bg: getVar("--background", isLight ? "#f4efe3" : "#000000"),
-        card: getVar("--card", isLight ? "#fffdf7" : "#0b0e17"),
-        fg: getVar("--foreground", isLight ? "#18140e" : "#f6f1e7"),
-        muted: getVar("--muted-foreground", isLight ? "#5b5244" : "#9ca3b3"),
-        border: getVar("--border", isLight ? "rgba(142,91,0,0.22)" : "rgba(226,180,90,0.22)"),
-        primary: getVar("--primary", isLight ? "#8e5b00" : "#e2b45a"),
+        bg: getVar("--background", isLight ? "#f3ede0" : "#030408"),
+        card: getVar("--card", isLight ? "#fffdf7" : "#0c101b"),
+        fg: getVar("--foreground", isLight ? "#19150f" : "#f4efe4"),
+        muted: getVar("--muted-foreground", isLight ? "#5a5143" : "#9da4b4"),
+        border: getVar("--border", isLight ? "rgba(132,86,12,0.24)" : "rgba(214,170,86,0.24)"),
+        primary: getVar("--primary", isLight ? "#8a5800" : "#dfb25b"),
         accent: getVar("--accent", isLight ? "#0369a1" : "#38bdf8"),
         charts: [
-          getVar("--chart-1", "#e2b45a"),
+          getVar("--chart-1", "#dfb25b"),
           getVar("--chart-2", "#38bdf8"),
           getVar("--chart-3", "#f59e0b"),
           getVar("--chart-4", "#34d399"),
@@ -2682,7 +2740,7 @@
     }
     function resizeCanvasHiDPI(canvas) {
       const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return { w: 400, h: 280 };
+      if (!rect.width || !rect.height) return { w: 360, h: 240 };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.round(rect.width * dpr), th = Math.round(rect.height * dpr);
       if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
@@ -2691,7 +2749,6 @@
       return { w: rect.width, h: rect.height };
     }
 
-    // Bind Portal Image
     document.getElementById("portal-art-img").src = ARTWORK.portal;
 
     // =========================================================================
@@ -2719,7 +2776,7 @@
         portalCtx.translate(cx, cy);
         portalCtx.rotate(portalTime * (idx % 2 === 0 ? 0.04 : -0.03));
         portalCtx.beginPath(); portalCtx.arc(0, 0, r, 0, Math.PI * 2);
-        portalCtx.strokeStyle = "rgba(226, 180, 90, 0.24)";
+        portalCtx.strokeStyle = "rgba(223, 178, 91, 0.24)";
         portalCtx.lineWidth = 1;
         if (idx === 1) portalCtx.setLineDash([6, 8]);
         portalCtx.stroke(); portalCtx.restore();
@@ -2769,7 +2826,7 @@
       dialog.close();
     }
     function setupDialogs() {
-      ["search-dialog", "install-dialog"].forEach(id => {
+      ["search-dialog", "controls-dialog", "install-dialog"].forEach(id => {
         const dlg = document.getElementById(id);
         if (!dlg) return;
         dlg.addEventListener("cancel", e => { e.preventDefault(); closeTopLayer(dlg); });
@@ -2783,7 +2840,7 @@
     }
 
     // =========================================================================
-    // WORLD 1A: INTERACTIVE 3D-PROJECTED ARMILLARY / POLYHEDRON STAGE
+    // 3D STAGE CANVAS
     // =========================================================================
     const stageCanvas = document.getElementById("stage-3d-canvas");
     const stageCtx = stageCanvas.getContext("2d");
@@ -2798,82 +2855,72 @@
       return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp, z: z2, p: persp };
     }
 
+    const STARS = Array.from({ length: 110 }, (_, i) => ({
+      x: ((i * 193 + 37) % 1000) / 1000,
+      y: ((i * 317 + 71) % 1000) / 1000,
+      r: (i % 4 === 0 ? 1.7 : 0.9),
+      depth: (i % 3) + 1,
+      phase: (i * 0.7) % (Math.PI * 2)
+    }));
+
     function draw3DStage() {
       if (state.inChamber || state.activeWorld !== "sanctum") return;
       const { w, h } = resizeCanvasHiDPI(stageCanvas);
       const theme = getThemeColors();
       const d = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
       const accent = resolveColor(d.colorVar, theme);
-      const cx = w * 0.5, cy = h * 0.43, R = Math.min(w * 0.34, h * 0.39);
+      const cx = w * 0.5, cy = h * 0.42, R = Math.min(w * 0.32, h * 0.38);
       const yaw = state.rot3D.yaw + (state.motionPaused ? 0 : animTime * 0.32);
       const pitch = state.rot3D.pitch;
 
       stageCtx.clearRect(0, 0, w, h);
 
-      // Ambient 3D starfield
-      STARS.slice(0, 65).forEach(s => {
-        const pt = project3D((s.x - 0.5) * 3.4, (s.y - 0.5) * 2.2, (s.depth - 2) * 0.8, yaw * 0.25, pitch * 0.2, cx, cy, R);
+      STARS.slice(0, 60).forEach(s => {
+        const pt = project3D((s.x - 0.5) * 3.2, (s.y - 0.5) * 2.1, (s.depth - 2) * 0.8, yaw * 0.25, pitch * 0.2, cx, cy, R);
         const tw = 0.25 + 0.5 * Math.sin(animTime * 1.4 + s.phase);
         stageCtx.fillStyle = theme.isLight ? `rgba(120,80,20,${tw * 0.25})` : `rgba(243,207,122,${tw * 0.55})`;
         stageCtx.beginPath(); stageCtx.arc(pt.x, pt.y, s.r * pt.p, 0, Math.PI * 2); stageCtx.fill();
       });
 
-      // 3 Rotating 3D Armillary Gimbal Rings (Tilted Planes)
-      const tilts = [
-        [0, 0],
-        [Math.PI / 3, 0.5],
-        [-Math.PI / 3, -0.6]
-      ];
-      tilts.forEach(([tx, tz], ringIdx) => {
+      [[0, 0], [Math.PI / 3, 0.5], [-Math.PI / 3, -0.6]].forEach(([tx, tz], ringIdx) => {
         stageCtx.beginPath();
         for (let i = 0; i <= 64; i++) {
           const a = (i / 64) * Math.PI * 2;
           let x = Math.cos(a) * (1 - ringIdx * 0.12), y = Math.sin(a) * (1 - ringIdx * 0.12), z = 0;
-          // rotate around X by tx, Z by tz
-          const y1 = y * Math.cos(tx) - z * Math.sin(tx);
-          const z1 = y * Math.sin(tx) + z * Math.cos(tx);
-          const x2 = x * Math.cos(tz) - y1 * Math.sin(tz);
-          const y2 = x * Math.sin(tz) + y1 * Math.cos(tz);
+          const y1 = y * Math.cos(tx) - z * Math.sin(tx), z1 = y * Math.sin(tx) + z * Math.cos(tx);
+          const x2 = x * Math.cos(tz) - y1 * Math.sin(tz), y2 = x * Math.sin(tz) + y1 * Math.cos(tz);
           const p = project3D(x2, y2, z1, yaw * (ringIdx === 1 ? -0.7 : 1), pitch, cx, cy, R);
           if (i === 0) stageCtx.moveTo(p.x, p.y); else stageCtx.lineTo(p.x, p.y);
         }
         stageCtx.strokeStyle = ringIdx === 0 ? accent : theme.primary;
-        stageCtx.globalAlpha = ringIdx === 0 ? 0.8 : 0.35;
+        stageCtx.globalAlpha = ringIdx === 0 ? 0.82 : 0.35;
         stageCtx.lineWidth = ringIdx === 0 ? 1.8 : 1.1;
-        stageCtx.stroke();
-        stageCtx.globalAlpha = 1;
+        stageCtx.stroke(); stageCtx.globalAlpha = 1;
       });
 
-      // 3D Octahedron / Sacred Core inside Gimbals
       const verts = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(([vx,vy,vz]) =>
         project3D(vx * 0.42, vy * 0.42, vz * 0.42, yaw * 1.4, pitch, cx, cy, R)
       );
-      const edges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
-      stageCtx.strokeStyle = accent;
-      stageCtx.globalAlpha = 0.5;
-      stageCtx.lineWidth = 1.1;
-      edges.forEach(([a, b]) => {
+      stageCtx.strokeStyle = accent; stageCtx.globalAlpha = 0.5; stageCtx.lineWidth = 1.1;
+      [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]].forEach(([a, b]) => {
         stageCtx.beginPath(); stageCtx.moveTo(verts[a].x, verts[a].y); stageCtx.lineTo(verts[b].x, verts[b].y); stageCtx.stroke();
       });
       stageCtx.globalAlpha = 1;
 
-      // Central Luminous Glyph
-      const glow = stageCtx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+      const glow = stageCtx.createRadialGradient(cx, cy, 4, cx, cy, 32);
       glow.addColorStop(0, accent); glow.addColorStop(1, "transparent");
       stageCtx.fillStyle = glow; stageCtx.globalAlpha = 0.32;
-      stageCtx.beginPath(); stageCtx.arc(cx, cy, 34, 0, Math.PI * 2); stageCtx.fill();
+      stageCtx.beginPath(); stageCtx.arc(cx, cy, 32, 0, Math.PI * 2); stageCtx.fill();
       stageCtx.globalAlpha = 1;
 
       stageCtx.fillStyle = theme.fg;
-      stageCtx.font = "700 22px 'Segoe UI Symbol', Georgia, serif";
+      stageCtx.font = "700 20px 'Segoe UI Symbol', Georgia, serif";
       stageCtx.textAlign = "center"; stageCtx.textBaseline = "middle";
       stageCtx.fillText(d.glyph, cx, cy);
     }
 
     stageCanvas.addEventListener("pointerdown", e => {
-      state.rot3D.dragging = true;
-      state.rot3D.lx = e.clientX; state.rot3D.ly = e.clientY;
-      stageCanvas.style.cursor = "grabbing";
+      state.rot3D.dragging = true; state.rot3D.lx = e.clientX; state.rot3D.ly = e.clientY;
     });
     window.addEventListener("pointermove", e => {
       if (state.rot3D.dragging) {
@@ -2883,24 +2930,21 @@
         if (state.motionPaused) draw3DStage();
       }
     });
-    window.addEventListener("pointerup", () => {
-      state.rot3D.dragging = false;
-      stageCanvas.style.cursor = "grab";
-    });
+    window.addEventListener("pointerup", () => { state.rot3D.dragging = false; });
 
     // =========================================================================
-    // WORLD 1B: 3D COVERFLOW TOME CAROUSEL
+    // 3D COVERFLOW CAROUSEL
     // =========================================================================
     const coverflowEl = document.getElementById("tome-coverflow");
     let visibleDisciplines = [...DISCIPLINES];
 
     function updateStageSpotlight() {
       const d = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
-      const bgEl = document.getElementById("stage-3d-bg");
-      bgEl.style.backgroundImage = `url("${d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal)}")`;
+      document.getElementById("stage-3d-bg").style.backgroundImage = `url("${d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal)}")`;
       document.getElementById("stage-realm-eyebrow").textContent = t(REALM_LABELS[d.realm]);
       document.getElementById("stage-tome-title").textContent = `${d.glyph} ${t(d.title)}`;
       document.getElementById("stage-tome-essence").textContent = t(d.essence);
+      document.getElementById("stage-enter-lbl").textContent = state.lang === "hi" ? "खोलें" : "Unseal";
 
       const idx = visibleDisciplines.findIndex(x => x.id === d.id);
       document.getElementById("carousel-counter").textContent = `${idx >= 0 ? idx + 1 : 1} / ${visibleDisciplines.length}`;
@@ -2916,13 +2960,10 @@
       cards.forEach(card => {
         const cardCenter = card.offsetLeft + card.offsetWidth / 2;
         const delta = (cardCenter - viewCenter) / (card.offsetWidth * 1.15);
-        const clamped = Math.max(-1.6, Math.min(1.6, delta));
+        const clamped = Math.max(-1.5, Math.min(1.5, delta));
         const absD = Math.abs(clamped);
-        const rotY = clamped * -22;
-        const scale = Math.max(0.84, 1 - absD * 0.12);
-        const opacity = Math.max(0.52, 1 - absD * 0.35);
-        card.style.transform = `rotateY(${rotY}deg) scale(${scale})`;
-        card.style.opacity = opacity;
+        card.style.transform = `rotateY(${clamped * -20}deg) scale(${Math.max(0.84, 1 - absD * 0.12)})`;
+        card.style.opacity = Math.max(0.52, 1 - absD * 0.35);
         if (absD < closestDist) { closestDist = absD; closestCard = card; }
       });
 
@@ -2944,15 +2985,15 @@
             <img src="${imgUrl}" class="tome-card-art" alt="" aria-hidden="true" loading="lazy" />
             <div class="tome-card-scrim" aria-hidden="true"></div>
             <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;">
-              <span class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;">${escapeHtml(REALM_LABELS[d.realm].en.split("·")[0])}</span>
-              <span class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);">${sealedCount > 0 ? "✦ " + sealedCount + "/3" : expCount + "/3"}</span>
+              <span class="font-mono-tech" style="font-size:0.66rem;color:var(--primary);text-transform:uppercase;">${escapeHtml(REALM_LABELS[d.realm].en.split("·")[0])}</span>
+              <span class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);">${sealedCount > 0 ? sealedCount + "/3" : expCount + "/3"}</span>
             </div>
             <div style="position:relative;z-index:2;">
-              <div class="font-scholar" style="font-size:2rem;line-height:1;color:var(${d.colorVar});margin-bottom:0.45rem;">${d.glyph}</div>
-              <div class="font-scholar" style="font-weight:700;font-size:1.08rem;line-height:1.25;">${escapeHtml(t(d.title))}</div>
+              <div class="font-scholar" style="font-size:1.85rem;line-height:1;color:var(${d.colorVar});margin-bottom:0.4rem;">${d.glyph}</div>
+              <div class="font-scholar" style="font-weight:700;font-size:1.02rem;line-height:1.25;">${escapeHtml(t(d.title))}</div>
               <p class="muted-sm" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(t(d.subtitle))}</p>
             </div>
-            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:0.5rem;border-top:1px solid var(--border);font-size:0.74rem;">
+            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:0.45rem;border-top:1px solid var(--border);font-size:0.72rem;">
               <span style="color:var(--muted-foreground);">Student → PhD</span>
               <span style="color:var(--primary);font-weight:700;">${state.lang === "hi" ? "खोलें →" : "Open →"}</span>
             </div>
@@ -2980,58 +3021,44 @@
     coverflowEl.addEventListener("scroll", () => requestAnimationFrame(applyCoverflow3D), { passive: true });
 
     // =========================================================================
-    // WORLD 2: PANNABLE / PINCH-ZOOMABLE NEURAL MIND-PALACE GRAPH
+    // WORLD 2: PANNABLE + PINCH-ZOOMABLE NEURAL MIND-PALACE GRAPH
     // =========================================================================
     const graphCanvas = document.getElementById("cosmos-graph-canvas");
     const graphCtx = graphCanvas.getContext("2d");
 
-    // Pre-computed spatial coordinates in world space (-420..+420)
     const GRAPH_POS = {};
-    DISCIPLINES.forEach((d, idx) => {
-      const ringR = d.orbitRing === 0 ? 135 : (d.orbitRing === 1 ? 265 : 390);
+    DISCIPLINES.forEach(d => {
+      const ringR = d.orbitRing === 0 ? 120 : (d.orbitRing === 1 ? 235 : 350);
       GRAPH_POS[d.id] = { x: Math.cos(d.angle) * ringR, y: Math.sin(d.angle) * ringR };
     });
-
-    const STARS = Array.from({ length: 110 }, (_, i) => ({
-      x: ((i * 193 + 37) % 1000) / 1000,
-      y: ((i * 317 + 71) % 1000) / 1000,
-      r: (i % 4 === 0 ? 1.7 : 0.9),
-      depth: (i % 3) + 1,
-      phase: (i * 0.7) % (Math.PI * 2)
-    }));
 
     function drawCosmosGraph() {
       if (state.inChamber || state.activeWorld !== "cosmos") return;
       const { w, h } = resizeCanvasHiDPI(graphCanvas);
       const theme = getThemeColors();
+      if (state.graphCam.zoom === null) {
+        state.graphCam.zoom = Math.max(0.42, Math.min(1.05, Math.min(w - 36, h * 0.54) / 830));
+      }
       const cx = w / 2 + state.graphCam.x;
-      const cy = h * 0.44 + state.graphCam.y;
+      const cy = h * 0.39 + state.graphCam.y;
       const z = state.graphCam.zoom;
 
       graphCtx.clearRect(0, 0, w, h);
 
-      // Subtle Nebula Dust
       STARS.forEach(s => {
         const tw = 0.25 + 0.5 * Math.sin(animTime * 1.2 + s.phase);
-        graphCtx.fillStyle = theme.isLight ? `rgba(120,80,20,${tw * 0.22})` : `rgba(226,180,90,${tw * 0.45})`;
+        graphCtx.fillStyle = theme.isLight ? `rgba(120,80,20,${tw * 0.22})` : `rgba(223,178,91,${tw * 0.45})`;
         graphCtx.beginPath(); graphCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); graphCtx.fill();
       });
 
-      // World Concentric Realms
-      [135, 265, 390].forEach(r => {
-        graphCtx.beginPath();
-        graphCtx.arc(cx, cy, r * z, 0, Math.PI * 2);
-        graphCtx.strokeStyle = theme.border;
-        graphCtx.lineWidth = 1;
-        graphCtx.setLineDash([4, 6]);
-        graphCtx.stroke();
-        graphCtx.setLineDash([]);
+      [120, 235, 350].forEach(r => {
+        graphCtx.beginPath(); graphCtx.arc(cx, cy, r * z, 0, Math.PI * 2);
+        graphCtx.strokeStyle = theme.border; graphCtx.lineWidth = 1; graphCtx.setLineDash([4, 6]);
+        graphCtx.stroke(); graphCtx.setLineDash([]);
       });
 
-      // Draw all synthesis bridge edges
       DISCIPLINES.forEach(d => {
-        const p1 = GRAPH_POS[d.id];
-        const isSel = d.id === state.selectedId;
+        const p1 = GRAPH_POS[d.id], isSel = d.id === state.selectedId;
         d.connections.forEach(c => {
           const p2 = GRAPH_POS[c.targetId];
           if (!p2) return;
@@ -3040,41 +3067,38 @@
           graphCtx.quadraticCurveTo(cx, cy, cx + p2.x * z, cy + p2.y * z);
           graphCtx.strokeStyle = isSel ? resolveColor(d.colorVar, theme) : theme.border;
           graphCtx.globalAlpha = isSel ? 0.85 : 0.28;
-          graphCtx.lineWidth = isSel ? 2.2 : 1;
+          graphCtx.lineWidth = isSel ? 2.1 : 1;
           graphCtx.stroke();
         });
       });
       graphCtx.globalAlpha = 1;
 
-      // Draw 14 Nodes
       DISCIPLINES.forEach(d => {
-        const pos = GRAPH_POS[d.id];
-        const sx = cx + pos.x * z, sy = cy + pos.y * z;
-        const isSel = d.id === state.selectedId;
-        const col = resolveColor(d.colorVar, theme);
-        const nr = (isSel ? 24 : 18) * Math.max(0.85, Math.min(1.25, z));
+        const pos = GRAPH_POS[d.id], sx = cx + pos.x * z, sy = cy + pos.y * z;
+        const isSel = d.id === state.selectedId, col = resolveColor(d.colorVar, theme);
+        const nr = (isSel ? 22 : 17) * Math.max(0.82, Math.min(1.22, z));
 
         if (isSel) {
-          const halo = graphCtx.createRadialGradient(sx, sy, 4, sx, sy, nr + 18);
+          const halo = graphCtx.createRadialGradient(sx, sy, 4, sx, sy, nr + 16);
           halo.addColorStop(0, col); halo.addColorStop(1, "transparent");
           graphCtx.fillStyle = halo; graphCtx.globalAlpha = 0.4;
-          graphCtx.beginPath(); graphCtx.arc(sx, sy, nr + 18, 0, Math.PI * 2); graphCtx.fill();
+          graphCtx.beginPath(); graphCtx.arc(sx, sy, nr + 16, 0, Math.PI * 2); graphCtx.fill();
           graphCtx.globalAlpha = 1;
         }
 
         graphCtx.beginPath(); graphCtx.arc(sx, sy, nr, 0, Math.PI * 2);
         graphCtx.fillStyle = theme.card; graphCtx.fill();
-        graphCtx.lineWidth = isSel ? 2.6 : 1.5; graphCtx.strokeStyle = col; graphCtx.stroke();
+        graphCtx.lineWidth = isSel ? 2.5 : 1.5; graphCtx.strokeStyle = col; graphCtx.stroke();
 
         graphCtx.fillStyle = theme.fg;
-        graphCtx.font = `600 ${Math.round(14 * Math.max(0.85, Math.min(1.2, z)))}px 'Segoe UI Symbol', Georgia, serif`;
+        graphCtx.font = `600 ${Math.round(13 * Math.max(0.85, Math.min(1.2, z)))}px 'Segoe UI Symbol', Georgia, serif`;
         graphCtx.textAlign = "center"; graphCtx.textBaseline = "middle";
         graphCtx.fillText(d.glyph, sx, sy);
 
         const lbl = state.lang === "hi" ? d.title.hi.split(" ")[0] : d.title.en.split(":")[0].split("&")[0].trim().split(" ")[0];
         graphCtx.font = (isSel ? "700 " : "500 ") + "12px Inter, sans-serif";
         graphCtx.fillStyle = isSel ? theme.fg : theme.muted;
-        graphCtx.fillText(lbl, sx, sy + nr + 13);
+        graphCtx.fillText(lbl, sx, sy + nr + 12);
       });
     }
 
@@ -3102,12 +3126,32 @@
       });
     }
 
+    // Pan + Pinch-Zoom Support for Android Touchscreen
+    const activePtrs = new Map();
+    let lastPinchDist = null;
     graphCanvas.addEventListener("pointerdown", e => {
-      state.graphCam.dragging = true; state.graphCam.moved = false;
-      state.graphCam.lx = e.clientX; state.graphCam.ly = e.clientY;
-      graphCanvas.style.cursor = "grabbing";
+      activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePtrs.size === 1) {
+        state.graphCam.dragging = true; state.graphCam.moved = false;
+        state.graphCam.lx = e.clientX; state.graphCam.ly = e.clientY;
+      } else if (activePtrs.size === 2) {
+        state.graphCam.dragging = false;
+        const pts = [...activePtrs.values()];
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
     });
     window.addEventListener("pointermove", e => {
+      if (activePtrs.has(e.pointerId)) activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePtrs.size === 2) {
+        const pts = [...activePtrs.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist) {
+          state.graphCam.zoom = Math.max(0.55, Math.min(2.2, state.graphCam.zoom * (dist / lastPinchDist)));
+          drawCosmosGraph();
+        }
+        lastPinchDist = dist;
+        return;
+      }
       if (!state.graphCam.dragging) return;
       const dx = e.clientX - state.graphCam.lx, dy = e.clientY - state.graphCam.ly;
       if (Math.hypot(dx, dy) > 3) state.graphCam.moved = true;
@@ -3116,12 +3160,13 @@
       drawCosmosGraph();
     });
     window.addEventListener("pointerup", e => {
+      activePtrs.delete(e.pointerId);
+      if (activePtrs.size < 2) lastPinchDist = null;
       if (!state.graphCam.dragging) return;
       state.graphCam.dragging = false;
-      graphCanvas.style.cursor = "grab";
       if (!state.graphCam.moved && e.target === graphCanvas) {
         const r = graphCanvas.getBoundingClientRect();
-        const cx = r.width / 2 + state.graphCam.x, cy = r.height * 0.44 + state.graphCam.y, z = state.graphCam.zoom;
+        const cx = r.width / 2 + state.graphCam.x, cy = r.height * 0.39 + state.graphCam.y, z = state.graphCam.zoom || 0.5;
         const px = e.clientX - r.left, py = e.clientY - r.top;
         for (const d of DISCIPLINES) {
           const sx = cx + GRAPH_POS[d.id].x * z, sy = cy + GRAPH_POS[d.id].y * z;
@@ -3134,21 +3179,21 @@
         }
       }
     });
+    window.addEventListener("pointercancel", e => { activePtrs.delete(e.pointerId); lastPinchDist = null; state.graphCam.dragging = false; });
     graphCanvas.addEventListener("wheel", e => {
       e.preventDefault();
-      state.graphCam.zoom = Math.max(0.55, Math.min(2.1, state.graphCam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      state.graphCam.zoom = Math.max(0.55, Math.min(2.2, state.graphCam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
       drawCosmosGraph();
     }, { passive: false });
 
-    document.getElementById("zoom-in-btn").onclick = () => { state.graphCam.zoom = Math.min(2.1, state.graphCam.zoom * 1.2); drawCosmosGraph(); };
+    document.getElementById("zoom-in-btn").onclick = () => { state.graphCam.zoom = Math.min(2.2, state.graphCam.zoom * 1.2); drawCosmosGraph(); };
     document.getElementById("zoom-out-btn").onclick = () => { state.graphCam.zoom = Math.max(0.55, state.graphCam.zoom * 0.82); drawCosmosGraph(); };
-    document.getElementById("zoom-reset-btn").onclick = () => { state.graphCam = { ...state.graphCam, x: 0, y: 0, zoom: 1 }; drawCosmosGraph(); };
+    document.getElementById("zoom-reset-btn").onclick = () => { state.graphCam = { ...state.graphCam, x: 0, y: 0, zoom: null }; drawCosmosGraph(); };
 
     // =========================================================================
-    // INLINE SIMULATION LAB ENGINE (INSIDE STORY PLAYER)
+    // INLINE SIMULATION LAB ENGINE
     // =========================================================================
     let labTime = 0;
-
     function drawLabEngine(canvas, labType, colorVar) {
       const { w, h } = resizeCanvasHiDPI(canvas);
       const ctx = canvas.getContext("2d");
@@ -3156,7 +3201,7 @@
       const accent = resolveColor(colorVar, theme);
 
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = theme.isLight ? "rgba(244, 239, 227, 0.94)" : "rgba(4, 6, 12, 0.96)";
+      ctx.fillStyle = theme.isLight ? "rgba(243, 237, 224, 0.94)" : "rgba(4, 6, 12, 0.96)";
       ctx.fillRect(0, 0, w, h);
 
       if (labType === "quantum-wave") {
@@ -3183,7 +3228,7 @@
         for (let i = 0; i < 6; i++) {
           const r = maxR * (1 - i * 0.145), isAct = i === activeLayer;
           ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fillStyle = isAct ? (theme.isLight ? "rgba(142,91,0,0.16)" : "rgba(226,180,90,0.22)") : "transparent";
+          ctx.fillStyle = isAct ? (theme.isLight ? "rgba(138,88,0,0.16)" : "rgba(223,178,91,0.22)") : "transparent";
           ctx.fill(); ctx.strokeStyle = isAct ? accent : theme.border; ctx.lineWidth = isAct ? 2.4 : 1; ctx.stroke();
         }
         const pulseR = Math.max(6, maxR * (1 - activeLayer * 0.145) + Math.sin(labTime * 2) * 3.5);
@@ -3316,7 +3361,7 @@
     }
 
     // =========================================================================
-    // WORLD 3: VAULT & SYNTHESIS DECK
+    // VAULT
     // =========================================================================
     function renderVault() {
       const pct = Math.round((state.sealed.size / 42) * 100);
@@ -3325,38 +3370,37 @@
       const lastD = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
 
       document.getElementById("vault-scroll-body").innerHTML = `
-        <div style="max-width:56rem;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem;">
-          <div class="manuscript-plate" style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;">
-            <svg width="102" height="102" viewBox="0 0 102 102" aria-hidden="true">
+        <div style="max-width:54rem;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem;">
+          <div class="manuscript-plate" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+            <svg width="96" height="96" viewBox="0 0 102 102" aria-hidden="true">
               <circle cx="51" cy="51" r="42" fill="none" stroke="var(--border)" stroke-width="7"/>
               <circle cx="51" cy="51" r="42" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 51 51)"/>
               <text x="51" y="51" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)" font-size="17" font-weight="700">${pct}%</text>
             </svg>
-            <div style="flex:1;min-width:190px;">
-              <div class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);">TATTVA MASTERY VAULT · सिद्धि कोश</div>
-              <h2 class="font-scholar" style="font-size:1.25rem;font-weight:700;margin:0.15rem 0;">${state.sealed.size} / 42 Tattva Seals Unlocked</h2>
+            <div style="flex:1;min-width:170px;">
+              <div class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);">TATTVA MASTERY VAULT · सिद्धि कोश</div>
+              <h2 class="font-scholar" style="font-size:1.18rem;font-weight:700;margin:0.15rem 0;">${state.sealed.size} / 42 Seals Unlocked</h2>
               <p class="muted-sm">${state.explored.size} / 42 strata explored across 14 realms.</p>
-              <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
-                <button id="vault-resume-btn" type="button" class="cta-btn">Resume ${lastD.glyph} ${escapeHtml(lastD.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])} →</button>
-                <button id="vault-portal-btn" type="button" class="chip-pill">✦ Gateway</button>
+              <div style="margin-top:0.6rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button id="vault-resume-btn" type="button" class="cta-btn">Resume ${lastD.glyph} ${escapeHtml(lastD.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">Grand Synthesis Threads · महा-समन्वय</div>
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.6rem;">Grand Synthesis Threads · महा-समन्वय</div>
             <div class="synth-deck">
               ${SYNTHESIS_THREADS.map(th => `
                 <article class="synth-slide">
                   <div>
-                    <h3 class="font-scholar" style="font-size:1.05rem;font-weight:700;margin:0 0 0.45rem;">${escapeHtml(t(th.title))}</h3>
-                    <div style="font-size:0.84rem;line-height:1.58;">${tRichHtml(th.summary)}</div>
+                    <h3 class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0 0 0.4rem;">${escapeHtml(t(th.title))}</h3>
+                    <div style="font-size:0.83rem;line-height:1.58;">${tRichHtml(th.summary)}</div>
                   </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:0.35rem;padding-top:0.55rem;border-top:1px solid var(--border);">
+                  <div style="display:flex;flex-wrap:wrap;gap:0.35rem;padding-top:0.5rem;border-top:1px solid var(--border);">
                     ${th.domains.map(id => {
                       const disc = DISCIPLINES.find(x => x.id === id);
-                      return `<button type="button" data-deck-jump="${id}" class="chip-pill">${disc.glyph} ${escapeHtml(disc.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])} →</button>`;
+                      return `<button type="button" data-deck-jump="${id}" class="chip-pill">${disc.glyph} ${escapeHtml(disc.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>`;
                     }).join("")}
                   </div>
                 </article>
@@ -3365,17 +3409,17 @@
           </div>
 
           <div>
-            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">All 14 Tomes Registry</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.55rem;">
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.6rem;">All 14 Tomes Registry</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0.5rem;">
               ${DISCIPLINES.map(d => {
                 const s = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
                 return `
                   <button type="button" data-vjump="${d.id}" class="manuscript-plate" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.65rem 0.85rem;cursor:pointer;text-align:left;">
-                    <span style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
-                      <span style="color:var(${d.colorVar});font-size:1.15rem;">${d.glyph}</span>
-                      <span style="font-size:0.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t(d.title))}</span>
+                    <span style="display:flex;align-items:center;gap:0.5rem;min-width:0;flex:1;">
+                      <span style="color:var(${d.colorVar});font-size:1.1rem;flex-shrink:0;">${d.glyph}</span>
+                      <span style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t(d.title))}</span>
                     </span>
-                    <span class="font-mono-tech" style="font-size:0.72rem;color:${s === 3 ? "var(--primary)" : "var(--muted-foreground)"};">${s}/3✦</span>
+                    <span class="font-mono-tech" style="font-size:0.72rem;color:${s === 3 ? "var(--primary)" : "var(--muted-foreground)"};flex-shrink:0;">${s}/3</span>
                   </button>
                 `;
               }).join("")}
@@ -3385,16 +3429,13 @@
       `;
 
       document.getElementById("vault-resume-btn").onclick = () => { haptic(10); enterChamber(lastD.id); };
-      document.getElementById("vault-portal-btn").onclick = () => {
-        portalOpen = true; portalEl.classList.remove("hidden", "is-departing"); drawPortalCanvas();
-      };
       document.querySelectorAll("[data-deck-jump], [data-vjump]").forEach(b => {
         b.onclick = () => { haptic(10); enterChamber(b.dataset.deckJump || b.dataset.vjump); };
       });
     }
 
     // =========================================================================
-    // STORY-PLAYER CHAMBER + LIVE DEPTH LENS MORPH + ANDROID BACK
+    // STORY PLAYER CHAMBER
     // =========================================================================
     function renderChamberContent(animateMorph = false) {
       const d = DISCIPLINES.find(x => x.id === state.selectedId);
@@ -3410,7 +3451,7 @@
       document.getElementById("chamber-realm-tag").textContent = t(REALM_LABELS[d.realm]);
       document.getElementById("chamber-title").textContent = t(d.title);
       document.getElementById("chamber-essence").textContent = t(d.essence);
-      document.getElementById("chamber-seal-badge").textContent = state.sealed.has(`${d.id}:${state.depth}`) ? "✦ Tattva Sealed" : t(DEPTH_META[state.depth]).split("·")[0];
+      document.getElementById("chamber-seal-badge").textContent = state.sealed.has(`${d.id}:${state.depth}`) ? "Sealed" : t(DEPTH_META[state.depth]).split("·")[0].trim();
 
       document.querySelectorAll(".depth-lens-btn").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.chamberDepth === state.depth));
@@ -3419,9 +3460,7 @@
       const thesisEl = document.getElementById("chamber-thesis");
       thesisEl.innerHTML = tRichHtml(levelData.thesis);
       if (animateMorph) {
-        thesisEl.classList.remove("morph-animate");
-        void thesisEl.offsetWidth;
-        thesisEl.classList.add("morph-animate");
+        thesisEl.classList.remove("morph-animate"); void thesisEl.offsetWidth; thesisEl.classList.add("morph-animate");
       }
 
       document.getElementById("chamber-formula-expr").textContent = levelData.formula.expr;
@@ -3434,8 +3473,8 @@
 
       document.getElementById("chamber-pillars").innerHTML = levelData.pillars.map(p => `
         <section class="manuscript-plate">
-          <h3 class="font-scholar" style="font-size:1rem;font-weight:700;margin:0 0 0.35rem;">${escapeHtml(t(p.title))}</h3>
-          <div style="font-size:0.9rem;line-height:1.65;">${tRichHtml(p.body)}</div>
+          <h3 class="font-scholar" style="font-size:0.98rem;font-weight:700;margin:0 0 0.35rem;">${escapeHtml(t(p.title))}</h3>
+          <div style="font-size:0.88rem;line-height:1.65;">${tRichHtml(p.body)}</div>
         </section>
       `).join("");
 
@@ -3444,13 +3483,12 @@
       ratBox.classList.add("hidden");
       const optsEl = document.getElementById("trial-options");
       optsEl.innerHTML = levelData.inquiry.options.map((opt, idx) => `
-        <button type="button" data-opt="${idx}" style="text-align:left;cursor:pointer;font-size:0.86rem;padding:0.75rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);">${escapeHtml(t(opt))}</button>
+        <button type="button" data-opt="${idx}" style="text-align:left;cursor:pointer;font-size:0.85rem;padding:0.75rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);width:100%;">${escapeHtml(t(opt))}</button>
       `).join("");
       optsEl.querySelectorAll("[data-opt]").forEach(btn => {
         btn.onclick = () => {
           const chosen = parseInt(btn.dataset.opt, 10), ok = chosen === levelData.inquiry.answer;
-          haptic(ok ? 24 : 10);
-          if (ok) playChime(660, 0.28);
+          haptic(ok ? 24 : 10); if (ok) playChime(660, 0.28);
           optsEl.querySelectorAll("[data-opt]").forEach((b, i) => {
             if (i === levelData.inquiry.answer) b.style.borderColor = "var(--success)";
             else if (i === chosen && !ok) b.style.borderColor = "var(--error)";
@@ -3458,20 +3496,20 @@
           if (ok) {
             state.sealed.add(`${d.id}:${state.depth}`);
             persistProgress();
-            document.getElementById("chamber-seal-badge").textContent = "✦ Tattva Sealed";
+            document.getElementById("chamber-seal-badge").textContent = "Sealed";
           }
           ratBox.classList.remove("hidden");
-          ratBox.innerHTML = `<div style="font-weight:700;color:${ok ? "var(--success)" : "var(--warning)"};margin-bottom:0.25rem;">${ok ? (state.lang === "hi" ? "✦ सटीक तत्व-निर्णय — मुद्रा अनलॉक!" : "✦ Verified — Tattva Seal Unlocked") : (state.lang === "hi" ? "↺ गहन विश्लेषण देखें" : "↺ Re-examine Principle")}</div>${tRichHtml(levelData.inquiry.rationale)}`;
+          ratBox.innerHTML = `<div style="font-weight:700;color:${ok ? "var(--success)" : "var(--warning)"};margin-bottom:0.25rem;">${ok ? (state.lang === "hi" ? "सटीक तत्व-निर्णय — मुद्रा अनलॉक" : "Verified — Tattva Seal Unlocked") : (state.lang === "hi" ? "गहन विश्लेषण देखें" : "Re-examine Principle")}</div>${tRichHtml(levelData.inquiry.rationale)}`;
         };
       });
 
       document.getElementById("chamber-bridges").innerHTML = d.connections.map(c => {
         const tgt = DISCIPLINES.find(x => x.id === c.targetId);
         return tgt ? `
-          <button type="button" data-bridge-id="${tgt.id}" class="manuscript-plate" style="display:flex;align-items:center;gap:0.75rem;cursor:pointer;text-align:left;width:100%;">
-            <span style="font-size:1.3rem;color:var(${tgt.colorVar});">${tgt.glyph}</span>
+          <button type="button" data-bridge-id="${tgt.id}" class="manuscript-plate" style="display:flex;align-items:center;gap:0.7rem;cursor:pointer;text-align:left;width:100%;">
+            <span style="font-size:1.25rem;color:var(${tgt.colorVar});flex-shrink:0;">${tgt.glyph}</span>
             <div style="flex:1;min-width:0;">
-              <div class="font-scholar" style="font-size:0.95rem;font-weight:700;">${escapeHtml(t(tgt.title))} →</div>
+              <div class="font-scholar" style="font-size:0.93rem;font-weight:700;">${escapeHtml(t(tgt.title))}</div>
               <div class="muted-sm">${escapeHtml(t(c.bridge))}</div>
             </div>
           </button>
@@ -3523,7 +3561,7 @@
     window.addEventListener("popstate", () => { if (state.inChamber) exitChamber(true); });
 
     // =========================================================================
-    // WORLD SWITCHER, SEARCH & GLOBAL SYNC
+    // WORLD SWITCHER, SEARCH, CONTROLS SHEET
     // =========================================================================
     function switchWorld(worldName) {
       haptic(8);
@@ -3547,14 +3585,14 @@
         ["student", "master", "phd"].forEach(lv => {
           const L = d.levels[lv];
           const hay = [d.title.en, d.title.hi, d.subtitle.en, d.subtitle.hi, L.thesis.en, L.thesis.hi, L.formula.expr].join(" ").toLowerCase();
-          if (!q || hay.includes(q)) matches.push({ d, lv, snippet: L.thesis[state.lang === "hi" ? "hi" : "en"].slice(0, 115) + "..." });
+          if (!q || hay.includes(q)) matches.push({ d, lv, snippet: L.thesis[state.lang === "hi" ? "hi" : "en"].slice(0, 110) + "..." });
         });
       });
       box.innerHTML = matches.slice(0, 16).map(m => `
         <button type="button" data-jump-id="${m.d.id}" data-jump-lv="${m.lv}" class="manuscript-plate" style="text-align:left;cursor:pointer;width:100%;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
             <span style="font-weight:700;font-size:0.86rem;">${m.d.glyph} ${escapeHtml(t(m.d.title))}</span>
-            <span class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;">${m.lv}</span>
+            <span class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;flex-shrink:0;">${m.lv}</span>
           </div>
           <p class="muted-sm">${escapeHtml(m.snippet)}</p>
         </button>
@@ -3573,20 +3611,18 @@
       document.getElementById("brand-title").textContent = UI_STRINGS.brandTitle[state.lang === "hi" ? "hi" : "en"];
       const dockLbls = {
         sanctum: state.lang === "hi" ? "लोक" : "Sanctum",
-        cosmos: state.lang === "hi" ? "ब्रह्माण्ड-जाल" : "Mind Map",
+        cosmos: state.lang === "hi" ? "जाल" : "Mind Map",
         vault: state.lang === "hi" ? "सिद्धि" : "Vault"
       };
       Object.entries(dockLbls).forEach(([k, v]) => {
         const el = document.querySelector(`[data-dock-lbl="${k}"]`);
         if (el) el.textContent = v;
       });
-
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const act = btn.dataset.lang === state.lang;
         btn.style.background = act ? "var(--primary)" : "transparent";
         btn.style.color = act ? "var(--primary-foreground)" : "";
       });
-
       if (state.activeWorld === "sanctum") renderCoverflow();
       else if (state.activeWorld === "cosmos") { updateGraphInspector(); drawCosmosGraph(); }
       else if (state.activeWorld === "vault") renderVault();
@@ -3609,11 +3645,7 @@
       };
     });
     document.querySelectorAll(".depth-lens-btn").forEach(btn => {
-      btn.onclick = () => {
-        haptic(10); playChime(587, 0.14);
-        state.depth = btn.dataset.chamberDepth;
-        renderChamberContent(true);
-      };
+      btn.onclick = () => { haptic(10); playChime(587, 0.14); state.depth = btn.dataset.chamberDepth; renderChamberContent(true); };
     });
 
     document.getElementById("stage-enter-btn").onclick = () => enterChamber(state.selectedId);
@@ -3625,14 +3657,22 @@
       document.getElementById("depth-compare-panel").classList.toggle("hidden", !state.compareOpen);
     };
 
+    const controlsDlg = document.getElementById("controls-dialog");
+    document.getElementById("open-controls-btn").onclick = () => controlsDlg.showModal();
+    document.getElementById("close-controls-dialog").onclick = () => closeTopLayer(controlsDlg);
+
     document.getElementById("toggle-motion-btn").onclick = () => {
       state.motionPaused = !state.motionPaused;
-      document.getElementById("motion-icon").textContent = state.motionPaused ? "▶" : "⏸";
+      document.getElementById("motion-label").textContent = state.motionPaused ? "Paused" : "Active";
     };
     document.getElementById("sound-toggle-btn").onclick = () => {
       state.soundOn = !state.soundOn;
-      document.getElementById("sound-icon").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = state.soundOn ? "On" : "Muted";
       if (state.soundOn) playChime(528, 0.2);
+    };
+    document.getElementById("replay-portal-btn").onclick = () => {
+      closeTopLayer(controlsDlg);
+      portalOpen = true; portalEl.classList.remove("hidden", "is-departing"); drawPortalCanvas();
     };
 
     const searchDlg = document.getElementById("search-dialog");
@@ -3647,7 +3687,7 @@
       themeBtn.onclick = () => {
         haptic(8);
         document.documentElement.classList.toggle("light");
-        document.getElementById("theme-icon").textContent = document.documentElement.classList.contains("light") ? "☾" : "☀";
+        document.getElementById("theme-label").textContent = document.documentElement.classList.contains("light") ? "Vellum" : "Obsidian";
         window.dispatchEvent(new Event("themechange"));
       };
     }
@@ -3655,13 +3695,11 @@
     const installBtn = document.getElementById("pwa-install-btn");
     const installDlg = document.getElementById("install-dialog");
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
-    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; if (installBtn) installBtn.classList.add("hidden"); });
-    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
-      if (installBtn) installBtn.classList.add("hidden");
-    }
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; });
     if (installBtn) {
       installBtn.onclick = async () => {
         haptic(10);
+        closeTopLayer(controlsDlg);
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           const { outcome } = await deferredInstallPrompt.userChoice;
