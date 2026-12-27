@@ -1,0 +1,9 @@
+{
+  "appId": "com.vidyakosh.observatory",
+  "appName": "VidyaKosh",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#030408",
+    "allowMixedContent": false
+  }
+}

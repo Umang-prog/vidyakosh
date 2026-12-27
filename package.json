@@ -1,0 +1,17 @@
+{
+  "name": "vidyakosh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VidyaKosh — Bilingual (Hindi/English) 3D Spatial Knowledge Observatory Android & Web App",
+  "scripts": {
+    "build:web": "node scripts/prepare-www.mjs",
+    "cap:sync": "npm run build:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

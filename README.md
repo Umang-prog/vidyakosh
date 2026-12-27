@@ -1,6 +1,6 @@
 # VidyaKosh (विद्याकोश) — The Secret Knowledge Observatory
 
-A mature, bilingual (**English & हिन्दी**) Progressive Web App (PWA) covering **14 interconnected domains** from **Student** to **Master** to **PhD Scholar** depth, complete with interactive simulations, cross-realm synthesis threads, and offline mobile support.
+A mature, bilingual (**English & हिन्दी**) knowledge app covering **14 interconnected domains** from **Student** to **Master** to **PhD Scholar** depth, built with a locked `100dvh` AMOLED 3D-spatial shell, interactive simulations, an infinite pinch/pan Mind-Palace graph, and **Capacitor Android APK** + **Offline PWA** support.
 
 ## Realms Included
 1. **Human Mind: Every Layer** (*Jāgrat, Svapna, DMN, Suṣupti, Ālaya-Vijñāna, Turīya*)
@@ -18,9 +18,27 @@ A mature, bilingual (**English & हिन्दी**) Progressive Web App (PWA)
 13. **Siddhanta Canons** (*Sūryasiddhānta, Brahmagupta, Bhāskara II Tatkālika Gati*)
 14. **Geology & Deep Planetary Time**
 
-## Install on Mobile (Android & iOS)
-Open the GitHub Pages URL in your mobile browser:
-- **Android (Chrome / Edge / Brave):** Tap the in-app **Install App** button (or browser menu `⋮` → **Install app / Add to Home screen**).
-- **iPhone / iPad (Safari):** Tap the **Share** icon (`⎙`) → **Add to Home Screen**.
+## Android APK Release Pipeline (GitHub Actions)
+Pushing any version tag matching `v*` (for example `v1.0.0`) automatically builds a signed `app-release.apk` via [release-apk.yml](.github/workflows/release-apk.yml) and attaches it to **GitHub Releases**:
 
-Works offline after first load via Service Worker (`sw.js`).
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+### Optional Production Signing Secrets
+To sign releases with your own Play Store / persistent release keystore, set these GitHub repository secrets (otherwise the workflow signs with an ephemeral release keystore so the APK installs cleanly out of the box):
+- `KEYSTORE_BASE64`
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
+
+### Local Android Build
+```bash
+npm install
+npm run cap:sync
+cd android && ./gradlew assembleRelease
+```
+
+## Install Web PWA on Mobile
+Open `https://umang-prog.github.io/vidyakosh/` in Chrome/Safari and choose **Install app** / **Add to Home Screen**.
