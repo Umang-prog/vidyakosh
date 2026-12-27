@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VidyaKosh — The Secret Knowledge Observatory | विद्याकोश</title>
-  <meta name="description" content="A mature, bilingual (Hindi & English) deep-knowledge observatory spanning Human Mind, Psychology, Quantum Physics, Mathematics, Philosophy, Khagolshastra, Siddhanta, Biology, Chemistry, Universe, and Geology from Student to PhD Scholar depth." />
+  <meta name="description" content="An immersive bilingual (Hindi & English) deep-knowledge observatory spanning Human Mind, Psychology, Quantum Physics, Mathematics, Philosophy, Khagolshastra, Siddhanta, Biology, Chemistry, Universe, and Geology from Student to PhD Scholar depth." />
   
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#05070e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,53 +15,51 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <style>
-
+    
     :root {
-      --background: #070b14;
-      --content: #0c1220;
-      --card: #0f172a;
-      --border: #1e293b;
-      --card-border: #1e293b;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #38bdf8;
-      --primary-foreground: #031525;
-      --accent: #f59e0b;
+      --background: #05070e;
+      --content: #090e1a;
+      --card: #0c1222;
+      --border: rgba(212, 162, 76, 0.22);
+      --card-border: rgba(212, 162, 76, 0.22);
+      --foreground: #f4efe6;
+      --muted-foreground: #a5adbc;
+      --primary: #e0b054;
+      --primary-foreground: #090b10;
+      --accent: #38bdf8;
       --success: #34d399;
       --warning: #fbbf24;
       --error: #fb7185;
-      --chart-1: #38bdf8;
-      --chart-2: #818cf8;
+      --chart-1: #e0b054;
+      --chart-2: #38bdf8;
       --chart-3: #f59e0b;
       --chart-4: #34d399;
       --chart-5: #fb7185;
       --chart-6: #2dd4bf;
     }
     html.light {
-      --background: #f7f5ef;
-      --content: #fbfaf6;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --card-border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #1d4ed8;
-      --primary-foreground: #ffffff;
-      --accent: #b45309;
+      --background: #f4efe4;
+      --content: #fbf7ee;
+      --card: #fffdf8;
+      --border: rgba(138, 90, 0, 0.22);
+      --card-border: rgba(138, 90, 0, 0.22);
+      --foreground: #1b1711;
+      --muted-foreground: #5c5346;
+      --primary: #925e00;
+      --primary-foreground: #fffdf7;
+      --accent: #0369a1;
       --success: #059669;
-      --warning: #d97706;
+      --warning: #b45309;
       --error: #dc2626;
-      --chart-1: #0284c7;
-      --chart-2: #4f46e5;
+      --chart-1: #925e00;
+      --chart-2: #0369a1;
       --chart-3: #b45309;
-      --chart-4: #059669;
-      --chart-5: #e11d48;
-      --chart-6: #0d9488;
+      --chart-4: #047857;
+      --chart-5: #be123c;
+      --chart-6: #0f766e;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-
-    /* Zero-dependency Offline-First Utility Layer */
+    
     button, input { font: inherit; color: inherit; }
     button { background: transparent; border: 0; }
     .hidden { display: none !important; }
@@ -75,7 +73,6 @@
     .items-center { align-items: center; }
     .items-end { align-items: flex-end; }
     .items-start { align-items: flex-start; }
-    .items-stretch { align-items: stretch; }
     .justify-between { justify-content: space-between; }
     .justify-center { justify-content: center; }
     .shrink-0 { flex-shrink: 0; }
@@ -87,36 +84,27 @@
     .gap-2 { gap: 0.5rem; }
     .gap-2\.5 { gap: 0.625rem; }
     .gap-3 { gap: 0.75rem; }
-    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
     .gap-5 { gap: 1.25rem; }
     .space-y-1 > * + * { margin-top: 0.25rem; }
     .space-y-1\.5 > * + * { margin-top: 0.375rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
-    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
     .space-y-4 > * + * { margin-top: 1rem; }
     .space-y-5 > * + * { margin-top: 1.25rem; }
     .space-y-6 > * + * { margin-top: 1.5rem; }
-    .w-2 { width: 0.5rem; }
-    .h-2 { height: 0.5rem; }
-    .w-9 { width: 2.25rem; }
-    .h-9 { height: 2.25rem; }
     .w-full { width: 100%; }
     .h-full { height: 100%; }
     .min-h-full { min-height: 100%; }
     .min-w-0 { min-width: 0; }
-    .min-h-\[340px\] { min-height: 340px; }
     .max-w-7xl { max-width: 80rem; }
-    .max-h-\[52dvh\] { max-height: 52dvh; }
-    .max-h-\[65dvh\] { max-height: 65dvh; }
+    .max-w-2xl { max-width: 42rem; }
     .mx-auto { margin-left: auto; margin-right: auto; }
-    .-ml-1 { margin-left: -0.25rem; }
-    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
     .mt-2 { margin-top: 0.5rem; }
     .mt-8 { margin-top: 2rem; }
     .p-0\.5 { padding: 0.125rem; }
     .p-1 { padding: 0.25rem; }
-    .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
     .p-3\.5 { padding: 0.875rem; }
     .p-4 { padding: 1rem; }
@@ -126,7 +114,7 @@
     .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
     .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
@@ -134,9 +122,8 @@
     .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
     .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
     .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    .pb-3 { padding-bottom: 0.75rem; }
     .pl-3 { padding-left: 0.75rem; }
-    .pr-2 { padding-right: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
     .pt-2 { padding-top: 0.5rem; }
     .relative { position: relative; }
     .sticky { position: sticky; }
@@ -148,10 +135,9 @@
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .text-left { text-align: left; }
     .text-center { text-align: center; }
-    .text-xs { font-size: 0.75rem; line-height: 1.125rem; }
-    .text-\[11px\] { font-size: 11px; line-height: 1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1.15rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.4rem; }
+    .text-base { font-size: 1rem; line-height: 1.55rem; }
     .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
     .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
     .text-2xl { font-size: 1.5rem; line-height: 2rem; }
@@ -162,10 +148,7 @@
     .uppercase { text-transform: uppercase; }
     .tracking-tight { letter-spacing: -0.02em; }
     .tracking-wider { letter-spacing: 0.06em; }
-    .leading-tight { line-height: 1.25; }
-    .leading-snug { line-height: 1.375; }
-    .leading-relaxed { line-height: 1.625; }
-    .rounded { border-radius: 0.25rem; }
+    .leading-relaxed { line-height: 1.65; }
     .rounded-md { border-radius: 0.375rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
@@ -174,51 +157,21 @@
     .border-b { border-bottom: 1px solid var(--border); }
     .border-t { border-top: 1px solid var(--border); }
     .border-l-2 { border-left: 2px solid var(--primary); }
-    .border-\[var\(--border\)\] { border-color: var(--border); }
-    .border-\[var\(--primary\)\] { border-color: var(--primary); }
-    .border-\[var\(--primary\)\]\/50 { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
-    .bg-\[var\(--background\)\] { background-color: var(--background); }
-    .bg-\[var\(--background\)\]\/50 { background-color: color-mix(in srgb, var(--background) 50%, transparent); }
-    .bg-\[var\(--background\)\]\/92 { background-color: color-mix(in srgb, var(--background) 92%, transparent); }
-    .bg-\[var\(--card\)\] { background-color: var(--card); }
-    .bg-\[var\(--card\)\]\/90 { background-color: color-mix(in srgb, var(--card) 90%, transparent); }
-    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
-    .text-\[var\(--foreground\)\] { color: var(--foreground); }
-    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
-    .text-\[var\(--primary\)\] { color: var(--primary); }
-    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
-    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
-    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .opacity-80 { opacity: 0.8; }
     .cursor-pointer { cursor: pointer; }
-    .transition-colors { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease; }
-    .transition-all { transition: all 0.2s ease; }
-    .transition-opacity { transition: opacity 0.2s ease; }
-    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
-    .hover\:opacity-90:hover { opacity: 0.9; }
+    .max-h-\[52dvh\] { max-height: 52dvh; }
+    .max-h-\[65dvh\] { max-height: 65dvh; }
     .sm\:inline { display: none; }
-    .sm\:inline-block { display: none; }
+    .md\:inline { display: none; }
     @media (min-width: 640px) {
       .sm\:inline { display: inline; }
-      .sm\:inline-block { display: inline-block; }
-      .sm\:gap-2 { gap: 0.5rem; }
       .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:min-h-\[420px\] { min-height: 420px; }
-      .sm\:p-4 { padding: 1rem; }
       .sm\:p-5 { padding: 1.25rem; }
       .sm\:p-6 { padding: 1.5rem; }
-      .sm\:p-7 { padding: 1.75rem; }
-      .sm\:px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
       .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-      .sm\:text-sm { font-size: 0.875rem; line-height: 1.35rem; }
-      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
-      .sm\:text-lg { font-size: 1.125rem; line-height: 1.65rem; }
-      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.3rem; }
+      .sm\:text-2xl { font-size: 1.6rem; line-height: 2.1rem; }
+      .sm\:text-3xl { font-size: 2rem; line-height: 2.4rem; }
     }
-    .md\:inline { display: none; }
     @media (min-width: 768px) {
       .md\:inline { display: inline; }
       .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -228,15 +181,12 @@
       .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .lg\:col-span-5 { grid-column: span 5 / span 5; }
       .lg\:col-span-7 { grid-column: span 7 / span 7; }
-      .lg\:border-b-0 { border-bottom-width: 0; }
-      .lg\:border-r { border-right: 1px solid var(--border); }
       .lg\:sticky { position: sticky; }
       .lg\:top-20 { top: 5rem; }
     }
     @media (min-width: 1280px) {
       .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-
 
     html, body {
       min-height: 100%;
@@ -247,6 +197,19 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient atmospheric vignette behind entire app */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 70%),
+        radial-gradient(ellipse 65% 50% at 85% 95%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
     }
 
     .font-scholar {
@@ -259,7 +222,9 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Visually hidden skip link & accessibility helper */
+    .text-muted { color: var(--muted-foreground); }
+    .text-primary { color: var(--primary); }
+
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
       clip-path: inset(50%) !important;
@@ -276,7 +241,7 @@
       position: fixed;
       top: 0.75rem;
       left: 0.75rem;
-      z-index: 100;
+      z-index: 120;
       padding: 0.5rem 1rem;
       background: var(--primary);
       color: var(--primary-foreground);
@@ -285,13 +250,242 @@
       outline: 2px solid var(--foreground);
     }
 
-    /* Focus rings across all interactive surfaces */
     :focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
 
-    /* Tabs with non-color-only selected indicator & scrollable strip */
+    /* Luxury Glassmorphic Obsidian / Vellum Surfaces */
+    .sanctum-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .sanctum-surface {
+      position: relative;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 1.125rem;
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--primary) 14%, transparent),
+        0 20px 44px -24px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .sanctum-inset {
+      background: color-mix(in srgb, var(--background) 78%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+    }
+
+    .sanctum-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      color: var(--foreground);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .sanctum-pill-btn:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+
+    .sanctum-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 0.65rem;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--primary) 65%, transparent);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sanctum-cta-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Codex Chamber Cards with Subtle Specular Sheen */
+    .codex-card {
+      position: relative;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 1.05rem;
+      padding: 1.15rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary) 12%, transparent);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .codex-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+      transition: opacity 0.28s ease;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .codex-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+        box-shadow:
+          inset 0 1px 0 color-mix(in srgb, var(--primary) 22%, transparent),
+          0 18px 34px -20px rgba(0, 0, 0, 0.65);
+      }
+      .codex-card:hover::before { opacity: 1; }
+    }
+
+    /* Observatory Hero Dome */
+    .observatory-dome {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--primary) 16%, transparent),
+        0 28px 60px -28px rgba(0, 0, 0, 0.72);
+    }
+    .dome-artwork-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      pointer-events: none;
+      filter: saturate(0.95) contrast(1.06);
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, black 35%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, black 35%, transparent 95%);
+    }
+
+    /* Cinematic Threshold Portal Overlay */
+    .portal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: #04060c;
+      color: #f4efe6;
+      overflow: hidden;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portal-overlay.is-departing {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .portal-bg-img {
+      position: absolute;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      object-fit: cover;
+      opacity: 0.56;
+      filter: contrast(1.08) brightness(0.76);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .portal-bg-img {
+        animation: slowBreathe 22s ease-in-out infinite alternate;
+      }
+      @keyframes slowBreathe {
+        from { transform: scale(1); }
+        to { transform: scale(1.06); }
+      }
+    }
+    .portal-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(6, 9, 18, 0.25) 0%, rgba(4, 6, 12, 0.88) 72%, rgba(4, 6, 12, 0.98) 100%);
+    }
+    .portal-card {
+      position: relative;
+      z-index: 2;
+      max-width: 36rem;
+      width: 100%;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(224, 176, 84, 0.35);
+      background: rgba(8, 12, 24, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        inset 0 1px 0 rgba(224, 176, 84, 0.22),
+        0 32px 80px -20px rgba(0, 0, 0, 0.85);
+    }
+    .portal-seal {
+      width: 4.5rem;
+      height: 4.5rem;
+      margin: 0 auto 1rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(224, 176, 84, 0.7);
+      background: radial-gradient(circle, rgba(224, 176, 84, 0.2), rgba(8, 12, 24, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: #f3cf7a;
+      box-shadow: 0 0 36px -6px rgba(224, 176, 84, 0.45);
+    }
+
+    /* Chamber Hero Banner */
+    .chamber-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: var(--card);
+    }
+    .chamber-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .chamber-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 35%, transparent) 0%, color-mix(in srgb, var(--card) 95%, transparent) 92%);
+      pointer-events: none;
+    }
+
+    /* Accessible Scrollable Tablist with non-color underline */
     .tab-scroller {
       display: flex;
       overflow-x: auto;
@@ -299,22 +493,18 @@
       gap: 0.25rem;
     }
     .tab-scroller::-webkit-scrollbar { display: none; }
-
     [role="tab"] {
       position: relative;
       flex: none;
-      padding: 0.625rem 0.9rem;
+      padding: 0.6rem 0.9rem;
       font-size: 0.8125rem;
       font-weight: 500;
       color: var(--muted-foreground);
-      border-radius: 0.5rem 0.5rem 0 0;
-      transition: color 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
       white-space: nowrap;
+      transition: color 0.2s ease;
     }
-    [role="tab"]:hover {
-      color: var(--foreground);
-    }
+    [role="tab"]:hover { color: var(--foreground); }
     [role="tab"][aria-selected="true"] {
       color: var(--foreground);
       font-weight: 600;
@@ -327,21 +517,7 @@
       border-radius: 2px;
     }
 
-    /* Smooth card surface micro-elevation without cliché borders */
-    .sanctum-card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.875rem;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .sanctum-card-interactive:hover {
-        transform: translateY(-2px);
-        border-color: var(--primary);
-      }
-    }
-
-    /* Native Modal Dialogs + Top-Layer Animation + Overscroll Containment */
+    /* Native Modal Dialogs + Top-Layer Transitions */
     dialog:modal {
       overscroll-behavior: contain;
       max-width: min(94vw, 56rem);
@@ -350,16 +526,16 @@
       margin: auto;
       padding: 0;
       border: 1px solid var(--border);
-      border-radius: 1rem;
+      border-radius: 1.125rem;
       background-color: var(--card);
       color: var(--foreground);
-      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 28px 72px -16px rgba(0, 0, 0, 0.72);
     }
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
       background-color: rgba(0, 0, 0, 0);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
       transition-property: background-color, display, overlay;
       transition-duration: 0.25s;
       transition-timing-function: ease-out;
@@ -373,102 +549,110 @@
       transition-behavior: allow-discrete;
     }
     @media (prefers-reduced-motion: no-preference) {
-      dialog { transform: translateY(10px) scale(0.97); }
+      dialog { transform: translateY(12px) scale(0.97); }
     }
     :is(dialog[open]):where(:not([data-closing])) {
       opacity: 1;
       @starting-style { opacity: 0; }
       @media (prefers-reduced-motion: no-preference) {
         transform: translateY(0) scale(1);
-        @starting-style { transform: translateY(10px) scale(0.97); }
+        @starting-style { transform: translateY(12px) scale(0.97); }
       }
     }
     :is(dialog[open]):where(:not([data-closing]))::backdrop {
-      background-color: rgba(0, 0, 0, 0.58);
+      background-color: rgba(2, 4, 10, 0.68);
       @starting-style { background-color: rgba(0, 0, 0, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
       dialog, dialog::backdrop { transition-duration: 0.08s; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     }
 
-    /* View Transitions API smoothness */
-    @media (prefers-reduced-motion: reduce) {
-      ::view-transition-group(*),
-      ::view-transition-old(*),
-      ::view-transition-new(*) {
-        animation: none !important;
-      }
-    }
-
-    .chamber-stage-enter {
-      animation: chamberReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes chamberReveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .chamber-stage-enter { animation: none; }
-    }
-
-    /* Scrollbar refinement for deep reading panes */
     .codex-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .codex-scroll::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 3px;
-    }
+    .codex-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
+<body class="min-h-full">
   <a href="#main-sanctum" class="skip-link visually-hidden">Skip to knowledge observatory</a>
-
-  <!-- Live polite announcer for screen readers -->
   <div id="live-announcer" aria-live="polite" class="visually-hidden"></div>
 
-  <!-- Top Sanctum Navigation Header -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/92 backdrop-blur-md">
+  <!-- CINEMATIC THRESHOLD GATEWAY OVERLAY -->
+  <div id="sanctum-portal" class="portal-overlay" role="region" aria-label="Sanctum Entrance Gateway">
+    <img id="portal-art-img" class="portal-bg-img" alt="" aria-hidden="true" />
+    <div class="portal-scrim" aria-hidden="true"></div>
+    <canvas id="portal-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" aria-hidden="true"></canvas>
+
+    <div class="portal-card space-y-5">
+      <div class="portal-seal font-scholar" aria-hidden="true">ॐ</div>
+      <div class="space-y-2">
+        <div class="font-mono-tech text-xs uppercase tracking-wider" style="color: #e0b054;">GŪḌHA VIDYĀ · गुप्त ज्ञान-लोक</div>
+        <h2 class="font-scholar text-2xl sm:text-3xl font-bold" style="color:#f8f3e8;" id="portal-title">VidyaKosh · विद्याकोश</h2>
+        <p class="text-sm leading-relaxed" style="color:#cbd5e1;" id="portal-subtitle">
+          Enter the hidden architecture of Consciousness, Quantum Reality, Pure Mathematics, Khagolshastra, Siddhanta, and Deep Planetary Time — from foundational clarity to PhD scholar frontier.
+        </p>
+      </div>
+
+      <div class="flex justify-center">
+        <div role="group" aria-label="Portal language" class="inline-flex rounded-lg p-1 text-xs" style="border:1px solid rgba(224,176,84,0.3);background:rgba(4,6,12,0.65);">
+          <button type="button" data-lang="en" class="lang-btn px-3 py-1 rounded-md font-medium cursor-pointer">English</button>
+          <button type="button" data-lang="hi" class="lang-btn px-3 py-1 rounded-md font-medium cursor-pointer">हिन्दी</button>
+          <button type="button" data-lang="dual" class="lang-btn px-3 py-1 rounded-md font-medium cursor-pointer">EN + हिन्दी</button>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-2">
+        <button id="unseal-portal-btn" type="button" class="sanctum-cta-btn py-3 px-6 text-sm" style="border-radius:0.85rem;">
+          <span id="unseal-portal-label">Unseal the Observatory · लोक में प्रवेश करें</span> →
+        </button>
+        <span class="text-xs font-mono-tech" style="color:#94a3b8;">14 Disciplines · 42 Epistemic Strata · Interactive Labs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="sanctum-header">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer rounded-lg p-1 -ml-1">
-          <span class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-base font-scholar shrink-0" aria-hidden="true">ॐ</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left cursor-pointer rounded-lg p-1">
+          <span class="w-9 h-9 rounded-full border flex items-center justify-center text-base font-scholar shrink-0" style="border-color: var(--primary); color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card));" aria-hidden="true">ॐ</span>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="font-scholar font-bold text-base sm:text-lg tracking-tight truncate" id="brand-title">VidyaKosh</span>
-              <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-mono-tech">14 REALMS · PhD CODEX</span>
+              <span class="hidden sm:inline font-mono-tech text-xs px-2 py-0.5 rounded-full border text-primary" id="seals-badge">✦ 0/42 Seals</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] truncate" id="brand-subtitle">Gūḍha Vidyā · Secret Knowledge Sanctuary</p>
+            <p class="text-xs text-muted truncate" id="brand-subtitle">Gūḍha Vidyā · Secret Knowledge Sanctuary</p>
           </div>
         </button>
       </div>
 
-      <!-- Controls: Language, Depth, Search, Motion Pause -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <!-- Bilingual Switcher -->
-        <div role="group" aria-label="Language selection" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
-          <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors">EN</button>
-          <button type="button" data-lang="hi" class="lang-btn px-2 sm:px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors">हिन्दी</button>
-          <button type="button" data-lang="dual" class="lang-btn px-2 sm:px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors">EN+हिं</button>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div role="group" aria-label="Language selection" class="inline-flex rounded-lg border p-0.5 text-xs" style="background: var(--card);">
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md font-medium cursor-pointer">EN</button>
+          <button type="button" data-lang="hi" class="lang-btn px-2 py-1 rounded-md font-medium cursor-pointer">हिन्दी</button>
+          <button type="button" data-lang="dual" class="lang-btn px-2 py-1 rounded-md font-medium cursor-pointer">EN+हिं</button>
         </div>
 
-        <!-- Codex Index / Search Modal Trigger -->
-        <button id="open-search-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition-colors" aria-label="Search knowledge archive">
+        <button id="open-search-btn" type="button" class="sanctum-pill-btn" aria-label="Search knowledge archive">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="hidden sm:inline" id="btn-search-label">Archive</span>
         </button>
 
-        <!-- Secret Threads Matrix Trigger -->
-        <button id="open-threads-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition-colors">
+        <button id="open-threads-btn" type="button" class="sanctum-pill-btn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.5M15.5 7.5 13 15.5M9 6h6"/></svg>
           <span id="btn-threads-label">Synthesis</span>
         </button>
 
-        <!-- Pause / Play Ambient Motion (WCAG 2.2.2) -->
         
-        <button id="pwa-install-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity">
+        <button id="pwa-install-btn" type="button" class="sanctum-cta-btn">
           <span aria-hidden="true">📲</span>
-          <span id="btn-install-label">Install</span>
+          <span>Install</span>
         </button>
-        <button id="toggle-motion-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition-colors" aria-label="Pause observatory motion">
+        
+        <button id="theme-toggle-btn" type="button" class="sanctum-pill-btn" aria-label="Toggle light or dark sanctum theme">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+
+        <button id="toggle-motion-btn" type="button" class="sanctum-pill-btn" aria-label="Pause observatory motion">
           <span id="motion-icon" aria-hidden="true">⏸</span>
           <span class="hidden md:inline" id="motion-label">Motion</span>
         </button>
@@ -476,178 +660,193 @@
     </div>
   </header>
 
-  <main id="main-sanctum" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+  <main id="main-sanctum" tabindex="-1" class="relative max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6" style="z-index: 1;">
 
-    <!-- VIEW 1: SANCTUARY GATEWAY & INTERACTIVE OBSERVATORY -->
+    <!-- VIEW 1: GRAND OBSERVATORY STAGE & 14 CODEX CHAMBERS -->
     <section id="observatory-view" class="space-y-6">
-      <!-- Gateway Hero + Interactive Canvas Mandala -->
-      <div class="sanctum-card overflow-hidden relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <!-- Left Editorial Threshold -->
-          <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-5 border-b lg:border-b-0 lg:border-r border-[var(--border)]">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono-tech">
-                <span id="threshold-eyebrow">INITIATION · प्रवेश द्वार</span>
-                <span id="progress-badge">0 / 42 Strata Explored</span>
-              </div>
-              <h1 id="hero-heading" tabindex="-1" class="font-scholar text-2xl sm:text-3xl font-bold leading-tight">
-                Enter the Inner Architecture of Reality
-              </h1>
-              <p id="hero-lead" class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                A rigorous bilingual sanctuary uniting cognitive neuroscience, Vedantic & Western philosophy, quantum field theory, classical Khagolshastra, Siddhantic mathematics, and deep planetary time — calibrated from foundational clarity to PhD scholar frontier.
-              </p>
-            </div>
+      <div class="observatory-dome">
+        <div id="dome-artwork-bg" class="dome-artwork-layer"></div>
 
-            <!-- Depth Dial Selector -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]" id="depth-dial-label">Epistemic Depth · ज्ञान स्तर</span>
-                <span id="depth-desc-short" class="font-mono-tech text-[var(--primary)]">PhD / Tattva</span>
-              </div>
-              <div id="global-depth-group" role="group" aria-label="Knowledge depth tier" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]">
-                <button type="button" data-depth="student" class="depth-btn py-2 px-2 rounded-lg text-xs font-medium cursor-pointer transition-all text-center">
-                  <span class="block font-semibold" data-i18n-depth="student">Student</span>
-                  <span class="block text-[11px] opacity-80">स्नातक</span>
-                </button>
-                <button type="button" data-depth="master" class="depth-btn py-2 px-2 rounded-lg text-xs font-medium cursor-pointer transition-all text-center">
-                  <span class="block font-semibold" data-i18n-depth="master">Master</span>
-                  <span class="block text-[11px] opacity-80">स्नातकोत्तर</span>
-                </button>
-                <button type="button" data-depth="phd" class="depth-btn py-2 px-2 rounded-lg text-xs font-medium cursor-pointer transition-all text-center">
-                  <span class="block font-semibold" data-i18n-depth="phd">PhD Scholar</span>
-                  <span class="block text-[11px] opacity-80">तत्व-शोध</span>
-                </button>
-              </div>
+        <!-- Top Stage Bar: Title + Epistemic Depth Dial -->
+        <div class="relative p-4 sm:p-6 border-b flex flex-wrap items-center justify-between gap-4" style="z-index:2; background: linear-gradient(180deg, color-mix(in srgb, var(--background) 85%, transparent), transparent);">
+          <div class="space-y-1 max-w-2xl">
+            <div class="flex items-center gap-3 text-xs font-mono-tech text-primary">
+              <span id="threshold-eyebrow">INITIATION · प्रवेश द्वार</span>
+              <span id="progress-badge" class="text-muted">0 / 42 Strata</span>
             </div>
-
-            <!-- Realm Quick Filter Tabs -->
-            <div class="space-y-2">
-              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]" id="realm-filter-title">Three Concentric Realms · त्रि-लोक</div>
-              <div id="realm-tablist" class="tab-scroller border-b border-[var(--border)]" role="tablist" aria-label="Knowledge realms">
-                <button type="button" role="tab" id="tab-all" aria-selected="true" data-realm="all">All 14</button>
-                <button type="button" role="tab" id="tab-mind" aria-selected="false" data-realm="mind">Mind & Ancient</button>
-                <button type="button" role="tab" id="tab-law" aria-selected="false" data-realm="law">Formal & Physical</button>
-                <button type="button" role="tab" id="tab-cosmos" aria-selected="false" data-realm="cosmos">Cosmos & Siddhanta</button>
-              </div>
-            </div>
+            <h1 id="hero-heading" tabindex="-1" class="font-scholar text-2xl sm:text-3xl font-bold">
+              Enter the Inner Architecture of Reality
+            </h1>
+            <p id="hero-lead" class="text-xs sm:text-sm text-muted leading-relaxed">
+              Fourteen interconnected realms spanning Human Mind, Quantum Fields, Mathematics, Philosophy, Khagolshastra, Siddhanta, and Deep Time.
+            </p>
           </div>
 
-          <!-- Right Interactive Cosmic-Sacred Observatory Canvas -->
-          <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] flex flex-col">
-            <canvas id="observatory-canvas" class="w-full h-full block flex-1 cursor-pointer" aria-label="Interactive orbital mandala of 14 knowledge disciplines. Click a discipline node below or on the canvas to enter its chamber."></canvas>
-            <!-- Floating HUD Telemetry Bar -->
-            <div class="px-4 py-2.5 border-t border-[var(--border)] bg-[var(--card)]/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div id="canvas-hover-readout" class="flex items-center gap-2 min-w-0">
-                <span class="inline-block w-2 h-2 rounded-full bg-[var(--primary)] shrink-0"></span>
-                <span class="truncate text-[var(--muted-foreground)]" id="hover-hint-text">Hover or tap any orbital node to inspect its secret bridges</span>
-              </div>
-              <button id="enter-selected-orb-btn" type="button" class="px-3 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer hover:opacity-90 transition-opacity shrink-0">
-                Enter Selected Realm →
+          <div class="w-full lg:w-auto space-y-1.5" style="min-width: min(100%, 21rem);">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold uppercase tracking-wider text-muted" id="depth-dial-label">Epistemic Depth · ज्ञान स्तर</span>
+              <span id="depth-desc-short" class="font-mono-tech text-primary">PhD</span>
+            </div>
+            <div role="group" aria-label="Knowledge depth tier" class="grid grid-cols-3 gap-1 p-1 rounded-xl border" style="background: color-mix(in srgb, var(--background) 85%, transparent);">
+              <button type="button" data-depth="student" class="depth-btn py-1.5 px-2 rounded-lg text-xs font-medium cursor-pointer text-center">
+                <span class="block font-semibold">Student</span>
+                <span class="block" style="font-size:11px;opacity:0.8;">स्नातक</span>
+              </button>
+              <button type="button" data-depth="master" class="depth-btn py-1.5 px-2 rounded-lg text-xs font-medium cursor-pointer text-center">
+                <span class="block font-semibold">Master</span>
+                <span class="block" style="font-size:11px;opacity:0.8;">स्नातकोत्तर</span>
+              </button>
+              <button type="button" data-depth="phd" class="depth-btn py-1.5 px-2 rounded-lg text-xs font-medium cursor-pointer text-center">
+                <span class="block font-semibold">PhD Scholar</span>
+                <span class="block" style="font-size:11px;opacity:0.8;">तत्व-शोध</span>
               </button>
             </div>
           </div>
         </div>
+
+        <!-- Realm Filter Tabs -->
+        <div class="relative px-4 sm:px-6 border-b flex flex-wrap items-center justify-between gap-2" style="z-index:2; background: color-mix(in srgb, var(--card) 70%, transparent);">
+          <div id="realm-tablist" class="tab-scroller" role="tablist" aria-label="Knowledge realms">
+            <button type="button" role="tab" id="tab-all" aria-selected="true" data-realm="all">All 14</button>
+            <button type="button" role="tab" id="tab-mind" aria-selected="false" data-realm="mind">Mind & Ancient</button>
+            <button type="button" role="tab" id="tab-law" aria-selected="false" data-realm="law">Formal & Physical</button>
+            <button type="button" role="tab" id="tab-cosmos" aria-selected="false" data-realm="cosmos">Cosmos & Siddhanta</button>
+          </div>
+          <button id="replay-portal-btn" type="button" class="text-xs font-mono-tech text-muted hover:text-primary cursor-pointer py-2">✦ Gateway</button>
+        </div>
+
+        <!-- Full-Width Interactive Celestial Observatory Canvas -->
+        <div class="relative w-full" style="height: clamp(350px, 52vh, 520px); z-index: 1;">
+          <canvas id="observatory-canvas" class="w-full h-full block cursor-pointer" aria-label="Interactive orbital mandala of 14 knowledge disciplines."></canvas>
+        </div>
+
+        <!-- Floating Spotlight Bar -->
+        <div class="relative p-3.5 sm:px-6 sm:py-4 border-t flex flex-wrap items-center justify-between gap-3" style="z-index:2; background: color-mix(in srgb, var(--card) 92%, transparent);">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <span id="spotlight-glyph" class="w-10 h-10 rounded-full border flex items-center justify-center text-lg font-scholar shrink-0" style="border-color: var(--primary); color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--background));">ψ</span>
+            <div class="min-w-0">
+              <div id="spotlight-title" class="font-scholar font-bold text-sm sm:text-base truncate">Quantum Mechanics & QFT</div>
+              <div id="hover-hint-text" class="text-xs text-muted truncate">Hover or tap any orbital orb to inspect its secret bridges</div>
+            </div>
+          </div>
+          <button id="enter-selected-orb-btn" type="button" class="sanctum-cta-btn shrink-0">
+            Enter Selected Realm →
+          </button>
+        </div>
       </div>
 
-      <!-- 14-Discipline Codex Matrix -->
+      <!-- 14 Engraved Chambers Grid -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="codex-grid-title" class="font-scholar text-xl font-bold">The Fourteen Sanctum Chambers</h2>
-            <p id="codex-grid-sub" class="text-xs text-[var(--muted-foreground)]">Select any discipline to enter its multi-layered chamber, interactive simulation lab, and PhD seminar inquiry.</p>
+            <h2 id="codex-grid-title" class="font-scholar text-xl sm:text-2xl font-bold">The Fourteen Sanctum Chambers</h2>
+            <p id="codex-grid-sub" class="text-xs sm:text-sm text-muted">Each chamber contains Student, Master, and PhD strata, live simulation physics, and a Scholar’s Inquiry seal.</p>
           </div>
-          <span id="visible-count-label" class="text-xs font-mono-tech text-[var(--muted-foreground)]">14 / 14 Chambers</span>
+          <span id="visible-count-label" class="text-xs font-mono-tech text-muted">14 / 14 Chambers</span>
         </div>
 
-        <div id="disciplines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="disciplines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
       </div>
     </section>
 
     <!-- VIEW 2: CHAMBER DEEP-DIVE WORKSPACE -->
-    <section id="chamber-view" class="hidden space-y-5 chamber-stage-enter" aria-live="polite">
-      <!-- Breadcrumb & Chamber Controls -->
-      <div class="sanctum-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <button id="back-to-observatory-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition-colors shrink-0">
-            ← <span id="back-label">Observatory</span>
-          </button>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span id="chamber-glyph" class="text-lg font-scholar"></span>
-              <span id="chamber-realm-tag" class="text-xs font-mono-tech text-[var(--muted-foreground)] uppercase"></span>
-            </div>
-            <h1 id="chamber-title" tabindex="-1" class="font-scholar text-xl sm:text-2xl font-bold truncate">Discipline</h1>
-          </div>
-        </div>
+    <section id="chamber-view" class="hidden space-y-5">
+      <!-- Immersive Chamber Hero Banner -->
+      <div class="chamber-hero">
+        <img id="chamber-hero-img" class="chamber-hero-img" alt="" aria-hidden="true" />
+        <div class="chamber-hero-scrim" aria-hidden="true"></div>
+        <div class="relative p-4 sm:p-6 space-y-4" style="z-index: 2;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="back-to-observatory-btn" type="button" class="sanctum-pill-btn">
+              ← <span id="back-label">Observatory</span>
+            </button>
 
-        <!-- Chamber Depth Switcher -->
-        <div role="group" aria-label="Chamber depth level" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
-          <button type="button" data-chamber-depth="student" class="chamber-depth-btn px-2.5 sm:px-3 py-1.5 rounded-md font-medium cursor-pointer transition-colors">Student</button>
-          <button type="button" data-chamber-depth="master" class="chamber-depth-btn px-2.5 sm:px-3 py-1.5 rounded-md font-medium cursor-pointer transition-colors">Master</button>
-          <button type="button" data-chamber-depth="phd" class="chamber-depth-btn px-2.5 sm:px-3 py-1.5 rounded-md font-medium cursor-pointer transition-colors">PhD</button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="compare-depth-btn" type="button" class="sanctum-pill-btn">
+                ⇄ <span id="compare-btn-label">Compare Student ↔ PhD</span>
+              </button>
+              <div role="group" aria-label="Chamber depth level" class="inline-flex rounded-lg border p-0.5 text-xs" style="background: color-mix(in srgb, var(--background) 85%, transparent);">
+                <button type="button" data-chamber-depth="student" class="chamber-depth-btn px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Student</button>
+                <button type="button" data-chamber-depth="master" class="chamber-depth-btn px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Master</button>
+                <button type="button" data-chamber-depth="phd" class="chamber-depth-btn px-2.5 py-1.5 rounded-md font-medium cursor-pointer">PhD</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-end gap-3.5">
+            <span id="chamber-glyph" class="w-12 h-12 rounded-xl border flex items-center justify-center text-2xl font-scholar shrink-0" style="border-color: var(--primary); background: color-mix(in srgb, var(--background) 80%, transparent);"></span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech">
+                <span id="chamber-realm-tag" class="text-primary uppercase"></span>
+                <span id="chamber-seal-status" class="text-muted"></span>
+              </div>
+              <h1 id="chamber-title" tabindex="-1" class="font-scholar text-2xl sm:text-3xl font-bold">Discipline</h1>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Chamber Two-Column Layout: Scholarly Codex + Interactive Simulation Lab -->
+      <!-- Optional Student vs PhD Depth Contrast Panel -->
+      <div id="depth-compare-panel" class="hidden sanctum-surface p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b pb-2.5">
+          <h2 class="font-scholar text-base font-bold" id="compare-title">Epistemic Contrast: Student Foundation ↔ PhD Frontier</h2>
+          <button id="close-compare-btn" type="button" class="sanctum-pill-btn">Hide</button>
+        </div>
+        <div id="depth-compare-body" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Main Chamber Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Scholarly Discourse & Formalism (7 cols) -->
         <div class="lg:col-span-7 space-y-4">
-          <!-- Essence & Core Thesis -->
-          <article class="sanctum-card p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-              <span id="chamber-level-badge" class="text-xs font-mono-tech px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]"></span>
-              <span id="chamber-essence-tag" class="text-xs italic text-[var(--muted-foreground)]"></span>
+          <article class="sanctum-surface p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+              <span id="chamber-level-badge" class="text-xs font-mono-tech px-2.5 py-1 rounded-md border text-primary" style="background: color-mix(in srgb, var(--primary) 10%, var(--background));"></span>
+              <span id="chamber-essence-tag" class="text-xs italic text-muted"></span>
             </div>
             <div id="chamber-thesis" class="space-y-2 text-sm sm:text-base leading-relaxed"></div>
 
-            <!-- Canonical Formula / Axiom Box -->
-            <div id="chamber-formula-box" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
-              <div class="text-xs font-mono-tech uppercase tracking-wider text-[var(--muted-foreground)]" id="axiom-heading">Canonical Formulation · मूल सूत्र</div>
+            <!-- Engraved Brass Axiom Plate -->
+            <div class="sanctum-inset p-4 space-y-1.5" style="border-left: 3px solid var(--primary);">
+              <div class="text-xs font-mono-tech uppercase tracking-wider text-primary" id="axiom-heading">Canonical Formulation · मूल सूत्र</div>
               <div id="chamber-formula-expr" class="font-mono-tech text-sm sm:text-base font-semibold overflow-x-auto py-1"></div>
-              <div id="chamber-formula-note" class="text-xs text-[var(--muted-foreground)]"></div>
+              <div id="chamber-formula-note" class="text-xs text-muted"></div>
             </div>
           </article>
 
-          <!-- Deep Pillars Accordion / Cards -->
           <div id="chamber-pillars" class="space-y-3"></div>
 
-          <!-- Scholar's Trial (PhD / Master / Student Inquiry) -->
-          <section class="sanctum-card p-5 sm:p-6 space-y-4" aria-labelledby="trial-heading">
+          <!-- Scholar's Inquiry & Seal Unlock -->
+          <section class="sanctum-surface p-5 sm:p-6 space-y-4" aria-labelledby="trial-heading">
             <div class="flex items-center justify-between gap-2">
               <h2 id="trial-heading" class="font-scholar text-lg font-bold">Scholar’s Inquiry · तत्व-परीक्षा</h2>
-              <span class="text-xs font-mono-tech text-[var(--muted-foreground)]" id="trial-depth-tag"></span>
+              <span class="text-xs font-mono-tech text-primary" id="trial-depth-tag"></span>
             </div>
             <div id="trial-question" class="text-sm font-medium leading-relaxed"></div>
             <div id="trial-options" class="space-y-2"></div>
-            <div id="trial-rationale" class="hidden p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm space-y-1"></div>
+            <div id="trial-rationale" class="hidden sanctum-inset p-4 text-xs sm:text-sm space-y-1"></div>
           </section>
         </div>
 
-        <!-- Right: Interactive Secret Chamber Lab + Cross-Domain Threads (5 cols) -->
         <aside class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
-          <!-- Interactive Simulation Lab -->
-          <div class="sanctum-card overflow-hidden">
-            <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <!-- Interactive Chamber Simulation Lab -->
+          <div class="sanctum-surface overflow-hidden">
+            <div class="px-4 py-3 border-b flex items-center justify-between gap-2">
               <div>
                 <h2 id="lab-title" class="font-scholar text-base font-bold">Interactive Chamber Lab</h2>
-                <p id="lab-subtitle" class="text-xs text-[var(--muted-foreground)]">Live Parameter Simulation</p>
+                <p id="lab-subtitle" class="text-xs text-muted">Live Parameter Simulation</p>
               </div>
-              <span class="text-xs font-mono-tech px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)]" id="lab-mode-tag">LIVE LAB</span>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded border text-primary" id="lab-mode-tag">LIVE LAB</span>
             </div>
-            <div class="p-3 bg-[var(--background)]/50">
-              <canvas id="lab-canvas" class="w-full rounded-lg border border-[var(--border)] block" height="240" aria-label="Interactive domain simulation canvas"></canvas>
+            <div class="p-3" style="background: color-mix(in srgb, var(--background) 60%, transparent);">
+              <canvas id="lab-canvas" class="w-full rounded-lg border block" height="250" aria-label="Interactive domain simulation canvas"></canvas>
             </div>
-            <div id="lab-controls" class="p-4 border-t border-[var(--border)] space-y-3 text-xs">
-              <!-- Dynamic slider / layer selector controls -->
-            </div>
+            <div id="lab-controls" class="p-4 border-t space-y-3 text-xs"></div>
           </div>
 
-          <!-- Secret Cross-Disciplinary Bridges -->
-          <div class="sanctum-card p-4 sm:p-5 space-y-3">
+          <!-- Secret Inter-Realm Bridges -->
+          <div class="sanctum-surface p-4 sm:p-5 space-y-3">
             <h2 id="bridges-heading" class="font-scholar text-base font-bold">Secret Inter-Realm Bridges · अंतः-संबंध</h2>
-            <p id="bridges-sub" class="text-xs text-[var(--muted-foreground)]">Jump directly across unified epistemic threads connecting this chamber to other sciences.</p>
+            <p id="bridges-sub" class="text-xs text-muted">Jump directly across unified epistemic threads connecting this chamber to other sciences.</p>
             <div id="chamber-bridges" class="space-y-2"></div>
           </div>
         </aside>
@@ -656,63 +855,60 @@
 
   </main>
 
-  <!-- Search & Archive Native Dialog -->
+  <!-- Search Dialog -->
   <dialog id="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
-    <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+    <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-3">
       <h1 id="search-dialog-title" class="font-scholar text-lg font-bold">Search the Codex · ज्ञानकोश खोज</h1>
-      <button type="button" id="close-search-dialog" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Esc</button>
+      <button type="button" id="close-search-dialog" class="sanctum-pill-btn">Esc</button>
     </div>
     <div class="p-4 sm:p-5 space-y-4">
       <div>
         <label for="codex-search-input" class="visually-hidden">Search across 14 disciplines, concepts, and Sanskrit/Hindi terms</label>
-        <input id="codex-search-input" type="search" autofocus placeholder="Search: Turiya, Entanglement, Aryabhata, Gödel, क्वांटम, मन, सूर्यसिद्धान्त..." class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm" />
+        <input id="codex-search-input" type="search" autofocus placeholder="Search: Turiya, Entanglement, Aryabhata, Gödel, क्वांटम, मन, सूर्यसिद्धान्त..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background:var(--background);color:var(--foreground);" />
       </div>
       <div id="search-results" class="max-h-[52dvh] overflow-y-auto codex-scroll space-y-2"></div>
     </div>
   </dialog>
 
-  <!-- Secret Synthesis Matrix Dialog -->
+  <!-- Synthesis Matrix Dialog -->
   <dialog id="threads-dialog" closedby="any" aria-labelledby="threads-dialog-title">
-    <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+    <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-3">
       <div>
         <h1 id="threads-dialog-title" class="font-scholar text-lg font-bold">Grand Synthesis Matrix · महा-समन्वय</h1>
-        <p class="text-xs text-[var(--muted-foreground)]" id="threads-dialog-sub">Deep structural isomorphisms bridging ancient Indian Siddhanta, modern physics, mind sciences, and cosmology.</p>
+        <p class="text-xs text-muted">Deep structural isomorphisms bridging ancient Indian Siddhanta, modern physics, mind sciences, and cosmology.</p>
       </div>
-      <button type="button" id="close-threads-dialog" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Close</button>
+      <button type="button" id="close-threads-dialog" class="sanctum-pill-btn">Close</button>
     </div>
     <div id="threads-matrix-body" class="p-4 sm:p-5 max-h-[65dvh] overflow-y-auto codex-scroll grid grid-cols-1 md:grid-cols-2 gap-3"></div>
   </dialog>
 
   
-  <!-- Mobile Install Guide Dialog -->
   <dialog id="install-dialog" closedby="any" aria-labelledby="install-dialog-title">
-    <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+    <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-3">
       <h1 id="install-dialog-title" class="font-scholar text-lg font-bold">Install VidyaKosh on Mobile · मोबाइल में इंस्टॉल करें</h1>
-      <button type="button" id="close-install-dialog" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Close</button>
+      <button type="button" id="close-install-dialog" class="sanctum-pill-btn">Close</button>
     </div>
-    <div class="p-4 sm:p-5 space-y-4 text-sm">
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+    <div class="p-4 sm:p-5 space-y-3 text-sm">
+      <div class="sanctum-inset p-4 space-y-1.5">
         <div class="font-semibold">Android (Chrome / Edge / Brave)</div>
-        <p class="text-xs text-[var(--muted-foreground)]">Tap browser menu <strong>⋮</strong> → <strong>Install app</strong> (or <strong>Add to Home screen</strong>). It launches full-screen and works offline.</p>
-        <p lang="hi" class="text-xs text-[var(--muted-foreground)]">ब्राउज़र के <strong>⋮</strong> मेनू में जाएँ → <strong>Install app</strong> या <strong>Add to Home screen</strong> चुनें। यह बिना इंटरनेट (ऑफ़लाइन) भी चलेगा।</p>
+        <p class="text-xs text-muted">Tap browser menu <strong>⋮</strong> → <strong>Install app</strong> (or <strong>Add to Home screen</strong>). Runs full-screen and works offline.</p>
+        <p lang="hi" class="text-xs text-muted">ब्राउज़र मेनू <strong>⋮</strong> → <strong>Install app</strong> या <strong>Add to Home screen</strong> चुनें।</p>
       </div>
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+      <div class="sanctum-inset p-4 space-y-1.5">
         <div class="font-semibold">iPhone / iPad (Safari)</div>
-        <p class="text-xs text-[var(--muted-foreground)]">Tap the <strong>Share</strong> icon (⎙) at the bottom → scroll and tap <strong>Add to Home Screen</strong>.</p>
-        <p lang="hi" class="text-xs text-[var(--muted-foreground)]">नीचे <strong>Share</strong> आइकन (⎙) दबाएँ → <strong>Add to Home Screen</strong> चुनें।</p>
+        <p class="text-xs text-muted">Tap <strong>Share</strong> (⎙) at the bottom → <strong>Add to Home Screen</strong>.</p>
+        <p lang="hi" class="text-xs text-muted">नीचे <strong>Share</strong> (⎙) दबाएँ → <strong>Add to Home Screen</strong> चुनें।</p>
       </div>
     </div>
   </dialog>
 
-  <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-6 border-t border-[var(--border)] mt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-    <span id="footer-left">VidyaKosh · 14 Chambers · Student to PhD Scholar Depth (EN / हिन्दी)</span>
-    <span id="footer-right" class="font-mono-tech">Observatory Engine · Interactive Canvas & Bilingual Codex</span>
+  <footer class="relative max-w-7xl mx-auto px-3 sm:px-6 py-6 border-t mt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-muted" style="z-index: 1;">
+    <span>VidyaKosh · 14 Chambers · Student to PhD Scholar Depth (EN / हिन्दी)</span>
+    <span class="font-mono-tech">Gūḍha Vidyā Observatory · Bilingual Codex</span>
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. BILINGUAL UI DICTIONARY & 14-DISCIPLINE SCHOLARLY CODEX
-    // =========================================================================
+    const ARTWORK = {"portal":"./assets/portal.webp","mind":"./assets/mind.webp","astrolabe":"./assets/astrolabe.webp"};
     const UI_STRINGS = {
       brandTitle: { en: "VidyaKosh", hi: "विद्याकोश" },
       brandSub: { en: "Gūḍha Vidyā · Secret Knowledge Sanctuary", hi: "गूढ़ विद्या · गुप्त ज्ञान का महा-लोक" },
@@ -2351,27 +2547,45 @@
     // =========================================================================
     // 2. APPLICATION STATE & ACCESSIBILITY / THEME HELPERS
     // =========================================================================
+    
+
     const state = {
-      lang: "dual", // "en" | "hi" | "dual"
-      depth: "phd", // "student" | "master" | "phd"
+      lang: "dual",
+      depth: "phd",
       realmFilter: "all",
-      activeView: "observatory", // "observatory" | "chamber"
+      activeView: "observatory",
       selectedId: "quantum",
       hoveredId: null,
+      compareOpen: false,
       motionPaused: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      explored: new Set(), // keys: `${id}:${depth}`
+      explored: new Set(),
+      sealed: new Set(),
+      pointerParallax: { x: 0, y: 0 },
       labParams: {
         coherence: 0.85,
         slitSep: 0.5,
-        mindLayer: 5, // 0..5
+        mindLayer: 5,
         ayanamsha: 24.2,
         solarLong: 115,
-        curvature: 0.6,
-        epochGya: 0.5,
+        curvature: 0.65,
         symmetryN: 6,
         tempK: 310
       }
     };
+
+    try {
+      const savedExplored = JSON.parse(localStorage.getItem("vk_explored") || "[]");
+      const savedSealed = JSON.parse(localStorage.getItem("vk_sealed") || "[]");
+      savedExplored.forEach(k => state.explored.add(k));
+      savedSealed.forEach(k => state.sealed.add(k));
+    } catch {}
+
+    function persistProgress() {
+      try {
+        localStorage.setItem("vk_explored", JSON.stringify([...state.explored]));
+        localStorage.setItem("vk_sealed", JSON.stringify([...state.sealed]));
+      } catch {}
+    }
 
     const MIND_STRATA = [
       { id: "jagrat", en: "1. Jāgrat · Conscious Workspace", hi: "१. जाग्रत · कार्यकारी चेतना", desc: { en: "Prefrontal executive broadcast, working memory, sensory-motor binding (Gamma 30–80 Hz).", hi: "प्रीफ्रंटल तार्किक ध्यान, कार्यकारी स्मृति व संवेदी बंधन (गामा तरंगें)।" } },
@@ -2390,15 +2604,15 @@
       return `${obj.en} · ${obj.hi}`;
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
     function tRichHtml(obj) {
       if (!obj) return "";
       if (state.lang === "en") return `<p>${escapeHtml(obj.en)}</p>`;
       if (state.lang === "hi") return `<p lang="hi">${escapeHtml(obj.hi)}</p>`;
-      return `<p>${escapeHtml(obj.en)}</p><p lang="hi" class="text-[var(--muted-foreground)] border-l-2 border-[var(--primary)]/50 pl-3 mt-2">${escapeHtml(obj.hi)}</p>`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return `<p>${escapeHtml(obj.en)}</p><p lang="hi" class="text-muted border-l-2 pl-3 mt-2">${escapeHtml(obj.hi)}</p>`;
     }
 
     function announce(msg) {
@@ -2419,16 +2633,16 @@
       const getVar = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
       return {
         isLight,
-        bg: getVar("--background", isLight ? "#f8fafc" : "#0b0f19"),
-        card: getVar("--card", isLight ? "#ffffff" : "#111827"),
-        fg: getVar("--foreground", isLight ? "#0f172a" : "#f8fafc"),
-        muted: getVar("--muted-foreground", isLight ? "#475569" : "#94a3b8"),
-        border: getVar("--border", isLight ? "#cbd5e1" : "#1e293b"),
-        primary: getVar("--primary", isLight ? "#1d4ed8" : "#38bdf8"),
-        accent: getVar("--accent", isLight ? "#d97706" : "#fbbf24"),
+        bg: getVar("--background", isLight ? "#f4efe4" : "#05070e"),
+        card: getVar("--card", isLight ? "#fffdf8" : "#0c1222"),
+        fg: getVar("--foreground", isLight ? "#1b1711" : "#f4efe6"),
+        muted: getVar("--muted-foreground", isLight ? "#5c5346" : "#a5adbc"),
+        border: getVar("--border", isLight ? "rgba(138,90,0,0.22)" : "rgba(212,162,76,0.22)"),
+        primary: getVar("--primary", isLight ? "#925e00" : "#e0b054"),
+        accent: getVar("--accent", isLight ? "#0369a1" : "#38bdf8"),
         charts: [
-          getVar("--chart-1", "#38bdf8"),
-          getVar("--chart-2", "#a78bfa"),
+          getVar("--chart-1", "#e0b054"),
+          getVar("--chart-2", "#38bdf8"),
           getVar("--chart-3", "#f59e0b"),
           getVar("--chart-4", "#34d399"),
           getVar("--chart-5", "#fb7185"),
@@ -2442,8 +2656,103 @@
       return theme.charts[idx] || theme.primary;
     }
 
+    // Bind generated artwork images
+    document.getElementById("portal-art-img").src = ARTWORK.portal;
+    document.getElementById("dome-artwork-bg").style.backgroundImage = `url("${ARTWORK.astrolabe}")`;
+
     // =========================================================================
-    // 3. TOP-LAYER DIALOG EXIT ANIMATION & LIGHT-DISMISS FALLBACKS
+    // PORTAL GATEWAY ANIMATION & ENTRY
+    // =========================================================================
+    const portalEl = document.getElementById("sanctum-portal");
+    const portalCanvas = document.getElementById("portal-canvas");
+    const portalCtx = portalCanvas.getContext("2d");
+    let portalOpen = true;
+    let portalTime = 0;
+
+    function resizeCanvasHiDPI(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { w: 600, h: 400 };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: rect.width, h: rect.height };
+    }
+
+    const DUST = Array.from({ length: 60 }, (_, i) => ({
+      x: ((i * 197 + 41) % 1000) / 1000,
+      y: ((i * 331 + 89) % 1000) / 1000,
+      r: (i % 3) * 0.65 + 0.8,
+      spd: 0.00018 + (i % 5) * 0.00006,
+      phase: i * 0.9
+    }));
+
+    function drawPortalCanvas() {
+      if (!portalOpen) return;
+      const { w, h } = resizeCanvasHiDPI(portalCanvas);
+      portalCtx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      const R = Math.min(w, h) * 0.44;
+
+      // Rotating faint brass astrolabe rings
+      [R * 0.68, R * 0.88, R * 1.04].forEach((r, idx) => {
+        portalCtx.save();
+        portalCtx.translate(cx, cy);
+        portalCtx.rotate(portalTime * (idx % 2 === 0 ? 0.04 : -0.03));
+        portalCtx.beginPath();
+        portalCtx.arc(0, 0, r, 0, Math.PI * 2);
+        portalCtx.strokeStyle = "rgba(224, 176, 84, 0.22)";
+        portalCtx.lineWidth = 1;
+        if (idx === 1) portalCtx.setLineDash([6, 8]);
+        portalCtx.stroke();
+        portalCtx.restore();
+      });
+
+      // Rising golden dust motes
+      DUST.forEach(d => {
+        const py = ((d.y - portalTime * d.spd * 20) % 1 + 1) % 1;
+        const alpha = 0.25 + 0.45 * Math.sin(portalTime * 1.5 + d.phase);
+        portalCtx.fillStyle = `rgba(243, 207, 122, ${alpha})`;
+        portalCtx.beginPath();
+        portalCtx.arc(d.x * w, py * h, d.r, 0, Math.PI * 2);
+        portalCtx.fill();
+      });
+    }
+
+    function dismissPortal() {
+      if (!portalOpen) return;
+      portalOpen = false;
+      portalEl.classList.add("is-departing");
+      setTimeout(() => {
+        portalEl.classList.add("hidden");
+        document.getElementById("hero-heading").focus();
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 620);
+      try { sessionStorage.setItem("vk_entered", "1"); } catch {}
+    }
+
+    function reopenPortal() {
+      portalOpen = true;
+      portalEl.classList.remove("hidden", "is-departing");
+      drawPortalCanvas();
+    }
+
+    try {
+      if (sessionStorage.getItem("vk_entered") === "1") {
+        portalOpen = false;
+        portalEl.classList.add("hidden");
+      }
+    } catch {}
+
+    document.getElementById("unseal-portal-btn").onclick = dismissPortal;
+    document.getElementById("replay-portal-btn").onclick = reopenPortal;
+
+    // =========================================================================
+    // TOP-LAYER DIALOGS
     // =========================================================================
     let supportsDisplayTransition;
     function canTransitionDisplay() {
@@ -2477,17 +2786,15 @@
       }
       dialog.close();
     }
-
     function setupDialogs() {
-      const dialogs = [document.getElementById("search-dialog"), document.getElementById("threads-dialog")];
+      const ids = ["search-dialog", "threads-dialog", "install-dialog"];
       const needClosedByFallback = !("closedBy" in HTMLDialogElement.prototype);
-      dialogs.forEach(dlg => {
-        dlg.addEventListener("cancel", e => {
-          e.preventDefault();
-          closeTopLayer(dlg);
-        });
+      ids.forEach(id => {
+        const dlg = document.getElementById(id);
+        if (!dlg) return;
+        dlg.addEventListener("cancel", e => { e.preventDefault(); closeTopLayer(dlg); });
         if (needClosedByFallback) {
-          const outside = (e) => {
+          const outside = e => {
             const r = dlg.getBoundingClientRect();
             return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
           };
@@ -2499,102 +2806,76 @@
     }
 
     // =========================================================================
-    // 4. INTERACTIVE OBSERVATORY MANDALA CANVAS (60fps + HIT-TESTING)
+    // CELESTIAL OBSERVATORY MANDALA CANVAS (PARALLAX + HALOS + SYNTHESIS ARCS)
     // =========================================================================
     const obsCanvas = document.getElementById("observatory-canvas");
     const obsCtx = obsCanvas.getContext("2d");
     let obsNodes = [];
     let obsTime = 0;
-    let obsAnimFrame = null;
 
-    // Deterministic ambient starfield
-    const STARS = Array.from({ length: 95 }, (_, i) => ({
+    const STARS = Array.from({ length: 120 }, (_, i) => ({
       x: ((i * 193 + 37) % 1000) / 1000,
       y: ((i * 317 + 71) % 1000) / 1000,
-      r: (i % 3 === 0 ? 1.6 : 0.9),
+      r: (i % 4 === 0 ? 1.7 : 0.9),
+      depth: (i % 3) + 1,
       phase: (i * 0.7) % (Math.PI * 2)
     }));
-
-    function resizeCanvasHiDPI(canvas) {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return { w: 600, h: 400 };
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetW = Math.round(rect.width * dpr);
-      const targetH = Math.round(rect.height * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
-      }
-      const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { w: rect.width, h: rect.height };
-    }
 
     function drawObservatory() {
       if (state.activeView !== "observatory") return;
       const { w, h } = resizeCanvasHiDPI(obsCanvas);
       const theme = getThemeColors();
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxR = Math.min(w, h) * 0.43;
+      const pxShift = state.pointerParallax.x * 10;
+      const pyShift = state.pointerParallax.y * 10;
+      const cx = w / 2 + pxShift * 0.35;
+      const cy = h / 2 + pyShift * 0.35;
+      const maxR = Math.min(w, h) * 0.41;
 
-      // Deep observatory stage backdrop adapted for host light/dark theme
       obsCtx.clearRect(0, 0, w, h);
-      const radGrad = obsCtx.createRadialGradient(cx, cy, maxR * 0.05, cx, cy, maxR * 1.45);
-      if (theme.isLight) {
-        radGrad.addColorStop(0, "rgba(217, 119, 6, 0.08)");
-        radGrad.addColorStop(0.55, "rgba(30, 58, 138, 0.04)");
-        radGrad.addColorStop(1, "rgba(15, 23, 42, 0.07)");
-      } else {
-        radGrad.addColorStop(0, "rgba(56, 189, 248, 0.13)");
-        radGrad.addColorStop(0.55, "rgba(15, 23, 42, 0.45)");
-        radGrad.addColorStop(1, "rgba(2, 6, 23, 0.85)");
-      }
-      obsCtx.fillStyle = radGrad;
-      obsCtx.fillRect(0, 0, w, h);
 
-      // Ambient twinkling dust
+      // Volumetric starlight depth
       STARS.forEach(s => {
-        const twinkle = 0.25 + 0.45 * Math.sin(obsTime * 1.3 + s.phase);
+        const twinkle = 0.28 + 0.55 * Math.sin(obsTime * 1.4 + s.phase);
+        const sx = ((s.x * w + pxShift * s.depth * 0.45) % w + w) % w;
+        const sy = ((s.y * h + pyShift * s.depth * 0.45) % h + h) % h;
         obsCtx.fillStyle = theme.isLight
-          ? `rgba(30, 41, 59, ${twinkle * 0.25})`
-          : `rgba(226, 232, 240, ${twinkle * 0.55})`;
+          ? `rgba(120, 80, 20, ${twinkle * 0.25})`
+          : (s.depth === 3 ? `rgba(243, 207, 122, ${twinkle * 0.7})` : `rgba(203, 213, 225, ${twinkle * 0.48})`);
         obsCtx.beginPath();
-        obsCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        obsCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
         obsCtx.fill();
       });
 
-      // Sacred Geometry Astrolabe Rings (3 Realms)
-      const radii = [maxR * 0.36, maxR * 0.67, maxR * 0.96];
+      // Concentric Celestial Astrolabe Rings
+      const radii = [maxR * 0.35, maxR * 0.67, maxR * 0.97];
       radii.forEach((r, idx) => {
         obsCtx.save();
         obsCtx.beginPath();
         obsCtx.arc(cx, cy, r, 0, Math.PI * 2);
-        obsCtx.strokeStyle = theme.isLight ? "rgba(30, 41, 59, 0.16)" : "rgba(148, 163, 184, 0.22)";
-        obsCtx.lineWidth = 1;
-        obsCtx.setLineDash(idx === 1 ? [4, 5] : []);
+        obsCtx.strokeStyle = theme.isLight
+          ? "rgba(138, 90, 0, 0.24)"
+          : (idx === 2 ? "rgba(224, 176, 84, 0.32)" : "rgba(148, 163, 184, 0.2)");
+        obsCtx.lineWidth = idx === 2 ? 1.4 : 1;
+        if (idx === 1) obsCtx.setLineDash([5, 6]);
         obsCtx.stroke();
         obsCtx.restore();
 
-        // Rotating tick marks on outer astrolabe ring
         if (idx === 2) {
-          const rot = obsTime * 0.04;
+          const rot = obsTime * 0.03;
           for (let i = 0; i < 27; i++) {
             const a = (i / 27) * Math.PI * 2 + rot;
-            const r1 = r - 4;
-            const r2 = r + (i % 3 === 0 ? 6 : 3);
             obsCtx.beginPath();
-            obsCtx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-            obsCtx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-            obsCtx.strokeStyle = theme.isLight ? "rgba(30, 41, 59, 0.22)" : "rgba(251, 191, 36, 0.28)";
-            obsCtx.lineWidth = 1;
+            obsCtx.moveTo(cx + Math.cos(a) * (r - 5), cy + Math.sin(a) * (r - 5));
+            obsCtx.lineTo(cx + Math.cos(a) * (r + (i % 3 === 0 ? 8 : 4)), cy + Math.sin(a) * (r + (i % 3 === 0 ? 8 : 4)));
+            obsCtx.strokeStyle = theme.isLight ? "rgba(138, 90, 0, 0.35)" : "rgba(224, 176, 84, 0.45)";
+            obsCtx.lineWidth = i % 3 === 0 ? 1.5 : 0.9;
             obsCtx.stroke();
           }
         }
       });
 
-      // Compute node coordinates
-      const speeds = [0.09, -0.055, 0.038];
+      // Compute orbital coordinates
+      const speeds = [0.08, -0.05, 0.034];
       obsNodes = DISCIPLINES.map(d => {
         const r = radii[d.orbitRing];
         const a = d.angle + obsTime * speeds[d.orbitRing];
@@ -2608,7 +2889,7 @@
         };
       });
 
-      // Draw secret inter-realm bridge threads for active or hovered node
+      // Glowing Synthesis Web for focused node
       const focusId = state.hoveredId || state.selectedId;
       const focusNode = obsNodes.find(n => n.id === focusId);
       if (focusNode) {
@@ -2616,54 +2897,66 @@
           const target = obsNodes.find(n => n.id === c.targetId);
           if (!target) return;
           obsCtx.save();
+          const grad = obsCtx.createLinearGradient(focusNode.x, focusNode.y, target.x, target.y);
+          grad.addColorStop(0, focusNode.color);
+          grad.addColorStop(1, target.color);
           obsCtx.beginPath();
           obsCtx.moveTo(focusNode.x, focusNode.y);
-          // Graceful Bezier curve through central gravitational pull
           obsCtx.quadraticCurveTo(cx, cy, target.x, target.y);
-          obsCtx.strokeStyle = focusNode.color;
-          obsCtx.globalAlpha = 0.55;
-          obsCtx.lineWidth = 1.6;
+          obsCtx.strokeStyle = grad;
+          obsCtx.globalAlpha = 0.72;
+          obsCtx.lineWidth = 1.9;
           obsCtx.stroke();
           obsCtx.restore();
         });
       }
 
-      // Central Sri-Bindu / Quantum Singularity Core
+      // Central Luminous Bindu Core
       obsCtx.save();
-      const pulse = 1 + 0.08 * Math.sin(obsTime * 2.2);
+      const pulse = 1 + 0.09 * Math.sin(obsTime * 2.1);
+      const coreGlow = obsCtx.createRadialGradient(cx, cy, 2, cx, cy, 28 * pulse);
+      coreGlow.addColorStop(0, theme.primary);
+      coreGlow.addColorStop(1, "transparent");
+      obsCtx.fillStyle = coreGlow;
+      obsCtx.globalAlpha = 0.45;
       obsCtx.beginPath();
-      obsCtx.arc(cx, cy, 18 * pulse, 0, Math.PI * 2);
-      obsCtx.fillStyle = theme.isLight ? "rgba(29, 78, 216, 0.12)" : "rgba(56, 189, 248, 0.18)";
+      obsCtx.arc(cx, cy, 28 * pulse, 0, Math.PI * 2);
       obsCtx.fill();
+      obsCtx.globalAlpha = 1;
+
       obsCtx.beginPath();
-      obsCtx.arc(cx, cy, 12, 0, Math.PI * 2);
+      obsCtx.arc(cx, cy, 15, 0, Math.PI * 2);
       obsCtx.fillStyle = theme.card;
-      obsCtx.strokeStyle = theme.primary;
-      obsCtx.lineWidth = 1.5;
       obsCtx.fill();
+      obsCtx.lineWidth = 1.8;
+      obsCtx.strokeStyle = theme.primary;
       obsCtx.stroke();
-      obsCtx.fillStyle = theme.fg;
-      obsCtx.font = "600 13px Georgia, serif";
+
+      obsCtx.fillStyle = theme.primary;
+      obsCtx.font = "700 15px Georgia, serif";
       obsCtx.textAlign = "center";
       obsCtx.textBaseline = "middle";
       obsCtx.fillText("ॐ", cx, cy + 0.5);
       obsCtx.restore();
 
-      // Draw each of the 14 Discipline Orbs
+      // Render 14 Discipline Orbs
       obsNodes.forEach(n => {
         const isSelected = n.id === state.selectedId;
         const isHovered = n.id === state.hoveredId;
-        const alpha = n.visible ? 1 : 0.2;
-        const nodeR = isSelected || isHovered ? 19 : 15;
+        const alpha = n.visible ? 1 : 0.18;
+        const nodeR = isSelected || isHovered ? 21 : 16;
 
         obsCtx.save();
         obsCtx.globalAlpha = alpha;
 
         if (isSelected || isHovered) {
+          const halo = obsCtx.createRadialGradient(n.x, n.y, nodeR * 0.4, n.x, n.y, nodeR + 14);
+          halo.addColorStop(0, n.color);
+          halo.addColorStop(1, "transparent");
+          obsCtx.fillStyle = halo;
+          obsCtx.globalAlpha = alpha * 0.38;
           obsCtx.beginPath();
-          obsCtx.arc(n.x, n.y, nodeR + 6, 0, Math.PI * 2);
-          obsCtx.fillStyle = n.color;
-          obsCtx.globalAlpha = alpha * 0.22;
+          obsCtx.arc(n.x, n.y, nodeR + 14, 0, Math.PI * 2);
           obsCtx.fill();
           obsCtx.globalAlpha = alpha;
         }
@@ -2676,45 +2969,44 @@
         obsCtx.strokeStyle = n.color;
         obsCtx.stroke();
 
-        // Glyph
         obsCtx.fillStyle = theme.fg;
-        obsCtx.font = "600 13px 'Segoe UI Symbol', Georgia, serif";
+        obsCtx.font = "600 14px 'Segoe UI Symbol', Georgia, serif";
         obsCtx.textAlign = "center";
         obsCtx.textBaseline = "middle";
         obsCtx.fillText(n.glyph, n.x, n.y);
 
-        // Short crisp label beneath orb (min 12px)
         const shortName = state.lang === "hi"
           ? n.title.hi.split(" ")[0]
           : n.title.en.split(":")[0].split("&")[0].trim().split(" ")[0];
         obsCtx.font = (isSelected || isHovered ? "600 " : "500 ") + "12px Inter, sans-serif";
         obsCtx.fillStyle = isSelected || isHovered ? theme.fg : theme.muted;
-        obsCtx.fillText(shortName, n.x, n.y + nodeR + 13);
-
+        obsCtx.fillText(shortName, n.x, n.y + nodeR + 14);
         obsCtx.restore();
       });
     }
 
-    function loopObservatory() {
-      if (!state.motionPaused && state.activeView === "observatory") {
-        obsTime += 0.016;
+    function loopAll() {
+      if (!state.motionPaused) {
+        if (portalOpen) portalTime += 0.016;
+        else if (state.activeView === "observatory") obsTime += 0.016;
+        else if (state.activeView === "chamber") labTime += 0.025;
       }
-      if (state.activeView === "observatory") {
-        drawObservatory();
-      } else if (!state.motionPaused && state.activeView === "chamber") {
-        drawChamberLab();
-      }
-      obsAnimFrame = requestAnimationFrame(loopObservatory);
+      if (portalOpen) drawPortalCanvas();
+      else if (state.activeView === "observatory") drawObservatory();
+      else if (state.activeView === "chamber") drawChamberLab();
+      requestAnimationFrame(loopAll);
     }
 
     obsCanvas.addEventListener("pointermove", e => {
       const r = obsCanvas.getBoundingClientRect();
       const px = e.clientX - r.left;
       const py = e.clientY - r.top;
+      state.pointerParallax.x = ((px / r.width) - 0.5) * 2;
+      state.pointerParallax.y = ((py / r.height) - 0.5) * 2;
       let hit = null;
       for (const n of obsNodes) {
         if (!n.visible) continue;
-        if (Math.hypot(px - n.x, py - n.y) <= 24) { hit = n; break; }
+        if (Math.hypot(px - n.x, py - n.y) <= 26) { hit = n; break; }
       }
       state.hoveredId = hit ? hit.id : null;
       obsCanvas.style.cursor = hit ? "pointer" : "default";
@@ -2724,6 +3016,7 @@
 
     obsCanvas.addEventListener("pointerleave", () => {
       state.hoveredId = null;
+      state.pointerParallax = { x: 0, y: 0 };
       updateHoverReadout();
     });
 
@@ -2733,10 +3026,9 @@
       const py = e.clientY - r.top;
       for (const n of obsNodes) {
         if (!n.visible) continue;
-        if (Math.hypot(px - n.x, py - n.y) <= 25) {
-          if (state.selectedId === n.id) {
-            enterChamber(n.id);
-          } else {
+        if (Math.hypot(px - n.x, py - n.y) <= 27) {
+          if (state.selectedId === n.id) enterChamber(n.id);
+          else {
             state.selectedId = n.id;
             updateHoverReadout();
             if (state.motionPaused) drawObservatory();
@@ -2749,13 +3041,15 @@
     function updateHoverReadout() {
       const id = state.hoveredId || state.selectedId;
       const d = DISCIPLINES.find(x => x.id === id);
-      const hintEl = document.getElementById("hover-hint-text");
       if (!d) return;
-      hintEl.textContent = `${d.glyph} ${t(d.title)} — ${t(d.essence)}`;
+      document.getElementById("spotlight-glyph").textContent = d.glyph;
+      document.getElementById("spotlight-glyph").style.color = `var(${d.colorVar})`;
+      document.getElementById("spotlight-title").textContent = t(d.title);
+      document.getElementById("hover-hint-text").textContent = t(d.essence);
     }
 
     // =========================================================================
-    // 5. CHAMBER INTERACTIVE SIMULATION LABS (6 SPECIALIZED ENGINES)
+    // CHAMBER INTERACTIVE LABS (UPGRADED VISUALS)
     // =========================================================================
     const labCanvas = document.getElementById("lab-canvas");
     const labCtx = labCanvas.getContext("2d");
@@ -2768,99 +3062,83 @@
       const theme = getThemeColors();
       const accent = resolveColor(d.colorVar, theme);
 
-      if (!state.motionPaused) labTime += 0.025;
       labCtx.clearRect(0, 0, w, h);
-      labCtx.fillStyle = theme.isLight ? "rgba(241, 245, 249, 0.7)" : "rgba(6, 10, 20, 0.88)";
+      labCtx.fillStyle = theme.isLight ? "rgba(244, 239, 228, 0.9)" : "rgba(5, 8, 17, 0.94)";
       labCtx.fillRect(0, 0, w, h);
 
       if (d.labType === "quantum-wave") {
-        // Wavefunction Superposition & Decoherence Simulator
         const coh = state.labParams.coherence;
         const k = 3 + state.labParams.slitSep * 8;
-        const midY = h * 0.52;
-
-        // Axis
+        const midY = h * 0.54;
         labCtx.strokeStyle = theme.border;
         labCtx.beginPath();
         labCtx.moveTo(16, midY);
         labCtx.lineTo(w - 16, midY);
         labCtx.stroke();
 
-        // Probability density |ψ1 + ψ2|^2
+        labCtx.save();
+        labCtx.shadowColor = accent;
+        labCtx.shadowBlur = 10;
         labCtx.beginPath();
         for (let x = 16; x <= w - 16; x += 2) {
           const nx = (x - w / 2) / (w * 0.36);
           const env = Math.exp(-nx * nx * 1.4);
-          const interference = 1 + coh * Math.cos(k * nx * Math.PI - labTime * 1.5);
-          const prob = env * interference * 0.48;
-          const y = midY - prob * (h * 0.65) + 45;
-          if (x === 16) labCtx.moveTo(x, y);
-          else labCtx.lineTo(x, y);
+          const interference = 1 + coh * Math.cos(k * nx * Math.PI - labTime * 1.4);
+          const y = midY - env * interference * 0.48 * (h * 0.62) + 42;
+          if (x === 16) labCtx.moveTo(x, y); else labCtx.lineTo(x, y);
         }
         labCtx.strokeStyle = accent;
-        labCtx.lineWidth = 2.2;
+        labCtx.lineWidth = 2.4;
         labCtx.stroke();
+        labCtx.restore();
 
-        // Real part Re(ψ) oscillation
         labCtx.beginPath();
         for (let x = 16; x <= w - 16; x += 2) {
           const nx = (x - w / 2) / (w * 0.36);
           const env = Math.exp(-nx * nx * 1.4);
-          const wave = Math.sin(k * nx * 2.5 - labTime * 3) * env * (0.4 + 0.6 * coh);
-          const y = midY + wave * 36;
-          if (x === 16) labCtx.moveTo(x, y);
-          else labCtx.lineTo(x, y);
+          const y = midY + Math.sin(k * nx * 2.5 - labTime * 2.8) * env * (0.4 + 0.6 * coh) * 34;
+          if (x === 16) labCtx.moveTo(x, y); else labCtx.lineTo(x, y);
         }
-        labCtx.strokeStyle = theme.charts[1];
+        labCtx.strokeStyle = theme.accent;
         labCtx.lineWidth = 1.4;
         labCtx.stroke();
 
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px monospace";
-        labCtx.fillText(`Coherence |ρ₁₂| = ${coh.toFixed(2)}  ${coh < 0.2 ? "(Classical Mixture)" : "(Quantum Interference)"}`, 14, 22);
+        labCtx.fillText(`|ρ₁₂| = ${coh.toFixed(2)} ${coh < 0.2 ? "(Decohered)" : "(Coherent)"}`, 14, 22);
       } else if (d.labType === "mind-layers") {
-        // Concentric Human Mind Strata & Turiya Field
-        const cx = w / 2;
-        const cy = h / 2 + 6;
+        const cx = w / 2, cy = h / 2 + 8;
         const activeLayer = state.labParams.mindLayer;
-        const maxR = Math.min(w, h) * 0.42;
-
+        const maxR = Math.min(w, h) * 0.41;
         for (let i = 0; i < 6; i++) {
           const r = maxR * (1 - i * 0.145);
           const isAct = i === activeLayer;
           labCtx.beginPath();
           labCtx.arc(cx, cy, r, 0, Math.PI * 2);
-          labCtx.fillStyle = isAct
-            ? (theme.isLight ? "rgba(29, 78, 216, 0.16)" : "rgba(56, 189, 248, 0.22)")
-            : "transparent";
+          labCtx.fillStyle = isAct ? (theme.isLight ? "rgba(146,94,0,0.16)" : "rgba(224,176,84,0.22)") : "transparent";
           labCtx.fill();
           labCtx.strokeStyle = isAct ? accent : theme.border;
           labCtx.lineWidth = isAct ? 2.4 : 1;
           labCtx.stroke();
         }
-        // Subtle breath / gamma wave on active ring
-        const pulseR = maxR * (1 - activeLayer * 0.145) + Math.sin(labTime * 2) * 3;
+        const pulseR = Math.max(6, maxR * (1 - activeLayer * 0.145) + Math.sin(labTime * 2) * 3.5);
         labCtx.beginPath();
-        labCtx.arc(cx, cy, Math.max(6, pulseR), 0, Math.PI * 2);
+        labCtx.arc(cx, cy, pulseR, 0, Math.PI * 2);
         labCtx.strokeStyle = accent;
-        labCtx.globalAlpha = 0.45;
+        labCtx.globalAlpha = 0.5;
         labCtx.stroke();
         labCtx.globalAlpha = 1;
-
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px Inter, sans-serif";
         labCtx.textAlign = "center";
         labCtx.fillText(MIND_STRATA[activeLayer][state.lang === "hi" ? "hi" : "en"], cx, 20);
         labCtx.textAlign = "left";
       } else if (d.labType === "khagol-astrolabe") {
-        // Khagolshastra Nakshatra + Epicycle + Ayanamsha Astrolabe
-        const cx = w / 2;
-        const cy = h / 2 + 6;
-        const R = Math.min(w, h) * 0.38;
+        const cx = w / 2, cy = h / 2 + 8;
+        const R = Math.min(w, h) * 0.37;
         const ayanRad = (state.labParams.ayanamsha * Math.PI) / 180;
         const sunRad = (state.labParams.solarLong * Math.PI) / 180 + (state.motionPaused ? 0 : labTime * 0.18);
 
-        // 27 Nakshatra divisions
         for (let i = 0; i < 27; i++) {
           const a = (i / 27) * Math.PI * 2;
           labCtx.beginPath();
@@ -2870,17 +3148,15 @@
           labCtx.lineWidth = i % 9 === 0 ? 1.8 : 0.8;
           labCtx.stroke();
         }
-        // Main ecliptic circle
         labCtx.beginPath();
         labCtx.arc(cx, cy, R, 0, Math.PI * 2);
         labCtx.strokeStyle = theme.border;
         labCtx.lineWidth = 1.5;
         labCtx.stroke();
 
-        // Vernal Equinox (Sayana 0°) vs Nirayana 0° (Ayanamsha offset)
         labCtx.beginPath();
         labCtx.moveTo(cx, cy);
-        labCtx.lineTo(cx + Math.cos(0) * R, cy + Math.sin(0) * R);
+        labCtx.lineTo(cx + R, cy);
         labCtx.strokeStyle = theme.charts[2];
         labCtx.stroke();
 
@@ -2892,23 +3168,21 @@
         labCtx.stroke();
         labCtx.setLineDash([]);
 
-        // Manda Epicycle on Planet Position
         const px = cx + Math.cos(sunRad) * R * 0.72;
         const py = cy + Math.sin(sunRad) * R * 0.72;
         const epiR = 22 * (1 + 0.2 * Math.sin(sunRad));
         labCtx.beginPath();
         labCtx.arc(px, py, epiR, 0, Math.PI * 2);
-        labCtx.strokeStyle = theme.charts[4];
+        labCtx.strokeStyle = theme.accent;
         labCtx.stroke();
 
         const tx = px + Math.cos(sunRad * 2) * epiR;
         const ty = py + Math.sin(sunRad * 2) * epiR;
         labCtx.beginPath();
-        labCtx.arc(tx, ty, 5, 0, Math.PI * 2);
+        labCtx.arc(tx, ty, 5.5, 0, Math.PI * 2);
         labCtx.fillStyle = accent;
         labCtx.fill();
 
-        // Central Earth
         labCtx.beginPath();
         labCtx.arc(cx, cy, 7, 0, Math.PI * 2);
         labCtx.fillStyle = theme.primary;
@@ -2916,99 +3190,75 @@
 
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px monospace";
-        labCtx.fillText(`Ayanamsha: ${state.labParams.ayanamsha.toFixed(1)}°  |  27 Nakshatras`, 14, 20);
+        labCtx.fillText(`Ayanāṃśa: ${state.labParams.ayanamsha.toFixed(1)}° | 27 Nakṣatras`, 14, 20);
       } else if (d.labType === "spacetime-geology") {
-        // Spacetime Curvature / Mantle Stress Tensor Grid
         const k = state.labParams.curvature;
-        const rows = 9;
-        const cols = 15;
-        const cx = w / 2;
-        const cy = h / 2 + 10;
-
+        const rows = 9, cols = 15, cx = w / 2, cy = h / 2 + 10;
         for (let r = 0; r < rows; r++) {
           labCtx.beginPath();
           for (let c = 0; c < cols; c++) {
             const bx = 24 + (c / (cols - 1)) * (w - 48);
             const by = 36 + (r / (rows - 1)) * (h - 56);
             const dist = Math.hypot(bx - cx, by - cy) + 18;
-            const dip = (k * 1650) / dist;
-            const wave = Math.sin(dist * 0.05 - labTime * 1.6) * 2.5 * k;
-            const y = by + dip + wave;
-            if (c === 0) labCtx.moveTo(bx, y);
-            else labCtx.lineTo(bx, y);
+            const y = by + (k * 1650) / dist + Math.sin(dist * 0.05 - labTime * 1.6) * 2.5 * k;
+            if (c === 0) labCtx.moveTo(bx, y); else labCtx.lineTo(bx, y);
           }
           labCtx.strokeStyle = r === 4 ? accent : theme.border;
-          labCtx.lineWidth = r === 4 ? 1.8 : 1;
+          labCtx.lineWidth = r === 4 ? 1.9 : 1;
           labCtx.stroke();
         }
-        // Central Mass / Plume Core
         labCtx.beginPath();
-        labCtx.arc(cx, cy + k * 24, 6 + k * 10, 0, Math.PI * 2);
+        labCtx.arc(cx, cy + k * 24, 7 + k * 10, 0, Math.PI * 2);
         labCtx.fillStyle = accent;
         labCtx.fill();
-
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px monospace";
-        labCtx.fillText(`Curvature / Stress Coupling = ${(k * 100).toFixed(0)}%`, 14, 20);
+        labCtx.fillText(`T_μν Curvature / Stress = ${(k * 100).toFixed(0)}%`, 14, 20);
       } else if (d.labType === "math-symmetry") {
-        // Sacred Symmetry Group & Fourier Harmonic Epicycles
-        const cx = w / 2;
-        const cy = h / 2 + 6;
-        const N = state.labParams.symmetryN;
-        const R = Math.min(w, h) * 0.36;
-
-        // Dihedral / Cyclic Polygon & Star Graph
-        const pts = [];
-        for (let i = 0; i < N; i++) {
+        const cx = w / 2, cy = h / 2 + 6, N = state.labParams.symmetryN, R = Math.min(w, h) * 0.36;
+        const pts = Array.from({ length: N }, (_, i) => {
           const a = (i / N) * Math.PI * 2 + labTime * 0.25;
-          pts.push({ x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R });
-        }
+          return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R };
+        });
         labCtx.strokeStyle = accent;
-        labCtx.lineWidth = 1.2;
+        labCtx.lineWidth = 1.25;
         for (let i = 0; i < N; i++) {
           for (let j = i + 1; j < N; j++) {
             labCtx.beginPath();
             labCtx.moveTo(pts[i].x, pts[i].y);
             labCtx.lineTo(pts[j].x, pts[j].y);
-            labCtx.globalAlpha = (j - i === 1 || (i === 0 && j === N - 1)) ? 0.9 : 0.25;
+            labCtx.globalAlpha = (j - i === 1 || (i === 0 && j === N - 1)) ? 0.92 : 0.24;
             labCtx.stroke();
           }
         }
         labCtx.globalAlpha = 1;
         pts.forEach(p => {
           labCtx.beginPath();
-          labCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          labCtx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
           labCtx.fillStyle = theme.primary;
           labCtx.fill();
         });
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px monospace";
-        labCtx.fillText(`Dihedral Symmetry D_${N}  (|G| = ${2 * N} elements)`, 14, 20);
+        labCtx.fillText(`Dihedral Group D_${N} (|G| = ${2 * N})`, 14, 20);
       } else {
-        // Chemistry & Biology: Thermal Boltzmann & Molecular Folding Funnel
-        const T = state.labParams.tempK;
-        const pad = 26;
+        const T = state.labParams.tempK, pad = 26;
         labCtx.strokeStyle = theme.border;
         labCtx.beginPath();
         labCtx.moveTo(pad, h - 28);
         labCtx.lineTo(w - pad, h - 28);
         labCtx.stroke();
-
-        // Maxwell-Boltzmann speed distribution curve
         labCtx.beginPath();
         for (let x = pad; x <= w - pad; x += 2) {
           const v = (x - pad) / (w - 2 * pad) * 4.5;
           const a = 300 / T;
           const p = Math.pow(a, 1.5) * v * v * Math.exp(-a * v * v * 0.65);
           const y = (h - 28) - Math.min(1, p * 1.4) * (h - 72);
-          if (x === pad) labCtx.moveTo(x, y);
-          else labCtx.lineTo(x, y);
+          if (x === pad) labCtx.moveTo(x, y); else labCtx.lineTo(x, y);
         }
         labCtx.strokeStyle = accent;
-        labCtx.lineWidth = 2.2;
+        labCtx.lineWidth = 2.4;
         labCtx.stroke();
-
-        // Activation threshold marker
         const eaX = pad + (w - 2 * pad) * 0.62;
         labCtx.beginPath();
         labCtx.moveTo(eaX, 34);
@@ -3017,10 +3267,9 @@
         labCtx.setLineDash([4, 4]);
         labCtx.stroke();
         labCtx.setLineDash([]);
-
         labCtx.fillStyle = theme.fg;
         labCtx.font = "600 12px monospace";
-        labCtx.fillText(`T = ${T} K  |  Activation Barrier E_a`, 14, 20);
+        labCtx.fillText(`T = ${T} K | Activation Barrier E_a`, 14, 20);
       }
     }
 
@@ -3035,61 +3284,53 @@
         container.innerHTML = `
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Phase Coherence |ρ₁₂|</span><span class="font-mono-tech">${state.labParams.coherence.toFixed(2)}</span></div>
-            <input id="ctrl-coh" type="range" min="0" max="1" step="0.02" value="${state.labParams.coherence}" class="w-full accent-[var(--primary)]" />
+            <input id="ctrl-coh" type="range" min="0" max="1" step="0.02" value="${state.labParams.coherence}" class="w-full" style="accent-color:var(--primary);" />
           </label>
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Momentum Wavevector k</span><span class="font-mono-tech">${state.labParams.slitSep.toFixed(2)}</span></div>
-            <input id="ctrl-slit" type="range" min="0.1" max="1" step="0.05" value="${state.labParams.slitSep}" class="w-full accent-[var(--primary)]" />
-          </label>
-        `;
+            <input id="ctrl-slit" type="range" min="0.1" max="1" step="0.05" value="${state.labParams.slitSep}" class="w-full" style="accent-color:var(--primary);" />
+          </label>`;
         document.getElementById("ctrl-coh").oninput = e => { state.labParams.coherence = parseFloat(e.target.value); renderLabControls(d); drawChamberLab(); };
         document.getElementById("ctrl-slit").oninput = e => { state.labParams.slitSep = parseFloat(e.target.value); renderLabControls(d); drawChamberLab(); };
       } else if (d.labType === "mind-layers") {
         titleEl.textContent = state.lang === "hi" ? "मानव चेतना स्तर-अन्वेषक" : "Consciousness & Mind Strata Explorer";
-        subEl.textContent = state.lang === "hi" ? "जाग्रत से तुरीय साक्षी तक परत चुनें" : "Click any mental stratum from Jagrat to Turiya";
+        subEl.textContent = state.lang === "hi" ? "जाग्रत से तुरीय साक्षी तक परत चुनें" : "Select any mental stratum from Jāgrat to Turīya";
         const active = MIND_STRATA[state.labParams.mindLayer];
         container.innerHTML = `
           <div class="flex flex-wrap gap-1.5">
             ${MIND_STRATA.map((m, idx) => `
-              <button type="button" data-layer="${idx}" class="mind-layer-btn px-2 py-1 rounded border text-xs cursor-pointer ${idx === state.labParams.mindLayer ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)]"}">${idx + 1}</button>
+              <button type="button" data-layer="${idx}" class="px-2.5 py-1 rounded-md border text-xs cursor-pointer" style="${idx === state.labParams.mindLayer ? "background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);" : "background:var(--background);"}">${idx + 1}</button>
             `).join("")}
           </div>
-          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="sanctum-inset p-3 space-y-1">
             <div class="font-semibold">${escapeHtml(t(active))}</div>
-            <p class="text-[var(--muted-foreground)]">${escapeHtml(t(active.desc))}</p>
-          </div>
-        `;
-        container.querySelectorAll(".mind-layer-btn").forEach(btn => {
-          btn.onclick = () => {
-            state.labParams.mindLayer = parseInt(btn.dataset.layer, 10);
-            renderLabControls(d);
-            drawChamberLab();
-          };
+            <p class="text-muted">${escapeHtml(t(active.desc))}</p>
+          </div>`;
+        container.querySelectorAll("[data-layer]").forEach(btn => {
+          btn.onclick = () => { state.labParams.mindLayer = parseInt(btn.dataset.layer, 10); renderLabControls(d); drawChamberLab(); };
         });
       } else if (d.labType === "khagol-astrolabe") {
         titleEl.textContent = state.lang === "hi" ? "खगोल एवं सूर्यसिद्धान्त वेधशाला" : "Khagolshastra & Siddhantic Astrolabe";
-        subEl.textContent = state.lang === "hi" ? "अयनांश अयन-गति व मंद-अधिचक्र" : "Adjust Ayanamsha precession & solar longitude";
+        subEl.textContent = state.lang === "hi" ? "अयनांश अयन-गति व मंद-अधिचक्र" : "Adjust Ayanāṃśa precession & solar longitude";
         container.innerHTML = `
           <label class="block space-y-1">
-            <div class="flex justify-between"><span>Ayanamsha (Precession Offset)</span><span class="font-mono-tech">${state.labParams.ayanamsha.toFixed(1)}°</span></div>
-            <input id="ctrl-ayan" type="range" min="0" max="30" step="0.2" value="${state.labParams.ayanamsha}" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between"><span>Ayanāṃśa (Precession Offset)</span><span class="font-mono-tech">${state.labParams.ayanamsha.toFixed(1)}°</span></div>
+            <input id="ctrl-ayan" type="range" min="0" max="30" step="0.2" value="${state.labParams.ayanamsha}" class="w-full" style="accent-color:var(--primary);" />
           </label>
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Ecliptic Longitude λ</span><span class="font-mono-tech">${state.labParams.solarLong}°</span></div>
-            <input id="ctrl-long" type="range" min="0" max="360" step="5" value="${state.labParams.solarLong}" class="w-full accent-[var(--primary)]" />
-          </label>
-        `;
+            <input id="ctrl-long" type="range" min="0" max="360" step="5" value="${state.labParams.solarLong}" class="w-full" style="accent-color:var(--primary);" />
+          </label>`;
         document.getElementById("ctrl-ayan").oninput = e => { state.labParams.ayanamsha = parseFloat(e.target.value); renderLabControls(d); drawChamberLab(); };
         document.getElementById("ctrl-long").oninput = e => { state.labParams.solarLong = parseInt(e.target.value, 10); renderLabControls(d); drawChamberLab(); };
       } else if (d.labType === "spacetime-geology") {
         titleEl.textContent = state.lang === "hi" ? "दिक्-काल वक्रता एवं भू-तनाव लैब" : "Spacetime Curvature & Mantle Stress Lab";
-        subEl.textContent = state.lang === "hi" ? "द्रव्यमान-ऊर्जा वक्रता व संवहन तनाव" : "Tune mass-energy density or lithospheric stress";
+        subEl.textContent = state.lang === "hi" ? "द्रव्यमान-ऊर्जा वक्रता व संवहन तनाव" : "Tune stress-energy density or lithospheric tension";
         container.innerHTML = `
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Stress-Energy Tensor T_μν</span><span class="font-mono-tech">${(state.labParams.curvature * 100).toFixed(0)}%</span></div>
-            <input id="ctrl-curv" type="range" min="0.1" max="1" step="0.05" value="${state.labParams.curvature}" class="w-full accent-[var(--primary)]" />
-          </label>
-        `;
+            <input id="ctrl-curv" type="range" min="0.1" max="1" step="0.05" value="${state.labParams.curvature}" class="w-full" style="accent-color:var(--primary);" />
+          </label>`;
         document.getElementById("ctrl-curv").oninput = e => { state.labParams.curvature = parseFloat(e.target.value); renderLabControls(d); drawChamberLab(); };
       } else if (d.labType === "math-symmetry") {
         titleEl.textContent = state.lang === "hi" ? "सममिति समूह एवं जटिलता लैब" : "Symmetry Group & Epistemic Graph Lab";
@@ -3097,9 +3338,8 @@
         container.innerHTML = `
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Polygon Order n (D_n)</span><span class="font-mono-tech">n = ${state.labParams.symmetryN}</span></div>
-            <input id="ctrl-sym" type="range" min="3" max="14" step="1" value="${state.labParams.symmetryN}" class="w-full accent-[var(--primary)]" />
-          </label>
-        `;
+            <input id="ctrl-sym" type="range" min="3" max="14" step="1" value="${state.labParams.symmetryN}" class="w-full" style="accent-color:var(--primary);" />
+          </label>`;
         document.getElementById("ctrl-sym").oninput = e => { state.labParams.symmetryN = parseInt(e.target.value, 10); renderLabControls(d); drawChamberLab(); };
       } else {
         titleEl.textContent = state.lang === "hi" ? "थर्मोडायनामिक व जैव-ऊर्जा लैब" : "Boltzmann Kinetics & Bioenergetics Lab";
@@ -3107,16 +3347,15 @@
         container.innerHTML = `
           <label class="block space-y-1">
             <div class="flex justify-between"><span>Absolute Temperature T</span><span class="font-mono-tech">${state.labParams.tempK} K</span></div>
-            <input id="ctrl-temp" type="range" min="180" max="650" step="10" value="${state.labParams.tempK}" class="w-full accent-[var(--primary)]" />
-          </label>
-        `;
+            <input id="ctrl-temp" type="range" min="180" max="650" step="10" value="${state.labParams.tempK}" class="w-full" style="accent-color:var(--primary);" />
+          </label>`;
         document.getElementById("ctrl-temp").oninput = e => { state.labParams.tempK = parseInt(e.target.value, 10); renderLabControls(d); drawChamberLab(); };
       }
       drawChamberLab();
     }
 
     // =========================================================================
-    // 6. UI RENDERING & VIEW TRANSITION NAVIGATION
+    // RENDER & VIEW TRANSITIONS
     // =========================================================================
     function renderAllTexts() {
       document.getElementById("brand-title").textContent = UI_STRINGS.brandTitle[state.lang === "hi" ? "hi" : "en"];
@@ -3128,7 +3367,6 @@
       document.getElementById("hero-heading").textContent = UI_STRINGS.heroHeading[state.lang === "hi" ? "hi" : "en"];
       document.getElementById("hero-lead").textContent = t(UI_STRINGS.heroLead);
       document.getElementById("depth-dial-label").textContent = t(UI_STRINGS.depthLabel);
-      document.getElementById("realm-filter-title").textContent = t(UI_STRINGS.realmsTitle);
       document.getElementById("tab-all").textContent = UI_STRINGS.tabAll[state.lang === "hi" ? "hi" : "en"];
       document.getElementById("tab-mind").textContent = UI_STRINGS.tabMind[state.lang === "hi" ? "hi" : "en"];
       document.getElementById("tab-law").textContent = UI_STRINGS.tabLaw[state.lang === "hi" ? "hi" : "en"];
@@ -3143,21 +3381,20 @@
       document.getElementById("bridges-sub").textContent = t(UI_STRINGS.bridgesSub);
 
       document.getElementById("depth-desc-short").textContent = t(DEPTH_META[state.depth]);
-      document.getElementById("progress-badge").textContent = `${state.explored.size} / 42 Strata Explored`;
+      document.getElementById("progress-badge").textContent = `${state.explored.size} / 42 Strata`;
+      document.getElementById("seals-badge").textContent = `✦ ${state.sealed.size}/42 Seals`;
 
-      // Highlight language buttons
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const active = btn.dataset.lang === state.lang;
-        btn.classList.toggle("bg-[var(--primary)]", active);
-        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.style.background = active ? "var(--primary)" : "transparent";
+        btn.style.color = active ? "var(--primary-foreground)" : "";
         btn.setAttribute("aria-pressed", String(active));
       });
 
-      // Highlight depth buttons
       document.querySelectorAll(".depth-btn").forEach(btn => {
         const active = btn.dataset.depth === state.depth;
-        btn.classList.toggle("bg-[var(--primary)]", active);
-        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.style.background = active ? "var(--primary)" : "transparent";
+        btn.style.color = active ? "var(--primary-foreground)" : "";
         btn.setAttribute("aria-pressed", String(active));
       });
 
@@ -3174,21 +3411,25 @@
 
       grid.innerHTML = filtered.map(d => {
         const exploredCount = ["student", "master", "phd"].filter(lv => state.explored.has(`${d.id}:${lv}`)).length;
+        const sealedCount = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
         return `
-          <button type="button" data-open-id="${d.id}" class="sanctum-card sanctum-card-interactive p-4 text-left flex flex-col justify-between gap-3 cursor-pointer w-full">
-            <div class="space-y-2">
+          <button type="button" data-open-id="${d.id}" class="codex-card">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-base font-scholar" style="color: var(${d.colorVar})">${d.glyph}</span>
-                <span class="text-xs font-mono-tech text-[var(--muted-foreground)]">${exploredCount}/3 strata</span>
+                <span class="w-10 h-10 rounded-xl border flex items-center justify-center text-lg font-scholar" style="color:var(${d.colorVar});border-color:color-mix(in srgb, var(${d.colorVar}) 40%, var(--border));background:color-mix(in srgb, var(${d.colorVar}) 10%, var(--background));">${d.glyph}</span>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-muted">
+                  ${sealedCount > 0 ? `<span class="text-primary">✦ ${sealedCount}/3</span>` : ""}
+                  <span>${exploredCount}/3</span>
+                </div>
               </div>
               <div>
                 <h3 class="font-scholar font-bold text-base leading-snug">${escapeHtml(t(d.title))}</h3>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t(d.subtitle))}</p>
+                <p class="text-xs text-muted mt-1">${escapeHtml(t(d.subtitle))}</p>
               </div>
             </div>
-            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
-              <span class="text-[var(--muted-foreground)] truncate pr-2">${escapeHtml(REALM_LABELS[d.realm][state.lang === "hi" ? "hi" : "en"].split("·")[0])}</span>
-              <span class="font-semibold text-[var(--primary)] shrink-0">${state.lang === "hi" ? "प्रवेश →" : "Enter →"}</span>
+            <div class="pt-2 border-t flex items-center justify-between text-xs" style="border-color:var(--border);">
+              <span class="text-muted truncate">${escapeHtml(REALM_LABELS[d.realm][state.lang === "hi" ? "hi" : "en"].split("·")[0])}</span>
+              <span class="font-semibold text-primary shrink-0">${state.lang === "hi" ? "प्रवेश →" : "Unseal →"}</span>
             </div>
           </button>
         `;
@@ -3196,6 +3437,11 @@
 
       grid.querySelectorAll("[data-open-id]").forEach(btn => {
         btn.onclick = () => enterChamber(btn.dataset.openId);
+        btn.onpointermove = e => {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          btn.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
       });
     }
 
@@ -3203,7 +3449,11 @@
       const d = DISCIPLINES.find(x => x.id === state.selectedId);
       if (!d) return;
       state.explored.add(`${d.id}:${state.depth}`);
-      document.getElementById("progress-badge").textContent = `${state.explored.size} / 42 Strata Explored`;
+      persistProgress();
+      document.getElementById("progress-badge").textContent = `${state.explored.size} / 42 Strata`;
+
+      const heroImg = document.getElementById("chamber-hero-img");
+      heroImg.src = d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal);
 
       const levelData = d.levels[state.depth];
       document.getElementById("chamber-glyph").textContent = d.glyph;
@@ -3213,10 +3463,13 @@
       document.getElementById("chamber-level-badge").textContent = t(DEPTH_META[state.depth]);
       document.getElementById("chamber-essence-tag").textContent = t(d.essence);
 
+      const isSealed = state.sealed.has(`${d.id}:${state.depth}`);
+      document.getElementById("chamber-seal-status").textContent = isSealed ? "· ✦ Tattva Sealed" : "· Unsealed Stratum";
+
       document.querySelectorAll(".chamber-depth-btn").forEach(btn => {
         const active = btn.dataset.chamberDepth === state.depth;
-        btn.classList.toggle("bg-[var(--primary)]", active);
-        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.style.background = active ? "var(--primary)" : "transparent";
+        btn.style.color = active ? "var(--primary-foreground)" : "";
         btn.setAttribute("aria-pressed", String(active));
       });
 
@@ -3224,15 +3477,27 @@
       document.getElementById("chamber-formula-expr").textContent = levelData.formula.expr;
       document.getElementById("chamber-formula-note").innerHTML = tRichHtml(levelData.formula.note);
 
-      // Deep Pillars
+      // Compare Student vs PhD panel content
+      document.getElementById("depth-compare-body").innerHTML = `
+        <div class="sanctum-inset p-4 space-y-2">
+          <div class="font-mono-tech text-xs text-primary uppercase">${t(DEPTH_META.student)}</div>
+          <div class="leading-relaxed">${tRichHtml(d.levels.student.thesis)}</div>
+          <div class="font-mono-tech text-xs text-muted pt-2 border-t">${escapeHtml(d.levels.student.formula.expr)}</div>
+        </div>
+        <div class="sanctum-inset p-4 space-y-2" style="border-color:color-mix(in srgb, var(--primary) 45%, var(--border));">
+          <div class="font-mono-tech text-xs text-primary uppercase">${t(DEPTH_META.phd)}</div>
+          <div class="leading-relaxed">${tRichHtml(d.levels.phd.thesis)}</div>
+          <div class="font-mono-tech text-xs text-primary pt-2 border-t">${escapeHtml(d.levels.phd.formula.expr)}</div>
+        </div>
+      `;
+
       document.getElementById("chamber-pillars").innerHTML = levelData.pillars.map(p => `
-        <section class="sanctum-card p-5 space-y-2">
+        <section class="sanctum-surface p-5 space-y-2">
           <h3 class="font-scholar text-base font-bold">${escapeHtml(t(p.title))}</h3>
           <div class="text-sm leading-relaxed">${tRichHtml(p.body)}</div>
         </section>
       `).join("");
 
-      // Scholar's Inquiry
       document.getElementById("trial-depth-tag").textContent = state.depth.toUpperCase();
       document.getElementById("trial-question").innerHTML = tRichHtml(levelData.inquiry.q);
       const rationaleBox = document.getElementById("trial-rationale");
@@ -3241,43 +3506,44 @@
 
       const optsEl = document.getElementById("trial-options");
       optsEl.innerHTML = levelData.inquiry.options.map((opt, idx) => `
-        <button type="button" data-opt="${idx}" class="trial-opt-btn w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm cursor-pointer transition-colors">
+        <button type="button" data-opt="${idx}" class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-colors" style="background:var(--background);border-color:var(--border);">
           ${escapeHtml(t(opt))}
         </button>
       `).join("");
 
-      optsEl.querySelectorAll(".trial-opt-btn").forEach(btn => {
+      optsEl.querySelectorAll("[data-opt]").forEach(btn => {
         btn.onclick = () => {
           const chosen = parseInt(btn.dataset.opt, 10);
           const correct = chosen === levelData.inquiry.answer;
-          optsEl.querySelectorAll(".trial-opt-btn").forEach((b, i) => {
-            b.classList.remove("border-[var(--success)]", "border-[var(--error)]", "bg-[var(--card)]");
-            if (i === levelData.inquiry.answer) {
-              b.style.borderColor = "var(--success)";
-            } else if (i === chosen && !correct) {
-              b.style.borderColor = "var(--error)";
-            }
+          optsEl.querySelectorAll("[data-opt]").forEach((b, i) => {
+            if (i === levelData.inquiry.answer) b.style.borderColor = "var(--success)";
+            else if (i === chosen && !correct) b.style.borderColor = "var(--error)";
           });
+          if (correct) {
+            state.sealed.add(`${d.id}:${state.depth}`);
+            persistProgress();
+            document.getElementById("seals-badge").textContent = `✦ ${state.sealed.size}/42 Seals`;
+            document.getElementById("chamber-seal-status").textContent = "· ✦ Tattva Sealed";
+          }
           rationaleBox.classList.remove("hidden");
           rationaleBox.innerHTML = `
-            <div class="font-semibold" style="color: ${correct ? "var(--success)" : "var(--warning)"}">
-              ${correct ? (state.lang === "hi" ? "✓ सटीक तत्व-निर्णय (Verified)" : "✓ Verified Scholarly Synthesis") : (state.lang === "hi" ? "↺ गहन विश्लेषण देखें" : "↺ Re-examine the Formal Principle")}
+            <div class="font-semibold" style="color:${correct ? "var(--success)" : "var(--warning)"};">
+              ${correct ? (state.lang === "hi" ? "✦ सटीक तत्व-निर्णय — मुद्रा अनलॉक!" : "✦ Verified — Tattva Seal Unlocked") : (state.lang === "hi" ? "↺ गहन विश्लेषण देखें" : "↺ Re-examine the Formal Principle")}
             </div>
             <div>${tRichHtml(levelData.inquiry.rationale)}</div>
           `;
         };
       });
 
-      // Secret Inter-Realm Bridges
       document.getElementById("chamber-bridges").innerHTML = d.connections.map(c => {
         const target = DISCIPLINES.find(x => x.id === c.targetId);
         if (!target) return "";
         return `
-          <button type="button" data-bridge-id="${target.id}" class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer transition-colors flex items-start gap-2.5">
-            <span class="text-base font-scholar shrink-0 mt-0.5" style="color: var(${target.colorVar})">${target.glyph}</span>
+          <button type="button" data-bridge-id="${target.id}" class="w-full text-left p-3 rounded-xl border cursor-pointer transition-colors flex items-start gap-2.5" style="background:var(--background);border-color:var(--border);">
+            <span class="text-base font-scholar shrink-0" style="color:var(${target.colorVar});">${target.glyph}</span>
             <div class="min-w-0">
               <div class="text-xs font-semibold">${escapeHtml(t(target.title))} →</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t(c.bridge))}</div>
+              <div class="text-xs text-muted mt-1">${escapeHtml(t(c.bridge))}</div>
             </div>
           </button>
         `;
@@ -3329,42 +3595,34 @@
     }
 
     // =========================================================================
-    // 7. SEARCH ARCHIVE & SYNTHESIS MATRIX MODALS
+    // SEARCH & SYNTHESIS MODALS
     // =========================================================================
     function renderSearchResults(query) {
       const q = query.trim().toLowerCase();
       const box = document.getElementById("search-results");
       const matches = [];
-
       DISCIPLINES.forEach(d => {
         ["student", "master", "phd"].forEach(lv => {
           const L = d.levels[lv];
-          const haystack = [
-            d.title.en, d.title.hi, d.subtitle.en, d.subtitle.hi,
-            L.thesis.en, L.thesis.hi, L.formula.expr,
-            ...L.pillars.map(p => `${p.title.en} ${p.title.hi} ${p.body.en} ${p.body.hi}`)
-          ].join(" ").toLowerCase();
+          const haystack = [d.title.en, d.title.hi, d.subtitle.en, d.subtitle.hi, L.thesis.en, L.thesis.hi, L.formula.expr, ...L.pillars.map(p => `${p.title.en} ${p.title.hi} ${p.body.en} ${p.body.hi}`)].join(" ").toLowerCase();
           if (!q || haystack.includes(q)) {
             matches.push({ d, lv, snippet: L.thesis[state.lang === "hi" ? "hi" : "en"].slice(0, 145) + "..." });
           }
         });
       });
-
       if (!matches.length) {
-        box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] p-4 text-center">No matching codex strata found for "${escapeHtml(query)}".</p>`;
+        box.innerHTML = `<p class="text-xs text-muted p-4 text-center">No matching codex strata found.</p>`;
         return;
       }
-
       box.innerHTML = matches.slice(0, 18).map(m => `
-        <button type="button" data-jump-id="${m.d.id}" data-jump-lv="${m.lv}" class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer transition-colors space-y-1">
+        <button type="button" data-jump-id="${m.d.id}" data-jump-lv="${m.lv}" class="w-full text-left p-3 rounded-xl border cursor-pointer space-y-1" style="background:var(--background);border-color:var(--border);">
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-semibold">${m.d.glyph} ${escapeHtml(t(m.d.title))}</span>
-            <span class="text-xs font-mono-tech uppercase text-[var(--primary)]">${m.lv}</span>
+            <span class="text-xs font-mono-tech uppercase text-primary">${m.lv}</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.snippet)}</p>
+          <p class="text-xs text-muted">${escapeHtml(m.snippet)}</p>
         </button>
       `).join("");
-
       box.querySelectorAll("[data-jump-id]").forEach(btn => {
         btn.onclick = () => {
           state.depth = btn.dataset.jumpLv;
@@ -3377,20 +3635,19 @@
     function renderSynthesisMatrix() {
       const box = document.getElementById("threads-matrix-body");
       box.innerHTML = SYNTHESIS_THREADS.map(th => `
-        <article class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 flex flex-col justify-between">
+        <article class="sanctum-inset p-4 space-y-2.5 flex flex-col justify-between">
           <div class="space-y-1.5">
             <h2 class="font-scholar font-bold text-sm sm:text-base">${escapeHtml(t(th.title))}</h2>
             <div class="text-xs leading-relaxed">${tRichHtml(th.summary)}</div>
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color:var(--border);">
             ${th.domains.map(id => {
               const disc = DISCIPLINES.find(x => x.id === id);
-              return `<button type="button" data-thread-jump="${id}" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs cursor-pointer">${disc.glyph} ${escapeHtml(disc.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>`;
+              return `<button type="button" data-thread-jump="${id}" class="sanctum-pill-btn">${disc.glyph} ${escapeHtml(disc.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>`;
             }).join("")}
           </div>
         </article>
       `).join("");
-
       box.querySelectorAll("[data-thread-jump]").forEach(btn => {
         btn.onclick = () => {
           closeTopLayer(document.getElementById("threads-dialog"));
@@ -3400,7 +3657,7 @@
     }
 
     // =========================================================================
-    // 8. EVENT WIRING & ACCESSIBLE TAB KEYBOARD HANDLERS
+    // WIRE CONTROLS
     // =========================================================================
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.onclick = () => {
@@ -3409,22 +3666,13 @@
         renderAllTexts();
       };
     });
-
     document.querySelectorAll(".depth-btn").forEach(btn => {
-      btn.onclick = () => {
-        state.depth = btn.dataset.depth;
-        renderAllTexts();
-      };
+      btn.onclick = () => { state.depth = btn.dataset.depth; renderAllTexts(); };
     });
-
     document.querySelectorAll(".chamber-depth-btn").forEach(btn => {
-      btn.onclick = () => {
-        state.depth = btn.dataset.chamberDepth;
-        renderAllTexts();
-      };
+      btn.onclick = () => { state.depth = btn.dataset.chamberDepth; renderAllTexts(); };
     });
 
-    // Accessible Realm Tablist (ArrowLeft / ArrowRight + Selection Follows Focus)
     const realmTabs = Array.from(document.querySelectorAll('#realm-tablist [role="tab"]'));
     function selectRealmTab(tab) {
       realmTabs.forEach(tb => tb.setAttribute("aria-selected", String(tb === tab)));
@@ -3441,18 +3689,21 @@
         else if (e.key === "ArrowLeft") next = realmTabs[(idx - 1 + realmTabs.length) % realmTabs.length];
         else if (e.key === "Home") next = realmTabs[0];
         else if (e.key === "End") next = realmTabs[realmTabs.length - 1];
-        if (next) {
-          e.preventDefault();
-          next.focus();
-          selectRealmTab(next);
-        }
+        if (next) { e.preventDefault(); next.focus(); selectRealmTab(next); }
       };
     });
 
     document.getElementById("enter-selected-orb-btn").onclick = () => enterChamber(state.selectedId);
     document.getElementById("back-to-observatory-btn").onclick = returnToObservatory;
-    document.getElementById("brand-home-btn").onclick = () => {
-      if (state.activeView === "chamber") returnToObservatory();
+    document.getElementById("brand-home-btn").onclick = () => { if (state.activeView === "chamber") returnToObservatory(); };
+
+    document.getElementById("compare-depth-btn").onclick = () => {
+      state.compareOpen = !state.compareOpen;
+      document.getElementById("depth-compare-panel").classList.toggle("hidden", !state.compareOpen);
+    };
+    document.getElementById("close-compare-btn").onclick = () => {
+      state.compareOpen = false;
+      document.getElementById("depth-compare-panel").classList.add("hidden");
     };
 
     const motionBtn = document.getElementById("toggle-motion-btn");
@@ -3460,88 +3711,68 @@
       document.getElementById("motion-icon").textContent = state.motionPaused ? "▶" : "⏸";
       motionBtn.setAttribute("aria-label", state.motionPaused ? "Resume observatory motion" : "Pause observatory motion");
     }
-    motionBtn.onclick = () => {
-      state.motionPaused = !state.motionPaused;
-      updateMotionButton();
-    };
+    motionBtn.onclick = () => { state.motionPaused = !state.motionPaused; updateMotionButton(); };
 
     const searchDlg = document.getElementById("search-dialog");
     const searchInput = document.getElementById("codex-search-input");
-    document.getElementById("open-search-btn").onclick = () => {
-      renderSearchResults("");
-      searchDlg.showModal();
-      searchInput.focus();
-    };
+    document.getElementById("open-search-btn").onclick = () => { renderSearchResults(""); searchDlg.showModal(); searchInput.focus(); };
     document.getElementById("close-search-dialog").onclick = () => closeTopLayer(searchDlg);
     searchInput.oninput = e => renderSearchResults(e.target.value);
 
     const threadsDlg = document.getElementById("threads-dialog");
-    document.getElementById("open-threads-btn").onclick = () => {
-      renderSynthesisMatrix();
-      threadsDlg.showModal();
-    };
+    document.getElementById("open-threads-btn").onclick = () => { renderSynthesisMatrix(); threadsDlg.showModal(); };
     document.getElementById("close-threads-dialog").onclick = () => closeTopLayer(threadsDlg);
 
-    // Live Theme Sync for Canvas
-    window.addEventListener("themechange", () => {
-      if (state.activeView === "observatory") drawObservatory();
-      else drawChamberLab();
-    });
-    window.addEventListener("resize", () => {
-      if (state.activeView === "observatory") drawObservatory();
-      else drawChamberLab();
-    });
-
     
-    // PWA Service Worker & Mobile Install Prompt
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        document.documentElement.classList.toggle("light");
+        document.getElementById("theme-icon").textContent = document.documentElement.classList.contains("light") ? "☾" : "☀";
+        window.dispatchEvent(new Event("themechange"));
+      };
+    }
+
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("pwa-install-btn");
     const installDlg = document.getElementById("install-dialog");
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      if (installBtn) installBtn.classList.add("hidden");
-    });
-
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; if (installBtn) installBtn.classList.add("hidden"); });
     if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
       if (installBtn) installBtn.classList.add("hidden");
     }
-
     if (installBtn) {
       installBtn.onclick = async () => {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           const { outcome } = await deferredInstallPrompt.userChoice;
           if (outcome === "accepted") deferredInstallPrompt = null;
-        } else if (installDlg) {
-          installDlg.showModal();
-        }
+        } else if (installDlg) installDlg.showModal();
       };
     }
-
     const closeInstallBtn = document.getElementById("close-install-dialog");
-    if (closeInstallBtn && installDlg) {
-      closeInstallBtn.onclick = () => closeTopLayer(installDlg);
-      installDlg.addEventListener("cancel", (e) => { e.preventDefault(); closeTopLayer(installDlg); });
-    }
-
+    if (closeInstallBtn && installDlg) closeInstallBtn.onclick = () => closeTopLayer(installDlg);
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
     }
+    
 
-    // Boot
+    window.addEventListener("themechange", () => {
+      if (state.activeView === "observatory") drawObservatory();
+      else drawChamberLab();
+    });
+    window.addEventListener("resize", () => {
+      if (portalOpen) drawPortalCanvas();
+      else if (state.activeView === "observatory") drawObservatory();
+      else drawChamberLab();
+    });
+
     setupDialogs();
     updateMotionButton();
     renderAllTexts();
+    drawPortalCanvas();
     drawObservatory();
-    obsAnimFrame = requestAnimationFrame(loopObservatory);
+    requestAnimationFrame(loopAll);
   </script>
 </body>
 </html>

@@ -1,8 +1,11 @@
-const CACHE_NAME = "vidyakosh-pwa-v1";
+const CACHE_NAME = "vidyakosh-pwa-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./assets/portal.webp",
+  "./assets/mind.webp",
+  "./assets/astrolabe.webp",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable.png"
