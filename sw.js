@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidyakosh-pwa-v6";
+const CACHE_NAME = "vidyakosh-pwa-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
