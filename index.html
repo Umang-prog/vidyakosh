@@ -678,11 +678,58 @@
     }
     .ctrl-title { font-size: 0.86rem; font-weight: 600; }
   
-    /* Protective Scrims so scrolled content NEVER collides behind Top HUD or Bottom Dock */
-    .hud-top {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 98%, transparent) 0%, color-mix(in srgb, var(--background) 88%, transparent) 68%, transparent 100%) !important;
-      padding-bottom: 0.75rem !important;
+    /* Tactile Obsidian / Vellum Micro-Grain & Specular Polish */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
+    .manuscript-plate, .vault-rank-hero, .synth-slide {
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.11), 0 10px 24px -16px rgba(0, 0, 0, 0.75);
+    }
+    .tome-card.is-center {
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.22), 0 22px 44px -16px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Masked Frosted Top HUD so scrolled text never peeks between pills */
+    .hud-top {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 96%, transparent) 0%, color-mix(in srgb, var(--background) 86%, transparent) 62%, transparent 100%) !important;
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      padding-bottom: 1.05rem !important;
+    }
+
+    /* Chamber Reading Progress Hairline */
+    .chamber-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 60;
+      background: rgba(223, 178, 91, 0.12);
+      pointer-events: none;
+    }
+    .chamber-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #f7dc96);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 60%, transparent);
+      transition: width 80ms linear;
+    }
+
+    /* Reader Typography Comfort Scale */
+    html[data-font-scale="large"] .dropcap-prose { font-size: 1.04rem !important; line-height: 1.78 !important; }
+    html[data-font-scale="large"] .monograph-prose { font-size: 0.98rem !important; line-height: 1.8 !important; }
+    html[data-font-scale="scholar"] .dropcap-prose { font-size: 1.12rem !important; line-height: 1.84 !important; }
+    html[data-font-scale="scholar"] .monograph-prose { font-size: 1.05rem !important; line-height: 1.86 !important; }
     .floating-dock-wrap::before {
       content: "";
       position: fixed;
@@ -1064,10 +1111,10 @@
 
           <div class="carousel-bar">
             <div id="realm-tablist" class="chip-strip realm-pills" role="tablist" aria-label="Filter realms">
-              <button type="button" role="tab" class="chip-pill" aria-selected="true" data-realm="all">All 14</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="mind">Mind</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="law">Science</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="cosmos">Cosmos</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="true" data-realm="all" data-tab-lbl="all">All 14</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="mind" data-tab-lbl="mind">Mind</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="law" data-tab-lbl="law">Science</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="cosmos" data-tab-lbl="cosmos">Cosmos</button>
             </div>
           </div>
 
@@ -1132,21 +1179,28 @@
 
     <!-- UNIFIED STORY-PLAYER CHAMBER -->
     <section id="chamber-player" class="chamber-player hidden" aria-live="polite">
+      <div class="chamber-progress-track" aria-hidden="true"><div id="chamber-progress-bar" class="chamber-progress-bar"></div></div>
       <div id="chamber-scroll" class="chamber-scroll">
         <div class="chamber-hero-bleed">
           <img id="chamber-hero-img" class="chamber-hero-bg" alt="" aria-hidden="true" />
           <div class="chamber-hero-scrim" aria-hidden="true"></div>
-          <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:0.45rem;">
             <button id="chamber-back-btn" type="button" class="chip-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
               <span id="back-label">Back</span>
             </button>
-            <span id="chamber-seal-badge" class="font-mono-tech chip-pill" style="cursor:default;">Unsealed</span>
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <button id="chamber-save-btn" type="button" class="chip-pill" aria-pressed="false">✦ Save</button>
+              <span id="chamber-seal-badge" class="font-mono-tech chip-pill" style="cursor:default;">Unsealed</span>
+            </div>
           </div>
           <div style="position:relative;z-index:2;max-width:46rem;width:100%;margin:1rem auto 0;">
-            <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.25rem;">
-              <span id="chamber-glyph" class="font-scholar" style="font-size:1.6rem;color:var(--primary);"></span>
-              <span id="chamber-realm-tag" class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;"></span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.55rem;margin-bottom:0.25rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:0.55rem;">
+                <span id="chamber-glyph" class="font-scholar" style="font-size:1.6rem;color:var(--primary);"></span>
+                <span id="chamber-realm-tag" class="font-mono-tech" style="font-size:0.7rem;color:var(--primary);text-transform:uppercase;"></span>
+              </div>
+              <span id="chamber-read-time" class="font-mono-tech" style="font-size:0.66rem;color:rgba(244,239,228,0.78);letter-spacing:0.06em;"></span>
             </div>
             <h1 id="chamber-title" tabindex="-1" class="font-scholar" style="font-size:clamp(1.38rem, 4.6vw, 2.15rem);font-weight:700;margin:0;line-height:1.18;"></h1>
             <p id="chamber-essence" class="muted-sm" style="font-size:0.84rem;font-style:italic;"></p>
@@ -1154,14 +1208,14 @@
         </div>
 
         <div id="story-flow" class="story-container">
-          <div class="step-divider font-mono-tech">01 · Thesis &amp; Lens</div>
+          <div id="sec-div-01" class="step-divider font-mono-tech">01 · Thesis &amp; Lens</div>
           <article id="chamber-thesis" class="dropcap-prose selectable" style="font-size:0.95rem;line-height:1.72;"></article>
           <div id="chamber-monograph" class="monograph-prose selectable"></div>
 
           <button id="compare-depth-btn" type="button" class="chip-pill" style="align-self:flex-start;">Compare Student ↔ PhD</button>
           <div id="depth-compare-panel" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0.7rem;font-size:0.82rem;"></div>
 
-          <div class="step-divider font-mono-tech">02 · Interactive Apparatus</div>
+          <div id="sec-div-02" class="step-divider font-mono-tech">02 · Interactive Apparatus</div>
           <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.7rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
               <div style="min-width:0;">
@@ -1176,7 +1230,7 @@
             <div id="lab-controls" style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.78rem;"></div>
           </div>
 
-          <div class="step-divider font-mono-tech">03 · Axioms &amp; Pillars</div>
+          <div id="sec-div-03" class="step-divider font-mono-tech">03 · Axioms &amp; Pillars</div>
           <div class="manuscript-plate" style="border-left:3px solid var(--primary);">
             <div class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;">Canonical Formulation · मूल सूत्र</div>
             <div id="chamber-formula-expr" class="font-mono-tech selectable" style="font-size:0.86rem;font-weight:600;overflow-x:auto;max-width:100%;padding:0.35rem 0;"></div>
@@ -1184,10 +1238,10 @@
           </div>
           <div id="chamber-pillars" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
 
-          <div class="step-divider font-mono-tech">04 · Open Frontier · अनसुलझे प्रश्न</div>
+          <div id="sec-div-04" class="step-divider font-mono-tech">04 · Open Frontier · अनसुलझे प्रश्न</div>
           <div id="chamber-frontier" class="frontier-plate selectable"></div>
 
-          <div class="step-divider font-mono-tech">05 · Lexicon &amp; Primary Sources</div>
+          <div id="sec-div-05" class="step-divider font-mono-tech">05 · Lexicon &amp; Primary Sources</div>
           <details class="scholar-details">
             <summary><span>Key Terminology &amp; Roots · परिभाषा कोश</span><span class="font-mono-tech" style="font-size:0.7rem;">▾</span></summary>
             <div id="chamber-lexicon" class="scholar-details-body selectable"></div>
@@ -1197,14 +1251,14 @@
             <div id="chamber-sources" class="scholar-details-body selectable"></div>
           </details>
 
-          <div class="step-divider font-mono-tech">06 · Scholar’s Inquiry · तत्व-परीक्षा</div>
+          <div id="sec-div-06" class="step-divider font-mono-tech">06 · Scholar’s Inquiry · तत्व-परीक्षा</div>
           <div class="manuscript-plate" style="display:flex;flex-direction:column;gap:0.7rem;">
             <div id="trial-question" style="font-size:0.92rem;font-weight:600;"></div>
             <div id="trial-options" style="display:flex;flex-direction:column;gap:0.48rem;"></div>
             <div id="trial-rationale" class="hidden" style="padding:0.7rem;border-radius:0.75rem;border:1px solid var(--border);background:var(--background);font-size:0.82rem;"></div>
           </div>
 
-          <div class="step-divider font-mono-tech">07 · Secret Bridges</div>
+          <div id="sec-div-07" class="step-divider font-mono-tech">07 · Secret Bridges</div>
           <div id="chamber-bridges" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
         </div>
       </div>
@@ -1259,6 +1313,17 @@
           <div class="muted-sm">Obsidian Night or Vellum Manuscript</div>
         </div>
         <button id="theme-toggle-btn" type="button" class="chip-pill"><span id="theme-label">Obsidian</span></button>
+      </div>
+      <div class="ctrl-row">
+        <div>
+          <div class="ctrl-title">Reading Comfort · पठन आकार</div>
+          <div class="muted-sm">Adjust monograph typography scale</div>
+        </div>
+        <div role="group" aria-label="Reading scale" class="lang-seg">
+          <button type="button" data-font-scale="normal" class="font-scale-btn lang-btn">Std</button>
+          <button type="button" data-font-scale="large" class="font-scale-btn lang-btn">L</button>
+          <button type="button" data-font-scale="scholar" class="font-scale-btn lang-btn">XL</button>
+        </div>
       </div>
       
       <div class="ctrl-row">
@@ -2996,7 +3061,9 @@
       motionPaused: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       explored: new Set(),
       sealed: new Set(),
-      rot3D: { yaw: 0.4, pitch: 0.35, dragging: false, lx: 0, ly: 0 },
+      saved: new Set(),
+      fontScale: "normal",
+      rot3D: { yaw: 0.4, pitch: 0.35, targetYaw: 0.4, targetPitch: 0.35, dragging: false, lx: 0, ly: 0 },
       graphCam: { x: 0, y: 0, zoom: null, dragging: false, lx: 0, ly: 0, moved: false },
       labParams: {
         coherence: 0.85,
@@ -3013,27 +3080,37 @@
     try {
       JSON.parse(localStorage.getItem("vk_explored") || "[]").forEach(k => state.explored.add(k));
       JSON.parse(localStorage.getItem("vk_sealed") || "[]").forEach(k => state.sealed.add(k));
+      JSON.parse(localStorage.getItem("vk_saved") || "[]").forEach(k => state.saved.add(k));
+      const fs = localStorage.getItem("vk_font_scale");
+      if (fs === "normal" || fs === "large" || fs === "scholar") state.fontScale = fs;
     } catch {}
+    document.documentElement.dataset.fontScale = state.fontScale;
     function persistProgress() {
       try {
         localStorage.setItem("vk_explored", JSON.stringify([...state.explored]));
         localStorage.setItem("vk_sealed", JSON.stringify([...state.sealed]));
+        localStorage.setItem("vk_saved", JSON.stringify([...state.saved]));
+        localStorage.setItem("vk_font_scale", state.fontScale);
       } catch {}
     }
 
     let audioCtx = null;
     function haptic(ms = 10) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch {} }
-    function playChime(freq = 432, dur = 0.2) {
+    function playChime(freq = 432, dur = 0.26) {
       if (!state.soundOn) return;
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + dur);
+        const now = audioCtx.currentTime;
+        [[1, 0.045], [1.5, 0.018], [2, 0.01]].forEach(([mult, amp]) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * mult, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(amp, now + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * (mult === 1 ? 1.15 : 0.85));
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + dur * 1.2);
+        });
       } catch {}
     }
 
@@ -3244,6 +3321,8 @@
       const d = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
       const accent = resolveColor(d.colorVar, theme);
       const cx = w * 0.5, cy = h * 0.5, R = Math.min(w * 0.28, h * 0.42);
+      state.rot3D.yaw += (state.rot3D.targetYaw - state.rot3D.yaw) * 0.14;
+      state.rot3D.pitch += (state.rot3D.targetPitch - state.rot3D.pitch) * 0.14;
       const yaw = state.rot3D.yaw + (state.motionPaused ? 0 : animTime * 0.32);
       const pitch = state.rot3D.pitch;
 
@@ -3287,6 +3366,15 @@
       stageCtx.beginPath(); stageCtx.arc(cx, cy, 32, 0, Math.PI * 2); stageCtx.fill();
       stageCtx.globalAlpha = 1;
 
+      for (let m = 0; m < 6; m++) {
+        const ma = (m / 6) * Math.PI * 2 + animTime * 0.55;
+        const mp = project3D(Math.cos(ma), Math.sin(ma), 0, yaw, pitch, cx, cy, R);
+        stageCtx.fillStyle = accent;
+        stageCtx.globalAlpha = 0.72;
+        stageCtx.beginPath(); stageCtx.arc(mp.x, mp.y, 2.3 * mp.p, 0, Math.PI * 2); stageCtx.fill();
+      }
+      stageCtx.globalAlpha = 1;
+
       stageCtx.fillStyle = theme.fg;
       stageCtx.font = "700 20px 'Segoe UI Symbol', Georgia, serif";
       stageCtx.textAlign = "center"; stageCtx.textBaseline = "middle";
@@ -3298,10 +3386,14 @@
     });
     window.addEventListener("pointermove", e => {
       if (state.rot3D.dragging) {
-        state.rot3D.yaw += (e.clientX - state.rot3D.lx) * 0.012;
-        state.rot3D.pitch += (e.clientY - state.rot3D.ly) * 0.012;
+        state.rot3D.targetYaw += (e.clientX - state.rot3D.lx) * 0.014;
+        state.rot3D.targetPitch += (e.clientY - state.rot3D.ly) * 0.014;
         state.rot3D.lx = e.clientX; state.rot3D.ly = e.clientY;
-        if (state.motionPaused) draw3DStage();
+        if (state.motionPaused) {
+          state.rot3D.yaw = state.rot3D.targetYaw;
+          state.rot3D.pitch = state.rot3D.targetPitch;
+          draw3DStage();
+        }
       }
     });
     window.addEventListener("pointerup", () => { state.rot3D.dragging = false; });
@@ -3797,8 +3889,18 @@
             </div>
           </div>
 
+          ${state.saved.size ? `
           <div>
-            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">Illuminated Codex Archive · चतुर्दश ग्रंथ</div>
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">${state.lang === "hi" ? "सहेजे गए ग्रंथ" : "Saved Tomes · सहेजे गए ग्रंथ"}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              ${[...state.saved].map(sid => {
+                const sd = DISCIPLINES.find(x => x.id === sid);
+                return sd ? `<button type="button" data-vjump="${sd.id}" class="chip-pill" style="border-color:var(--primary);color:var(--primary);">✦ ${sd.glyph} ${escapeHtml(sd.title[state.lang === "hi" ? "hi" : "en"].split(":")[0])}</button>` : "";
+              }).join("")}
+            </div>
+          </div>` : ""}
+          <div>
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">${state.lang === "hi" ? "चतुर्दश गूढ़ ग्रंथ" : "Illuminated Codex Archive · चतुर्दश ग्रंथ"}</div>
             <div class="vault-grid">
               ${DISCIPLINES.map(d => {
                 const sCount = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
@@ -3858,7 +3960,20 @@
       document.getElementById("chamber-realm-tag").textContent = t(REALM_LABELS[d.realm]);
       document.getElementById("chamber-title").textContent = t(d.title);
       document.getElementById("chamber-essence").textContent = t(d.essence);
-      document.getElementById("chamber-seal-badge").textContent = state.sealed.has(`${d.id}:${state.depth}`) ? "Sealed" : t(DEPTH_META[state.depth]).split("·")[0].trim();
+      const isHi = state.lang === "hi";
+      document.getElementById("chamber-seal-badge").textContent = state.sealed.has(`${d.id}:${state.depth}`) ? (isHi ? "सिद्ध" : "Sealed") : t(DEPTH_META[state.depth]).split("·")[0].trim();
+      const saveBtn = document.getElementById("chamber-save-btn");
+      if (saveBtn) {
+        const isSaved = state.saved.has(d.id);
+        saveBtn.setAttribute("aria-pressed", String(isSaved));
+        saveBtn.style.borderColor = isSaved ? "var(--primary)" : "";
+        saveBtn.style.color = isSaved ? "var(--primary)" : "";
+        saveBtn.textContent = isSaved ? (isHi ? "✦ सहेजा गया" : "✦ Saved") : (isHi ? "✦ सहेजें" : "✦ Save");
+      }
+      const rawText = [levelData.thesis?.en || "", levelData.monograph?.en || "", ...(levelData.pillars || []).map(p => p.body?.en || "")].join(" ");
+      const mins = Math.max(2, Math.round(rawText.split(/\s+/).filter(Boolean).length / 190));
+      const rtEl = document.getElementById("chamber-read-time");
+      if (rtEl) rtEl.textContent = isHi ? `~${mins} मिनट पठन` : `~${mins} min read`;
 
       document.querySelectorAll(".depth-lens-btn").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.chamberDepth === state.depth));
@@ -4055,6 +4170,39 @@
         const el = document.querySelector(`[data-dock-lbl="${k}"]`);
         if (el) el.textContent = v;
       });
+      const isHiUi = state.lang === "hi";
+      const tabLbls = {
+        all: isHiUi ? "समस्त 14" : "All 14",
+        mind: isHiUi ? "मन व दर्शन" : "Mind",
+        law: isHiUi ? "विज्ञान व गणित" : "Science",
+        cosmos: isHiUi ? "ब्रह्माण्ड" : "Cosmos"
+      };
+      Object.entries(tabLbls).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-tab-lbl="${k}"]`);
+        if (el) el.textContent = v;
+      });
+      const backLbl = document.getElementById("back-label");
+      if (backLbl) backLbl.textContent = isHiUi ? "वापस" : "Back";
+      const cmpBtn = document.getElementById("compare-depth-btn");
+      if (cmpBtn) cmpBtn.textContent = isHiUi ? "तुलना: स्नातक ↔ PhD" : "Compare Student ↔ PhD";
+      const secMap = {
+        "sec-div-01": isHiUi ? "०१ · मूल सिद्धांत एवं व्याख्या" : "01 · Thesis & Lens",
+        "sec-div-02": isHiUi ? "०२ · जीवंत प्रयोगशाला" : "02 · Interactive Apparatus",
+        "sec-div-03": isHiUi ? "०३ · मुख्य सूत्र एवं स्तंभ" : "03 · Axioms & Pillars",
+        "sec-div-04": isHiUi ? "०४ · अनसुलझे शोध प्रश्न" : "04 · Open Frontier · अनसुलझे प्रश्न",
+        "sec-div-05": isHiUi ? "०५ · परिभाषा कोश एवं मूल ग्रंथ" : "05 · Lexicon & Primary Sources",
+        "sec-div-06": isHiUi ? "०६ · विद्वत तत्व-परीक्षा" : "06 · Scholar’s Inquiry · तत्व-परीक्षा",
+        "sec-div-07": isHiUi ? "०७ · अंतः-विषयक गुप्त सेतु" : "07 · Secret Bridges"
+      };
+      Object.entries(secMap).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+      document.querySelectorAll(".font-scale-btn").forEach(btn => {
+        const act = btn.dataset.fontScale === state.fontScale;
+        btn.style.background = act ? "var(--primary)" : "transparent";
+        btn.style.color = act ? "var(--primary-foreground)" : "";
+      });
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const act = btn.dataset.lang === state.lang;
         btn.style.background = act ? "var(--primary)" : "transparent";
@@ -4088,6 +4236,33 @@
     const seBtn = document.getElementById("stage-enter-btn"); if (seBtn) seBtn.onclick = () => enterChamber(state.selectedId);
     document.getElementById("graph-enter-btn").onclick = () => enterChamber(state.selectedId);
     document.getElementById("chamber-back-btn").onclick = () => exitChamber();
+    const chamberScrollEl = document.getElementById("chamber-scroll");
+    const chamberBarEl = document.getElementById("chamber-progress-bar");
+    if (chamberScrollEl && chamberBarEl) {
+      chamberScrollEl.addEventListener("scroll", () => {
+        const max = chamberScrollEl.scrollHeight - chamberScrollEl.clientHeight;
+        chamberBarEl.style.width = max > 0 ? `${Math.min(100, (chamberScrollEl.scrollTop / max) * 100)}%` : "0%";
+      }, { passive: true });
+    }
+    const chamberSaveBtn = document.getElementById("chamber-save-btn");
+    if (chamberSaveBtn) {
+      chamberSaveBtn.onclick = () => {
+        haptic(10); playChime(528, 0.22);
+        if (state.saved.has(state.selectedId)) state.saved.delete(state.selectedId);
+        else state.saved.add(state.selectedId);
+        persistProgress();
+        renderChamberContent(false);
+      };
+    }
+    document.querySelectorAll(".font-scale-btn").forEach(btn => {
+      btn.onclick = () => {
+        haptic(6);
+        state.fontScale = btn.dataset.fontScale;
+        document.documentElement.dataset.fontScale = state.fontScale;
+        persistProgress();
+        renderAllTexts();
+      };
+    });
     document.getElementById("brand-home-btn").onclick = () => { if (state.inChamber) exitChamber(); switchWorld("sanctum"); };
     document.getElementById("compare-depth-btn").onclick = () => {
       haptic(6); state.compareOpen = !state.compareOpen;
