@@ -677,6 +677,258 @@
       padding: 0.75rem 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border); background: var(--background);
     }
     .ctrl-title { font-size: 0.86rem; font-weight: 600; }
+  
+    /* Protective Scrims so scrolled content NEVER collides behind Top HUD or Bottom Dock */
+    .hud-top {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--background) 98%, transparent) 0%, color-mix(in srgb, var(--background) 88%, transparent) 68%, transparent 100%) !important;
+      padding-bottom: 0.75rem !important;
+    }
+    .floating-dock-wrap::before {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(5.2rem + env(safe-area-inset-bottom));
+      background: linear-gradient(0deg, color-mix(in srgb, var(--background) 96%, transparent) 0%, color-mix(in srgb, var(--background) 78%, transparent) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Non-overlapping 3D Stage */
+    .stage-3d-hero {
+      flex: 1 1 38% !important;
+      min-height: 190px !important;
+      max-height: 41% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: stretch !important;
+    }
+    .stage-canvas-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 140px;
+      width: 100%;
+    }
+    .stage-3d-caption {
+      position: relative !important;
+      flex: none !important;
+      padding: 0.25rem 0.9rem 0.45rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      gap: 0.18rem !important;
+    }
+    .stage-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      font-size: 0.65rem;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .stage-formula-line {
+      font-size: 0.72rem;
+      color: var(--muted-foreground);
+      max-width: 92%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Balanced Non-Clipping Realm Pills */
+    .carousel-bar {
+      padding: 0.35rem 0.75rem !important;
+      gap: 0.4rem !important;
+    }
+    .chip-strip.realm-pills {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 0.3rem !important;
+      overflow: visible !important;
+    }
+    .chip-strip.realm-pills .chip-pill {
+      padding: 0.34rem 0.25rem !important;
+      font-size: 0.69rem !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+
+    /* Collector's Edition Illuminated Tome Cards */
+    .coverflow-viewport {
+      flex: 1 1 58% !important;
+      min-height: 270px !important;
+      padding: 0.45rem calc(50% - min(136px, 37vw)) 0.7rem !important;
+      gap: 0.85rem !important;
+    }
+    .tome-card {
+      flex: 0 0 min(272px, 74vw) !important;
+      height: min(100%, 348px) !important;
+      border-radius: 1.35rem !important;
+      padding: 1.05rem !important;
+      border: 1px solid color-mix(in srgb, var(--border) 125%, transparent) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 200, 0.2),
+        0 26px 52px -18px rgba(0, 0, 0, 0.92) !important;
+    }
+    .tome-card.is-center {
+      border-color: var(--primary) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 242, 205, 0.35),
+        0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+        0 28px 56px -16px rgba(0, 0, 0, 0.95) !important;
+    }
+    .tome-card-art {
+      opacity: 0.6 !important;
+      filter: contrast(1.06) saturate(1.1);
+      transition: transform 0.55s ease, opacity 0.35s ease;
+    }
+    .tome-card.is-center .tome-card-art {
+      opacity: 0.72 !important;
+      transform: scale(1.03);
+    }
+    .tome-card-scrim {
+      background:
+        linear-gradient(180deg, rgba(4, 6, 12, 0.52) 0%, rgba(4, 6, 12, 0.2) 32%, rgba(5, 7, 13, 0.88) 70%, rgba(4, 6, 11, 0.97) 100%) !important;
+    }
+    .tome-filigree {
+      position: absolute;
+      inset: 7px;
+      border-radius: 1rem;
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .tome-card.is-center .tome-filigree {
+      border-color: color-mix(in srgb, var(--primary) 48%, transparent);
+    }
+    .seal-pips {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+    .seal-pip {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      border: 1px solid color-mix(in srgb, var(--primary) 65%, transparent);
+      background: rgba(0, 0, 0, 0.45);
+      display: inline-block;
+    }
+    .seal-pip.is-lit {
+      background: var(--primary);
+      border-color: #fff3cf;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 80%, transparent);
+    }
+    .tome-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 0.68rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 100%, white 18%) 0%, color-mix(in srgb, var(--primary) 88%, black 14%) 100%);
+      color: var(--primary-foreground);
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.4), 0 8px 20px -8px rgba(0, 0, 0, 0.8);
+    }
+    .tome-card:not(.is-center) .tome-open-pill {
+      background: rgba(12, 16, 27, 0.76);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    /* Sculptural 2-Column Vault Plate Grid (NO boring flat list!) */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.68rem;
+    }
+    @media (min-width: 640px) {
+      .vault-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    }
+    .vault-plate {
+      position: relative;
+      overflow: hidden;
+      min-height: 142px;
+      border-radius: 1.05rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.14), 0 14px 28px -16px rgba(0, 0, 0, 0.85);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .vault-plate:active { transform: scale(0.96); }
+    .vault-plate:hover { border-color: var(--primary); }
+    .vault-plate-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      pointer-events: none;
+    }
+    .vault-plate-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.4) 0%, rgba(5, 7, 13, 0.9) 85%);
+      pointer-events: none;
+    }
+    .vault-rank-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      background: var(--card);
+      padding: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.18), 0 20px 44px -18px rgba(0, 0, 0, 0.9);
+    }
+    .vault-rank-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+    .synth-slide-rich {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .synth-slide-rich .synth-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .vault-scroll {
+      padding-top: calc(4.1rem + env(safe-area-inset-top)) !important;
+      padding-bottom: calc(5.8rem + env(safe-area-inset-bottom)) !important;
+    }
+  
   </style>
 </head>
 <body>
@@ -741,28 +993,26 @@
         <div class="sanctum-layout">
           <div class="stage-3d-hero">
             <div id="stage-3d-bg" class="stage-3d-bg"></div>
-            <canvas id="stage-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;" aria-label="Draggable 3D realm geometry"></canvas>
+            <div class="stage-canvas-wrap">
+              <canvas id="stage-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;" aria-label="Draggable 3D realm geometry"></canvas>
+            </div>
             <div class="stage-3d-caption">
-              <div class="stage-meta">
-                <div id="stage-realm-eyebrow" class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-                <h2 id="stage-tome-title" class="font-scholar" style="font-size:1.2rem;font-weight:700;margin:0.12rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></h2>
-                <p id="stage-tome-essence" class="muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></p>
+              <div class="stage-telemetry font-mono-tech">
+                <span id="stage-realm-eyebrow">MIDDLE RING</span>
+                <span style="opacity:0.45;">·</span>
+                <span id="carousel-counter">1 / 14</span>
               </div>
-              <button id="stage-enter-btn" type="button" class="cta-btn" style="flex-shrink:0;">
-                <span id="stage-enter-lbl">Unseal</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
+              <div id="stage-tome-essence" class="stage-formula-line font-mono-tech"></div>
             </div>
           </div>
 
           <div class="carousel-bar">
-            <div id="realm-tablist" class="chip-strip" role="tablist" aria-label="Filter realms">
+            <div id="realm-tablist" class="chip-strip realm-pills" role="tablist" aria-label="Filter realms">
               <button type="button" role="tab" class="chip-pill" aria-selected="true" data-realm="all">All 14</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="mind">Mind & Ancient</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="law">Science & Math</button>
-              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="cosmos">Cosmos & Siddhanta</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="mind">Mind</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="law">Science</button>
+              <button type="button" role="tab" class="chip-pill" aria-selected="false" data-realm="cosmos">Cosmos</button>
             </div>
-            <span class="font-mono-tech" style="font-size:0.68rem;color:var(--muted-foreground);white-space:nowrap;flex-shrink:0;" id="carousel-counter">1 / 14</span>
           </div>
 
           <div id="tome-coverflow" class="coverflow-viewport" role="region" aria-label="Illuminated Tomes Carousel"></div>
@@ -978,7 +1228,27 @@
   </dialog>
 
   <script>
-    const ARTWORK = {"portal":"./assets/portal.webp","mind":"./assets/mind.webp","astrolabe":"./assets/astrolabe.webp"};
+    const ARTWORK = {"portal":"./assets/portal.webp","mind":"./assets/mind.webp","astrolabe":"./assets/astrolabe.webp","quantum":"./assets/quantum.webp","math":"./assets/math.webp","earth":"./assets/earth.webp"};
+    function getTomeArt(d) {
+      if (!d) return ARTWORK.portal;
+      const map = {
+        "human-mind": ARTWORK.mind,
+        "psychology": ARTWORK.mind,
+        "philosophy": ARTWORK.portal,
+        "ancient": ARTWORK.portal,
+        "science": ARTWORK.quantum,
+        "quantum": ARTWORK.quantum,
+        "physics": ARTWORK.quantum,
+        "mathematics": ARTWORK.math,
+        "siddhanta": ARTWORK.math,
+        "chemistry": ARTWORK.earth,
+        "biology": ARTWORK.earth,
+        "geology": ARTWORK.earth,
+        "universe": ARTWORK.astrolabe,
+        "khagolshastra": ARTWORK.astrolabe
+      };
+      return map[d.id] || (d.realm === "mind" ? ARTWORK.mind : d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal);
+    }
     const UI_STRINGS = {
       brandTitle: { en: "VidyaKosh", hi: "विद्याकोश" },
       brandSub: { en: "Gūḍha Vidyā · Secret Knowledge Sanctuary", hi: "गूढ़ विद्या · गुप्त ज्ञान का महा-लोक" },
@@ -2869,7 +3139,7 @@
       const theme = getThemeColors();
       const d = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
       const accent = resolveColor(d.colorVar, theme);
-      const cx = w * 0.5, cy = h * 0.42, R = Math.min(w * 0.32, h * 0.38);
+      const cx = w * 0.5, cy = h * 0.5, R = Math.min(w * 0.28, h * 0.42);
       const yaw = state.rot3D.yaw + (state.motionPaused ? 0 : animTime * 0.32);
       const pitch = state.rot3D.pitch;
 
@@ -2940,12 +3210,10 @@
 
     function updateStageSpotlight() {
       const d = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
-      document.getElementById("stage-3d-bg").style.backgroundImage = `url("${d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal)}")`;
+      document.getElementById("stage-3d-bg").style.backgroundImage = `url("${getTomeArt(d)}")`;
       document.getElementById("stage-realm-eyebrow").textContent = t(REALM_LABELS[d.realm]);
-      document.getElementById("stage-tome-title").textContent = `${d.glyph} ${t(d.title)}`;
-      document.getElementById("stage-tome-essence").textContent = t(d.essence);
-      document.getElementById("stage-enter-lbl").textContent = state.lang === "hi" ? "खोलें" : "Unseal";
-
+      const fExpr = d.levels[state.depth]?.formula?.expr || "";
+      document.getElementById("stage-tome-essence").textContent = fExpr;
       const idx = visibleDisciplines.findIndex(x => x.id === d.id);
       document.getElementById("carousel-counter").textContent = `${idx >= 0 ? idx + 1 : 1} / ${visibleDisciplines.length}`;
       if (state.motionPaused) draw3DStage();
@@ -2977,25 +3245,31 @@
     function renderCoverflow() {
       visibleDisciplines = DISCIPLINES.filter(d => state.realmFilter === "all" || d.realm === state.realmFilter);
       coverflowEl.innerHTML = visibleDisciplines.map(d => {
-        const imgUrl = d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal);
-        const sealedCount = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
-        const expCount = ["student", "master", "phd"].filter(lv => state.explored.has(`${d.id}:${lv}`)).length;
+        const imgUrl = getTomeArt(d);
+        const pipHtml = ["student", "master", "phd"].map(lv =>
+          `<span class="seal-pip ${state.sealed.has(`${d.id}:${lv}`) ? "is-lit" : ""}" title="${lv}"></span>`
+        ).join("");
+        const realmShort = REALM_LABELS[d.realm][state.lang === "hi" ? "hi" : "en"].split("·")[0].trim();
         return `
           <button type="button" class="tome-card" data-tome-id="${d.id}">
             <img src="${imgUrl}" class="tome-card-art" alt="" aria-hidden="true" loading="lazy" />
             <div class="tome-card-scrim" aria-hidden="true"></div>
-            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;">
-              <span class="font-mono-tech" style="font-size:0.66rem;color:var(--primary);text-transform:uppercase;">${escapeHtml(REALM_LABELS[d.realm].en.split("·")[0])}</span>
-              <span class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);">${sealedCount > 0 ? sealedCount + "/3" : expCount + "/3"}</span>
+            <div class="tome-filigree" aria-hidden="true"></div>
+            <div style="position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;width:100%;">
+              <span class="font-mono-tech" style="font-size:0.63rem;color:var(--primary);text-transform:uppercase;letter-spacing:0.08em;">${escapeHtml(realmShort)}</span>
+              <span class="seal-pips" aria-label="Mastery seals">${pipHtml}</span>
             </div>
-            <div style="position:relative;z-index:2;">
-              <div class="font-scholar" style="font-size:1.85rem;line-height:1;color:var(${d.colorVar});margin-bottom:0.4rem;">${d.glyph}</div>
-              <div class="font-scholar" style="font-weight:700;font-size:1.02rem;line-height:1.25;">${escapeHtml(t(d.title))}</div>
-              <p class="muted-sm" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(t(d.subtitle))}</p>
+            <div style="position:relative;z-index:3;margin-top:auto;padding-bottom:0.85rem;">
+              <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.35rem;">
+                <span class="font-scholar" style="width:2.35rem;height:2.35rem;border-radius:0.68rem;border:1px solid color-mix(in srgb,var(${d.colorVar}) 55%,var(--border));background:rgba(4,6,12,0.68);display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(${d.colorVar});">${d.glyph}</span>
+                <span class="font-mono-tech" style="font-size:0.65rem;color:rgba(244,239,228,0.72);">3 DEPTHS · PhD</span>
+              </div>
+              <div class="font-scholar" style="font-weight:700;font-size:1.12rem;line-height:1.22;color:#f6f1e7;">${escapeHtml(t(d.title))}</div>
+              <p class="muted-sm" style="color:rgba(226,232,240,0.82);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:0.25rem;">${escapeHtml(t(d.subtitle))}</p>
             </div>
-            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:0.45rem;border-top:1px solid var(--border);font-size:0.72rem;">
-              <span style="color:var(--muted-foreground);">Student → PhD</span>
-              <span style="color:var(--primary);font-weight:700;">${state.lang === "hi" ? "खोलें →" : "Open →"}</span>
+            <div style="position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:0.6rem;border-top:1px solid rgba(223,178,91,0.22);">
+              <span class="font-mono-tech" style="font-size:0.66rem;color:rgba(244,239,228,0.72);">${d.connections.length} Bridges</span>
+              <span class="tome-open-pill">${state.lang === "hi" ? "खोलें →" : "Unseal →"}</span>
             </div>
           </button>
         `;
@@ -3368,58 +3642,87 @@
       const circ = 2 * Math.PI * 42;
       const offset = circ * (1 - pct / 100);
       const lastD = DISCIPLINES.find(x => x.id === state.selectedId) || DISCIPLINES[0];
+      const rank = state.sealed.size >= 36 ? { en: "Ācārya", hi: "आचार्य" }
+        : state.sealed.size >= 20 ? { en: "Rishi Scholar", hi: "ऋषि-शोधक" }
+        : state.sealed.size >= 8 ? { en: "Initiate", hi: "दीक्षित" }
+        : { en: "Seeker", hi: "जिज्ञासु" };
 
       document.getElementById("vault-scroll-body").innerHTML = `
-        <div style="max-width:54rem;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem;">
-          <div class="manuscript-plate" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
-            <svg width="96" height="96" viewBox="0 0 102 102" aria-hidden="true">
-              <circle cx="51" cy="51" r="42" fill="none" stroke="var(--border)" stroke-width="7"/>
-              <circle cx="51" cy="51" r="42" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"
-                stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 51 51)"/>
-              <text x="51" y="51" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)" font-size="17" font-weight="700">${pct}%</text>
-            </svg>
-            <div style="flex:1;min-width:170px;">
-              <div class="font-mono-tech" style="font-size:0.68rem;color:var(--primary);">TATTVA MASTERY VAULT · सिद्धि कोश</div>
-              <h2 class="font-scholar" style="font-size:1.18rem;font-weight:700;margin:0.15rem 0;">${state.sealed.size} / 42 Seals Unlocked</h2>
+        <div style="max-width:54rem;margin:0 auto;display:flex;flex-direction:column;gap:1.15rem;">
+          <div class="vault-rank-hero">
+            <img src="${ARTWORK.portal}" class="vault-rank-bg" alt="" aria-hidden="true" />
+            <div style="position:relative;z-index:2;flex-shrink:0;">
+              <svg width="92" height="92" viewBox="0 0 102 102" aria-hidden="true">
+                <circle cx="51" cy="51" r="42" fill="rgba(5,7,13,0.6)" stroke="rgba(223,178,91,0.22)" stroke-width="6"/>
+                <circle cx="51" cy="51" r="42" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 51 51)"/>
+                <text x="51" y="51" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)" font-size="18" font-weight="700">${pct}%</text>
+              </svg>
+            </div>
+            <div style="position:relative;z-index:2;flex:1;min-width:0;">
+              <div class="font-mono-tech" style="font-size:0.66rem;color:var(--primary);letter-spacing:0.1em;text-transform:uppercase;">${escapeHtml(t(rank))} · सिद्धि कोश</div>
+              <h2 class="font-scholar" style="font-size:1.2rem;font-weight:700;margin:0.15rem 0;color:var(--foreground);">${state.sealed.size} / 42 Tattva Seals</h2>
               <p class="muted-sm">${state.explored.size} / 42 strata explored across 14 realms.</p>
-              <div style="margin-top:0.6rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
-                <button id="vault-resume-btn" type="button" class="cta-btn">Resume ${lastD.glyph} ${escapeHtml(lastD.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>
+              <div style="margin-top:0.6rem;">
+                <button id="vault-resume-btn" type="button" class="cta-btn">Resume ${lastD.glyph} ${escapeHtml(lastD.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])} →</button>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="step-divider font-mono-tech" style="margin-bottom:0.6rem;">Grand Synthesis Threads · महा-समन्वय</div>
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">Grand Synthesis Threads · महा-समन्वय</div>
             <div class="synth-deck">
-              ${SYNTHESIS_THREADS.map(th => `
-                <article class="synth-slide">
-                  <div>
+              ${SYNTHESIS_THREADS.map((th, i) => {
+                const bgArt = [ARTWORK.quantum, ARTWORK.math, ARTWORK.mind, ARTWORK.astrolabe, ARTWORK.earth, ARTWORK.portal][i % 6];
+                return `
+                <article class="synth-slide synth-slide-rich">
+                  <img src="${bgArt}" class="synth-bg" alt="" aria-hidden="true" loading="lazy" />
+                  <div style="position:relative;z-index:2;">
+                    <div class="font-mono-tech" style="font-size:0.62rem;color:var(--primary);letter-spacing:0.1em;margin-bottom:0.35rem;">THREAD 0${i + 1}</div>
                     <h3 class="font-scholar" style="font-size:1.02rem;font-weight:700;margin:0 0 0.4rem;">${escapeHtml(t(th.title))}</h3>
-                    <div style="font-size:0.83rem;line-height:1.58;">${tRichHtml(th.summary)}</div>
+                    <div style="font-size:0.82rem;line-height:1.58;">${tRichHtml(th.summary)}</div>
                   </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:0.35rem;padding-top:0.5rem;border-top:1px solid var(--border);">
+                  <div style="position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0.35rem;padding-top:0.55rem;border-top:1px solid var(--border);">
                     ${th.domains.map(id => {
                       const disc = DISCIPLINES.find(x => x.id === id);
                       return `<button type="button" data-deck-jump="${id}" class="chip-pill">${disc.glyph} ${escapeHtml(disc.title[state.lang === "hi" ? "hi" : "en"].split(" ")[0])}</button>`;
                     }).join("")}
                   </div>
-                </article>
-              `).join("")}
+                </article>`;
+              }).join("")}
             </div>
           </div>
 
           <div>
-            <div class="step-divider font-mono-tech" style="margin-bottom:0.6rem;">All 14 Tomes Registry</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0.5rem;">
+            <div class="step-divider font-mono-tech" style="margin-bottom:0.65rem;">Illuminated Codex Archive · चतुर्दश ग्रंथ</div>
+            <div class="vault-grid">
               ${DISCIPLINES.map(d => {
-                const s = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
+                const sCount = ["student", "master", "phd"].filter(lv => state.sealed.has(`${d.id}:${lv}`)).length;
+                const pips = ["student", "master", "phd"].map(lv =>
+                  `<span class="seal-pip ${state.sealed.has(`${d.id}:${lv}`) ? "is-lit" : ""}"></span>`
+                ).join("");
+                const ringDash = 2 * Math.PI * 13;
+                const ringOff = ringDash * (1 - sCount / 3);
                 return `
-                  <button type="button" data-vjump="${d.id}" class="manuscript-plate" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.65rem 0.85rem;cursor:pointer;text-align:left;">
-                    <span style="display:flex;align-items:center;gap:0.5rem;min-width:0;flex:1;">
-                      <span style="color:var(${d.colorVar});font-size:1.1rem;flex-shrink:0;">${d.glyph}</span>
-                      <span style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t(d.title))}</span>
-                    </span>
-                    <span class="font-mono-tech" style="font-size:0.72rem;color:${s === 3 ? "var(--primary)" : "var(--muted-foreground)"};flex-shrink:0;">${s}/3</span>
+                  <button type="button" data-vjump="${d.id}" class="vault-plate">
+                    <img src="${getTomeArt(d)}" class="vault-plate-bg" alt="" aria-hidden="true" loading="lazy" />
+                    <div class="vault-plate-scrim" aria-hidden="true"></div>
+                    <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;">
+                      <span class="font-scholar" style="width:2.1rem;height:2.1rem;border-radius:0.6rem;border:1px solid color-mix(in srgb,var(${d.colorVar}) 55%,var(--border));background:rgba(4,6,12,0.72);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(${d.colorVar});">${d.glyph}</span>
+                      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="13" fill="rgba(4,6,12,0.65)" stroke="rgba(223,178,91,0.22)" stroke-width="2.5"/>
+                        <circle cx="16" cy="16" r="13" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"
+                          stroke-dasharray="${ringDash}" stroke-dashoffset="${ringOff}" transform="rotate(-90 16 16)"/>
+                        <text x="16" y="16" text-anchor="middle" dominant-baseline="central" fill="#f6f1e7" font-size="9" font-weight="700">${sCount}</text>
+                      </svg>
+                    </div>
+                    <div style="position:relative;z-index:2;margin-top:0.55rem;">
+                      <div class="font-scholar" style="font-size:0.9rem;font-weight:700;line-height:1.25;color:#f6f1e7;">${escapeHtml(t(d.title))}</div>
+                      <div style="margin-top:0.35rem;display:flex;align-items:center;justify-content:space-between;">
+                        <span class="seal-pips">${pips}</span>
+                        <span class="font-mono-tech" style="font-size:0.6rem;color:var(--primary);">OPEN →</span>
+                      </div>
+                    </div>
                   </button>
                 `;
               }).join("")}
@@ -3443,7 +3746,7 @@
       state.explored.add(`${d.id}:${state.depth}`);
       persistProgress();
 
-      document.getElementById("chamber-hero-img").src = d.realm === "mind" ? ARTWORK.mind : (d.realm === "cosmos" ? ARTWORK.astrolabe : ARTWORK.portal);
+      document.getElementById("chamber-hero-img").src = getTomeArt(d);
 
       const levelData = d.levels[state.depth];
       document.getElementById("chamber-glyph").textContent = d.glyph;
@@ -3648,7 +3951,7 @@
       btn.onclick = () => { haptic(10); playChime(587, 0.14); state.depth = btn.dataset.chamberDepth; renderChamberContent(true); };
     });
 
-    document.getElementById("stage-enter-btn").onclick = () => enterChamber(state.selectedId);
+    const seBtn = document.getElementById("stage-enter-btn"); if (seBtn) seBtn.onclick = () => enterChamber(state.selectedId);
     document.getElementById("graph-enter-btn").onclick = () => enterChamber(state.selectedId);
     document.getElementById("chamber-back-btn").onclick = () => exitChamber();
     document.getElementById("brand-home-btn").onclick = () => { if (state.inChamber) exitChamber(); switchWorld("sanctum"); };

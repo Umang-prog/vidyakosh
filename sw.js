@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidyakosh-pwa-v5";
+const CACHE_NAME = "vidyakosh-pwa-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -6,6 +6,9 @@ const PRECACHE_URLS = [
   "./assets/portal.webp",
   "./assets/mind.webp",
   "./assets/astrolabe.webp",
+  "./assets/quantum.webp",
+  "./assets/math.webp",
+  "./assets/earth.webp",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable.png"
