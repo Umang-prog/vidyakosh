@@ -1,8 +1,16 @@
-const CACHE_NAME = "vidyakosh-pwa-v9";
+const CACHE_NAME = "vidyakosh-pwa-v10";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./src/craft.css",
+  "./src/app-innovations.js",
+  "./src/constellation.js",
+  "./src/workspace.js",
+  "./src/tts-queue.js",
+  "./src/ask-corpus.js",
+  "./shards/vedanta-consciousness.txt",
+  "./shards/siddhanta-astronomy.json",
   "./assets/portal.webp",
   "./assets/mind.webp",
   "./assets/astrolabe.webp",

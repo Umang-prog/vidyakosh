@@ -1,0 +1,19 @@
+{
+  "title": "Sūrya Siddhānta · Sine & Precession Shard",
+  "source": "Sūrya Siddhānta (Madhyamādhikāra & Spaṣṭādhikāra, classical Sanskrit canon)",
+  "language": "en+hi",
+  "sections": [
+    {
+      "heading": "Ardha-Jyā (अर्ध-ज्या · Half-Chord Sine Table)",
+      "body": "Classical Siddhāntas divide the quadrant (90°) into 24 equal arcs of 3°45′ (225 arcminutes). Using radius R = 3438′ (chosen so 2πR ≈ 21600′), the first half-chord jyā(225′) = 225′, generated recursively via second-order finite differences."
+    },
+    {
+      "heading": "Epicyclic Anomaly (Manda & Śīghra Paridhi)",
+      "body": "True planetary longitudes are computed by applying two corrections: manda-saṃskāra (accounting for orbital eccentricity / apsis) and śīghra-saṃskāra (accounting for synodic parallax relative to the Sun)."
+    },
+    {
+      "heading": "Ayanāṃśa (अयनांश · Precession of Equinoxes)",
+      "body": "The angular separation between the tropical vernal equinox (Sāyana) and the sidereal fixed-star zodiac (Nirayana, anchored opposite Chitrā / Spica at 180°). Siddhāntic astronomers tracked this slow ~50.29″/year drift across yuga cycles."
+    }
+  ]
+}
