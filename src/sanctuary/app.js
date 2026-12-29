@@ -16,18 +16,18 @@ const EXPLORED_KEY = "vk_explored";
 const SHARD_KEY = "vk_active_shard_v1";
 
 export const ORBIT_DISCIPLINE_NODES = [
-  { id: "science", img: "./assets/orb-science.webp", left: "21%", top: "17%", label: { hi: "विज्ञान", en: "Science" } },
+  { id: "science", img: "./assets/orb-science.webp", left: "22%", top: "16%", label: { hi: "विज्ञान", en: "Science" } },
   { id: "khagolshastra", img: "./assets/orb-astronomy.webp", left: "50%", top: "10%", label: { hi: "ब्रह्मांड एवं खगोलशास्त्र", en: "Astronomy" } },
-  { id: "physics", img: "./assets/orb-physics.webp", left: "79%", top: "17%", label: { hi: "भौतिकी", en: "Physics" } },
-  { id: "chemistry", img: "./assets/orb-chemistry.webp", left: "13%", top: "38%", label: { hi: "रसायन विज्ञान", en: "Chemistry" } },
-  { id: "biology", img: "./assets/orb-biology.webp", left: "87%", top: "38%", label: { hi: "जीव विज्ञान", en: "Biology" } },
-  { id: "mathematics", img: "./assets/orb-mathematics.webp", left: "13%", top: "59%", label: { hi: "गणित", en: "Mathematics" } },
-  { id: "psychology", img: "./assets/orb-psychology.webp", left: "87%", top: "59%", label: { hi: "मनोविज्ञान", en: "Psychology" } },
-  { id: "human-mind", img: "./assets/orb-yoga.webp", left: "12%", top: "79%", label: { hi: "योग एवं चेतना विज्ञान", en: "Yoga & Consciousness" } },
-  { id: "ancient", img: "./assets/orb-vedas.webp", left: "31%", top: "86%", label: { hi: "वेद एवं प्राचीन ज्ञान", en: "Ancient Wisdom" } },
-  { id: "philosophy", img: "./assets/orb-philosophy.webp", left: "50%", top: "89%", label: { hi: "दर्शन शास्त्र", en: "Philosophy" } },
-  { id: "geology", img: "./assets/orb-geology.webp", left: "69%", top: "86%", label: { hi: "भूविज्ञान", en: "Geology" } },
-  { id: "siddhanta", img: "./assets/orb-siddhanta.webp", left: "88%", top: "79%", label: { hi: "तत्व एवं सिद्धांत", en: "Siddhanta" } }
+  { id: "physics", img: "./assets/orb-physics.webp", left: "78%", top: "16%", label: { hi: "भौतिकी", en: "Physics" } },
+  { id: "chemistry", img: "./assets/orb-chemistry.webp", left: "14%", top: "38%", label: { hi: "रसायन विज्ञान", en: "Chemistry" } },
+  { id: "biology", img: "./assets/orb-biology.webp", left: "86%", top: "38%", label: { hi: "जीव विज्ञान", en: "Biology" } },
+  { id: "mathematics", img: "./assets/orb-mathematics.webp", left: "14%", top: "59%", label: { hi: "गणित", en: "Mathematics" } },
+  { id: "psychology", img: "./assets/orb-psychology.webp", left: "86%", top: "59%", label: { hi: "मनोविज्ञान", en: "Psychology" } },
+  { id: "human-mind", img: "./assets/orb-yoga.webp", left: "14%", top: "79%", label: { hi: "योग एवं चेतना विज्ञान", en: "Yoga & Consciousness" } },
+  { id: "ancient", img: "./assets/orb-vedas.webp", left: "32%", top: "85%", label: { hi: "वेद एवं प्राचीन ज्ञान", en: "Ancient Wisdom" } },
+  { id: "philosophy", img: "./assets/orb-philosophy.webp", left: "50%", top: "88%", label: { hi: "दर्शन शास्त्र", en: "Philosophy" } },
+  { id: "geology", img: "./assets/orb-geology.webp", left: "68%", top: "85%", label: { hi: "भूविज्ञान", en: "Geology" } },
+  { id: "siddhanta", img: "./assets/orb-siddhanta.webp", left: "86%", top: "79%", label: { hi: "तत्व एवं सिद्धांत", en: "Siddhanta" } }
 ];
 
 export const FEATURED_CATEGORIES = [
@@ -145,8 +145,8 @@ export function initSanctuaryApp() {
   // Render 12 Photoreal Crystal Glass-Sphere Discipline Nodes
   function renderOrbitNodes() {
     if (!orbitLayer) return;
-    orbitLayer.innerHTML = ORBIT_DISCIPLINE_NODES.map(n => `
-      <button type="button" class="orbit-node" data-open-id="${n.id}" style="left:${n.left};top:${n.top};" aria-label="${escapeHtml(n.label.hi)} (${escapeHtml(n.label.en)})">
+    orbitLayer.innerHTML = ORBIT_DISCIPLINE_NODES.map((n, idx) => `
+      <button type="button" class="orbit-node" data-open-id="${n.id}" style="left:${n.left};top:${n.top};--orb-idx:${idx};" aria-label="${escapeHtml(n.label.hi)} (${escapeHtml(n.label.en)})">
         <span class="orbit-orb"><img src="${n.img}" alt="" loading="eager" /></span>
         <span class="orbit-pill">
           <span class="orbit-hi">${escapeHtml(n.label.hi)}</span>
@@ -162,8 +162,8 @@ export function initSanctuaryApp() {
   // Render 2-row, 3-column Photoreal Illustrated Gold-Bordered Category Cards
   function renderCategoryGrid() {
     if (!catGridEl) return;
-    catGridEl.innerHTML = FEATURED_CATEGORIES.map(c => `
-      <button type="button" class="cat-card" data-open-id="${c.id}">
+    catGridEl.innerHTML = FEATURED_CATEGORIES.map((c, idx) => `
+      <button type="button" class="cat-card" data-open-id="${c.id}" style="--card-idx:${idx};">
         <img src="${c.img}" class="cat-card-bg" alt="" loading="eager" />
         <span class="cat-card-scrim" aria-hidden="true"></span>
         <span class="cat-card-body">
