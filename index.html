@@ -16,15 +16,21 @@
 </head>
 <body>
   <div id="vk-shell" class="vk-shell">
-    <!-- HEADER: Hamburger | "विद्याकोश" ("अनन्त ज्ञान का द्वार") | Search + Bell -->
+    <!-- FULL-BLEED COSMIC TEMPLE-LIBRARY BACKDROP -->
+    <div class="vk-backdrop-layer" aria-hidden="true">
+      <img id="vk-backdrop-img" src="./assets/hero-backdrop.webp" alt="" class="vk-backdrop-img" />
+      <div class="vk-backdrop-scrim"></div>
+    </div>
+
+    <!-- HEADER: Hamburger | "विद्याकोश" ("— अनन्त ज्ञान का द्वार —") | Search + Bell -->
     <header class="vk-header">
-      <button id="hdr-menu-btn" type="button" class="vk-hdr-btn" aria-label="Menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 17h16"/></svg>
+      <button id="hdr-menu-btn" type="button" class="vk-hdr-menu" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
 
       <div class="vk-brand">
         <h1 class="vk-brand-title font-scholar">विद्याकोश</h1>
-        <p class="vk-brand-sub">अनन्त ज्ञान का द्वार</p>
+        <p class="vk-brand-sub">— अनन्त ज्ञान का द्वार —</p>
       </div>
 
       <div class="vk-hdr-right">
@@ -42,32 +48,23 @@
     <main id="vk-scroll-view" class="vk-scroll-view">
       <!-- TAB 1: मुख्य पृष्ठ (HOME SCREEN) -->
       <section id="tab-home" class="vk-container" aria-label="मुख्य पृष्ठ">
-        <!-- HERO STAGE: Radial Cosmic Sanctuary (Artwork + Orbiting Glass-Sphere Nodes, ZERO rain/towers) -->
+        <!-- HERO STAGE: Cosmic Sanctuary + 12 Photoreal Glass-Sphere Discipline Orbs -->
         <div class="sanctuary-stage" aria-label="Radial Cosmic Sanctuary">
           <div class="sanctuary-ring ring-outer" aria-hidden="true"></div>
           <div class="sanctuary-ring ring-inner" aria-hidden="true"></div>
-          <div id="sanctuary-artwork-wrap" class="sanctuary-artwork-wrap" aria-hidden="true">
-            <img src="./assets/sanctuary-neural-gateway.webp" alt="" class="sanctuary-artwork-img" />
-          </div>
           <div id="sanctuary-orbit-layer"></div>
         </div>
 
-        <!-- CATEGORY GRID (2-Row, 3-Column Gold-Bordered Cards) -->
-        <div>
-          <div class="cat-section-head" style="margin-bottom:0.45rem;">
-            <h2 class="cat-section-title font-scholar">प्रमुख ज्ञान-वर्ग · Core Domains</h2>
-            <span class="font-mono-tech" style="font-size:0.62rem;color:var(--vk-muted);">6 SANCTUMS</span>
-          </div>
-          <div id="category-grid" class="category-grid"></div>
-        </div>
+        <!-- CATEGORY GRID (2-Row, 3-Column Illustrated Gold-Bordered Cards) -->
+        <div id="category-grid" class="category-grid"></div>
 
         <!-- LOTUS PROMPT STRIP -->
         <button id="lotus-prompt-btn" type="button" class="prompt-strip">
           <span class="prompt-lotus" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c2.5 3.2 3.5 6.2 3.5 8.5 0 2.3-1.5 4.2-3.5 5.2-2-1-3.5-2.9-3.5-5.2C8.5 9.2 9.5 6.2 12 3Z"/><path d="M5 10.5c2.2.8 3.8 2.6 4.4 5.2-2.6.5-5.1-.5-6.4-2.7 0 0 .8-1.5 2-2.5Z"/><path d="M19 10.5c-2.2.8-3.8 2.6-4.4 5.2 2.6.5 5.1-.5 6.4-2.7 0 0-.8-1.5-2-2.5Z"/><path d="M4 19.5c4.5-1.2 11.5-1.2 16 0"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2.5 3.2 3.5 6.2 3.5 8.5 0 2.3-1.5 4.2-3.5 5.2-2-1-3.5-2.9-3.5-5.2C8.5 9.2 9.5 6.2 12 3Z"/><path d="M5 10.5c2.2.8 3.8 2.6 4.4 5.2-2.6.5-5.1-.5-6.4-2.7 0 0 .8-1.5 2-2.5Z"/><path d="M19 10.5c-2.2.8-3.8 2.6-4.4 5.2 2.6.5 5.1-.5 6.4-2.7 0 0-.8-1.5-2-2.5Z"/><path d="M4 19.5c4.5-1.2 11.5-1.2 16 0"/></svg>
           </span>
           <span class="prompt-text">किस विषय में गहन ज्ञान पाना चाहते हैं ?</span>
-          <span style="color:var(--vk-gold-bright);font-weight:700;" aria-hidden="true">→</span>
+          <span class="prompt-arrow" aria-hidden="true">›</span>
         </button>
       </section>
 
