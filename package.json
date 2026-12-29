@@ -4,7 +4,7 @@
   "private": true,
   "description": "VidyaKosh — Bilingual (Hindi/English) 3D Spatial Knowledge Observatory Android & Web App",
   "scripts": {
-    "build:web": "npx esbuild src/main.js --bundle --format=esm --minify --outfile=dist/atlas.bundle.js && node scripts/prepare-www.mjs",
+    "build:web": "npx esbuild src/main.js --bundle --format=esm --minify --outfile=dist/sanctuary.bundle.js && node scripts/prepare-www.mjs",
     "cap:sync": "npm run build:web && npx cap sync android"
   },
   "dependencies": {
